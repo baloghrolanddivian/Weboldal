@@ -9633,7 +9633,9 @@ class InvoiceHandler(BaseHTTPRequestHandler):
 
         if path.startswith(NETTFRONT_ORDER_LAUNCH_PREFIX + "/"):
             job_id = path[len(NETTFRONT_ORDER_LAUNCH_PREFIX) + 1 :]
-            result = launch_order_job(job_id)
+            raw_body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            fields = urllib.parse.parse_qs(raw_body.decode("utf-8"), keep_blank_values=True)
+            result = launch_order_job(job_id, start_row=fields.get("start_row", [None])[0])
             if result is None:
                 self.send_error(404)
                 return
@@ -9713,7 +9715,9 @@ class InvoiceHandler(BaseHTTPRequestHandler):
 
         if path.startswith(NETTFRONT_PROCUREMENT_LAUNCH_PREFIX + "/"):
             job_id = path[len(NETTFRONT_PROCUREMENT_LAUNCH_PREFIX) + 1 :]
-            result = launch_procurement_job(job_id)
+            raw_body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            fields = urllib.parse.parse_qs(raw_body.decode("utf-8"), keep_blank_values=True)
+            result = launch_procurement_job(job_id, start_row=fields.get("start_row", [None])[0])
             if result is None:
                 self.send_error(404)
                 return
