@@ -34,6 +34,10 @@ def configure_inventory_analytics(runtime_dir: Path) -> None:
     _ensure_database()
 
 
+def order_email_settings_path() -> Path:
+    return _db_path().with_name("order-email.json")
+
+
 def _db_path() -> Path:
     if _runtime_dir is None:
         raise RuntimeError("A készletelemzés nincs konfigurálva.")
@@ -51,6 +55,10 @@ def _ensure_database() -> None:
         conn.executescript(
             """
             PRAGMA journal_mode=WAL;
+            CREATE TABLE IF NOT EXISTS item_organizations (
+                dataset TEXT NOT NULL, sku TEXT NOT NULL, organization TEXT NOT NULL,
+                PRIMARY KEY (dataset, sku)
+            );
             CREATE TABLE IF NOT EXISTS products (
                 sku TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
@@ -518,11 +526,15 @@ def import_erp_exports(files: dict[str, tuple[str, bytes]], dataset: str = "part
         )
         if files.get(field_name)
     ]
-    if stock_upload is None and not consumption_uploads:
+    organization_upload = files.get("organization_file")
+    if stock_upload is None and not consumption_uploads and organization_upload is None:
         raise ValueError("Legalább egy készletáttekintést vagy fogyási riportot válassz ki.")
 
     tables = _erp_table_names(dataset)
     results = []
+    if organization_upload is not None:
+        count = import_organizations(*organization_upload, dataset=dataset)
+        results.append({"type": "Szervezeti hozzárendelések", "rows": count, "duplicate": False})
     if stock_upload is not None:
         file_name, payload = stock_upload
         rows = _read_erp_stock(file_name, payload)
@@ -577,11 +589,63 @@ def import_erp_exports(files: dict[str, tuple[str, bytes]], dataset: str = "part
     return {"reports": results}
 
 
+def import_organizations(file_name: str, payload: bytes, dataset: str = "parts") -> int:
+    """Validate the entire mapping before updating persistent assignments."""
+    if not file_name.lower().endswith((".xlsx", ".xlsm")) or len(payload) > 30 * 1024 * 1024:
+        raise ValueError("A szervezeti táblázat legfeljebb 30 MB-os XLSX vagy XLSM lehet.")
+    def normalize(value):
+        return "".join(c for c in unicodedata.normalize("NFKD", str(value or "")).lower()
+                       if c.isalnum() and not unicodedata.combining(c))
+    sku_headers = {"cikkszam", "alkatreszszam", "alkatrszam", "sku", "itemnumber"}
+    organization_headers = {"szervezet", "szervezetneve", "organization"}
+    assignments = {}
+    workbook = load_workbook(io.BytesIO(payload), read_only=True, data_only=True)
+    try:
+        for sheet in workbook:
+            columns = None
+            for number, values in enumerate(sheet.iter_rows(values_only=True), 1):
+                if columns is None:
+                    headers = [normalize(value) for value in values]
+                    sku_index = next((i for i, h in enumerate(headers) if h in sku_headers), None)
+                    org_index = next((i for i, h in enumerate(headers) if h in organization_headers), None)
+                    if sku_index is not None and org_index is not None:
+                        # ERP exports can put the actual SKU below an adjacent blank heading.
+                        if headers[sku_index] == "alkatrszam" and sku_index + 1 < len(headers) and not headers[sku_index + 1]:
+                            sku_index += 1
+                        columns = (sku_index, org_index)
+                    elif number >= 20:
+                        break
+                    continue
+                sku, organization = (str(values[i] if values[i] is not None else "").strip() for i in columns)
+                if not sku and not organization:
+                    continue
+                if not sku:
+                    raise ValueError(f"{sheet.title}, {number}. sor: a szervezet mellől hiányzik a cikkszám.")
+                if not organization:
+                    continue
+                if sku in assignments and assignments[sku] != organization:
+                    raise ValueError(f"A(z) {sku} több eltérő szervezethez tartozik a táblázatban.")
+                assignments[sku] = organization
+    finally:
+        workbook.close()
+    if not assignments:
+        raise ValueError("Nem található kitöltött Cikkszám / Alkatr.-szám és Szervezet oszloppár.")
+    with _connect() as conn:
+        conn.executemany(
+            "INSERT INTO item_organizations VALUES (?,?,?) ON CONFLICT(dataset,sku) DO UPDATE SET organization=excluded.organization",
+            [(dataset, sku, organization) for sku, organization in assignments.items()],
+        )
+    return len(assignments)
+
+
 def erp_dashboard(period_days: int = 90, dataset: str = "parts") -> dict:
     """Build the stock-level and turnover dashboard from the native ERP exports."""
     selected_window = 365 if period_days == 365 else (90 if period_days in {90, 180} else 7)
     tables = _erp_table_names(dataset)
     with _connect() as conn:
+        organizations = dict(conn.execute(
+            "SELECT sku, organization FROM item_organizations WHERE dataset=?", (dataset,)
+        ).fetchall())
         stock = {row["sku"]: dict(row) for row in conn.execute(f"SELECT * FROM {tables['stock']}")}
         excluded_skus = {row["sku"] for row in conn.execute(f"SELECT sku FROM {tables['exclusions']}")}
         discontinued_skus = {
@@ -664,6 +728,8 @@ def erp_dashboard(period_days: int = 90, dataset: str = "parts") -> dict:
         suggested_order = 0.0 if discontinued else base_suggested_order
         rows.append({
             "sku": sku,
+            "organization": organizations.get(sku, ""),
+            "needs_order": not discontinued and policy_monthly_average > 0 and projected < safety and suggested_order > 0,
             "name": item["description"],
             "category": _canonical_category(
                 selected.get(sku, {}).get("category")

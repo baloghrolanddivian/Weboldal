@@ -1,0 +1,28 @@
+{
+  "bundled_material_pictures": {
+    "directory": "assets/part-workstation/front-colours",
+    "mapping": "pycode/part_workstation/front_images.py",
+    "reference_pages": ["https://divian.hu/konyha/anna", "https://divian.hu/konyha/doroti"],
+    "note": "Existing named front pictures, displayed as cropped material previews. The mixed anthracite/white material shows both pictures."
+  },
+  "artizan-tolgy.webp": {
+    "source_page": "https://divian.hu/konyha/doroti",
+    "source_image": "https://divian.hu/sites/default/files/konyhak/doroti/webp/divian__web__doroti__szin-artizan_tolgy.webp",
+    "material": "Artizán tölgy"
+  },
+  "bianco.webp": {
+    "source_page": "https://divian.hu/konyha/anna",
+    "source_image": "https://divian.hu/sites/default/files/divian__anna-konyha__szin6.webp",
+    "material": "Bianco"
+  },
+  "mouse-grey.jpg": {
+    "source_page": "https://csabaspan.hu/forgalmazott-termekek/butorlapok/",
+    "source_image": "https://csabaspan.hu/wp-content/uploads/2025/05/Y278-Mouse-Grey-200x300.jpg",
+    "material": "Y278 Mouse Grey"
+  },
+  "evogloss-white.webp": {
+    "source_page": "https://www.ligneus.hu/p100-evogloss-feher-2800x1220x18-191906",
+    "source_image": "https://www.ligneus.hu/img/47466/191906/500x500/191906.webp?time=1728887018",
+    "material": "Kastamonu Evogloss P100 white gloss"
+  }
+}
