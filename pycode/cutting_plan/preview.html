@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#164936">
+<title>Gépterem · Tablet próba | Divian-HUB</title>
+<style>
+:root{--ink:#17382c;--muted:#63736a;--green:#176443;--dark:#164936;--line:#d9e1d9;--soft:#eaf3e9;--paper:#fffef8;--orange:#865219;--orange-bg:#fff2dd}
+*{box-sizing:border-box}body{margin:0;background:#eef1ed;color:var(--ink);font:18px/1.45 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button,input,select,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e0a32d;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.8px;line-height:1.2}h2{font-size:24px;line-height:1.25}small{font-size:15px}svg{width:24px;height:24px;flex-shrink:0}[hidden]{display:none!important}.trial{background:#e0e8dc;color:#486048;text-align:center;font-size:13px;padding:5px 10px}.shell{max-width:1100px;margin:auto;padding:0 24px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;height:66px}.brand{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.5px}.brand small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}.top-tools{display:flex;gap:8px}.quiet{min-height:52px;border:0;background:transparent;border-radius:10px;padding:10px 14px;font-size:16px;color:var(--muted)}.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#e0e7df;border-radius:13px;padding:5px;margin-bottom:24px}.role{min-height:62px;border:0;border-radius:9px;background:transparent;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:650;color:#526557}.role[aria-current]{background:white;color:var(--dark);box-shadow:0 2px 5px #22392112}.heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:0 0 20px}.heading p{font-size:16px;color:var(--muted);margin-top:6px}.button{min-height:58px;border:1px solid #ccd7ca;background:white;border-radius:10px;padding:13px 20px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:18px}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.secondary{background:var(--soft);border-color:#cbdcc8;color:var(--green)}.button:disabled{opacity:.45}.button:active:not(:disabled),.tap-row:active:not(:disabled),.key:active{transform:translateY(1px)}.work{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.work-head{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px}.swatch{width:44px;height:44px;border-radius:9px;border:1px solid #0002;display:inline-block;flex-shrink:0}.work-head h2{font-size:26px}.work-head p{font-size:16px;color:var(--muted);margin-top:3px}.pallet-id{margin-left:auto;text-align:right;white-space:nowrap}.pallet-id strong{font-size:24px;display:block}.pallet-id small{font-size:14px;color:var(--muted)}.work-hint{padding:13px 26px;background:#f5f8f2;color:#4b644f;font-size:16px;display:flex;justify-content:space-between;gap:15px;align-items:center}.work-hint strong{font-size:16px;white-space:nowrap}.worker-lines{padding:2px 20px 8px}.worker-line{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:10px;align-items:stretch;padding:10px 0;border-bottom:1px solid #e7ece4}.worker-line:last-child{border:0}.tap-row{min-height:112px;display:grid;grid-template-columns:minmax(0,1fr) 115px 165px;gap:16px;align-items:center;text-align:left;padding:18px 22px;background:#f7f9f5;border:1px solid #d4dfcf;border-radius:11px;width:100%}.tap-row .dimensions{font-size:31px;font-weight:750;letter-spacing:-.7px;font-variant-numeric:tabular-nums;white-space:nowrap}.tap-row .description{font-size:15px;color:var(--muted);display:block;margin-top:3px}.tap-row .amount{font-size:31px;font-weight:750;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.tap-row .amount small{font-size:17px;font-weight:500}.tap-action{justify-self:end;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;color:var(--green)}.tap-action svg{width:34px;height:34px;border-radius:50%;padding:7px;border:2px solid #9fba96}.tap-row.complete{background:#eaf3e7;border-color:#c3d7bc;color:#3d6a38}.tap-row.complete .tap-action svg{background:var(--green);color:white;border-color:var(--green)}.exception{min-height:70px;align-self:center;background:white;border:1px solid #d6dfd3;border-radius:10px;font-size:16px;padding:10px;display:grid;place-content:center;gap:4px;color:#617159}.exception svg{margin:auto;width:23px;height:23px}.worker-line.changed .exception{color:var(--orange);background:var(--orange-bg);border-color:#e9d0aa}.worker-line.changed .description{color:var(--orange)}.work-foot{border-top:1px solid var(--line);padding:16px 26px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:16px;color:var(--muted);background:#fafcf8}.work-foot strong{color:var(--ink)}.progress{height:5px;background:#dde8d8}.progress span{display:block;background:var(--green);height:100%}.bottom-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.saved{font-size:14px;color:var(--muted)}.saved.warning{color:#9b4815}.success{padding:36px 28px;background:white;border:1px solid #c5dac0;border-radius:16px;text-align:center}.success-check{margin:0 auto 20px;width:76px;height:76px;background:#e4f1df;color:var(--green);border-radius:50%;display:grid;place-items:center}.success-check svg{width:42px;height:42px}.success h2{font-size:30px}.success p{margin:10px 0 24px;color:var(--muted);font-size:18px}.success-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.queue-list{display:grid;gap:12px}.job-choice{display:flex;align-items:center;gap:16px;text-align:left;background:white;border:1px solid #d5dfd1;border-radius:12px;padding:20px;min-height:100px}.job-choice strong{font-size:23px;display:block}.job-choice small{font-size:16px;color:var(--muted);display:block}.job-choice .job-count{margin-left:auto;font-size:24px;font-weight:700;text-align:right}.job-choice .job-count small{font-size:14px;font-weight:400}.empty{padding:45px 25px;background:white;border:1px solid var(--line);border-radius:14px;text-align:center}.empty svg{width:50px;height:50px;color:var(--green);margin-bottom:14px}.empty p{margin:10px 0 20px;color:var(--muted)}.empty .button{margin:5px}.notebook-tools{display:flex;align-items:center;gap:10px;margin:0 0 16px}.date-field{display:flex;align-items:center;gap:10px;flex:1}.date-field input{min-height:58px;border:1px solid #cbd7c6;border-radius:10px;padding:9px 14px;background:white;min-width:0;font-size:20px}.date-field span{font-size:16px;color:var(--muted)}.notebook-tabs{display:flex;gap:6px}.notebook-tabs .button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.notebook{position:relative;background:var(--paper);border:1px solid #d8dccd;box-shadow:0 4px 14px #293c1c08;border-radius:6px 13px 13px 6px;padding:0 26px 24px 56px;overflow:hidden}.notebook::before{content:'';position:absolute;top:0;bottom:0;left:39px;width:1px;background:#e4b9ab}.book-title{padding:25px 0 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid #90a58b}.book-title h2{font-size:25px}.book-title span{font-size:16px;color:var(--muted)}.book-section{padding:20px 0 24px;border-bottom:2px solid #b4c1a9}.book-meta{display:flex;gap:16px;align-items:center;margin-bottom:12px}.book-meta label{display:flex;align-items:center;gap:10px;flex:1}.book-meta select{min-height:58px;padding:8px 35px 8px 12px;border:1px solid #c8d2bf;border-radius:6px;background:#fffef8;font-size:23px;font-weight:650;width:100%}.book-number{font-size:16px;color:#6c7c62;white-space:nowrap}.book-name{width:100%;min-height:53px;border:0;border-bottom:1px solid #c7d2be;background:transparent;font-size:20px;padding:8px 0;margin-bottom:10px;border-radius:0}.book-name::placeholder{color:#8b9580}.book-table{width:100%;border-collapse:collapse;table-layout:fixed}.book-table th{font-size:15px;font-weight:500;color:#69785d;text-align:left;padding:10px 8px;border-bottom:1px solid #acbca0}.book-table th:first-child{padding-left:0}.book-table td{height:76px;border-bottom:1px solid #d5ddcb;padding:8px}.book-table td:first-child{padding-left:0}.book-table .dimension-cell{width:40%}.book-table .narrow{width:17%}.book-table .offcut-cell{width:16%;text-align:center}.book-table .delete-cell{width:10%}.book-dimensions{display:flex;align-items:center;gap:8px}.book-dimensions span{color:#98a68b}.book-table input[type=number]{width:100%;min-width:0;height:56px;background:transparent;border:0;border-bottom:1px solid #b8c8a9;border-radius:0;padding:7px 3px;color:#244d61;font:600 25px/1.2 "Segoe UI",sans-serif;text-align:center;appearance:textfield}.book-table input::-webkit-inner-spin-button{appearance:none}.book-table input:focus,.book-name:focus{background:#fff7d8;outline:2px solid #beae6a;outline-offset:0}.book-table input:invalid{border-bottom-color:#b14525}.book-table input[type=checkbox]{width:30px;height:30px;accent-color:var(--green);cursor:pointer}.check-touch{display:grid;place-items:center;min-height:58px;cursor:pointer}.delete-row{width:54px;height:56px;background:transparent;border:0;color:#8c7566;font-size:26px;border-radius:7px}.book-row-add{min-height:60px;width:100%;text-align:left;border:0;border-bottom:1px dashed #bac7af;background:transparent;color:var(--green);font-size:18px;padding:14px 0}.book-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.book-totals{color:#536449;font-size:17px}.book-totals strong{color:var(--ink)}.book-notes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.book-notes button{font-size:16px;min-height:50px;padding:10px 13px}.add-page{margin-top:20px;width:100%;min-height:65px;border:1px dashed #a8bca1;background:#fafcf6;color:var(--green);border-radius:10px;font-weight:600}.sent-card{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #d5dfcc;gap:10px;font-size:17px}.sent-card small{display:block;color:var(--muted);font-size:15px}.templates{display:grid;gap:16px}.template-card{background:var(--paper);border:1px solid #d3ddc7;border-radius:12px;padding:24px}.template-card h3{font-size:24px;margin-bottom:10px}.template-card p{color:var(--muted);font-size:17px;margin-bottom:18px}.template-sizes{font-size:20px;line-height:1.8;margin-bottom:20px}.dialog{width:min(610px,calc(100% - 24px));max-height:95dvh;overflow:auto;border:0;border-radius:18px;padding:24px;background:#fff;color:var(--ink);box-shadow:0 20px 70px #0003}.dialog::backdrop{background:#13281bb3}.dialog-header{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:18px}.close{min-width:54px;height:54px;border:1px solid var(--line);border-radius:10px;background:#f4f6f0;font-size:27px}.dialog p{color:var(--muted);font-size:17px;margin:10px 0 18px}.key-display{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f3f6ef;border:1px solid #d4dfce;border-radius:12px;padding:14px;margin-bottom:14px}.key-display button{width:64px;min-height:64px;background:white;border:1px solid #cbd7c3;border-radius:10px;font-size:30px}.key-number{font-size:44px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}.key-label{font-size:15px;color:var(--muted);text-align:center}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.key{min-height:66px;background:white;border:1px solid #d0dacb;border-radius:10px;font-size:28px;font-weight:600}.key.subtle{background:#f1f5ed;font-size:19px}.key-save{width:100%;margin-top:16px;min-height:68px;font-size:21px}.field-error{color:#aa3d1d!important;margin:10px 0 0!important}.help-copy{display:grid;gap:16px}.help-copy strong{display:block;margin-bottom:4px}.help-copy span{color:var(--muted)}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--dark);color:white;border-radius:12px;box-shadow:0 6px 24px #0003;padding:12px 18px;display:flex;gap:18px;align-items:center;max-width:calc(100% - 24px);z-index:5;font-size:16px}.toast button{border:1px solid #ffffff70;color:white;background:transparent;min-height:48px;padding:8px 15px;border-radius:8px;white-space:nowrap}.history-list{display:grid;gap:10px}.history-card{padding:22px;background:white;border:1px solid var(--line);border-radius:12px}.history-card summary{min-height:54px;cursor:pointer;font-size:22px;font-weight:650}.history-card p{color:var(--muted);font-size:16px;margin-top:4px}.events{font-size:16px;display:grid;gap:10px;padding-left:24px}.events time{color:var(--muted);margin-right:10px}
+.size-with-boards{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}.row-boards{font-size:16px;line-height:1.3;font-weight:650;padding:6px 9px;background:#e8eee0;color:#46613d;border-radius:6px;white-space:nowrap}.shared-board .tap-row{border-left:4px solid #83a477}.shared-count{display:block;text-align:center;font-size:13px;color:#6c805c;min-height:17px}.book-shared{border-left:3px solid #a4b794}.strip-note{font-size:13px;color:#7c693e}.optional-name{margin-bottom:10px;font-size:16px;color:var(--muted)}.optional-name summary{min-height:50px;display:flex;align-items:center;cursor:pointer}.optional-name summary::before{content:'+';margin-right:10px;font-size:22px}.optional-name[open] summary::before{content:'−'}.colour-tabs{display:flex;gap:8px;overflow-x:auto;padding:15px 0 12px;border-bottom:1px solid #d5dfca}.colour-tab{min-height:60px;flex-shrink:0;background:#f5f7ed;border:1px solid #c6d3ba;border-radius:8px;padding:9px 14px;text-align:left;font-size:17px}.colour-tab small{display:block;font-size:14px;color:#62775a}.colour-tab[aria-pressed=true]{background:#e3edd9;border-color:#659052;box-shadow:inset 0 -3px #62864f}
+@media(pointer:coarse){button:hover{filter:none}}
+@media(max-width:850px){.shell{padding:0 16px 25px}.roles{margin-bottom:20px}.role{font-size:16px;gap:6px}.role svg{width:21px;height:21px}.tap-row{grid-template-columns:minmax(0,1fr) 100px 145px;gap:12px;padding:17px}.tap-row .dimensions{font-size:28px}.tap-row .amount{font-size:29px}.worker-line{grid-template-columns:minmax(0,1fr) 102px}.tap-action{font-size:17px;gap:6px}.tap-action svg{width:30px;height:30px}.work-head{padding:20px}.work-hint,.work-foot{padding:13px 20px}.worker-lines{padding:2px 14px 8px}.notebook{padding-left:40px;padding-right:18px}.notebook::before{left:26px}.book-table td{padding:7px 5px}.book-table input[type=number]{font-size:23px}.book-table .dimension-cell{width:39%}.book-table .narrow{width:17%}.book-table .offcut-cell{width:16%}.book-table .delete-cell{width:11%}.delete-row{width:45px}.book-dimensions{gap:4px}.date-field span{display:none}.book-title span{font-size:15px}}
+@media(max-width:650px){body{font-size:17px}.shell{padding:0 10px 20px}.top{height:60px}.brand{font-size:19px}.brand small{display:none}.quiet{font-size:15px;padding:9px}.roles{gap:3px;padding:4px;margin-bottom:18px}.role{min-height:64px;font-size:13px;gap:4px;flex-wrap:wrap;align-content:center}.role svg{display:none}.heading{margin-bottom:16px;gap:10px}.heading h1{font-size:26px}.heading p{font-size:15px}.heading>.button{font-size:15px;padding:10px 13px;min-height:54px}.work-head{padding:17px 15px;gap:11px}.work-head h2{font-size:23px}.work-head p{font-size:15px}.swatch{width:34px;height:34px}.pallet-id strong{font-size:20px}.pallet-id small{font-size:13px}.work-hint{padding:12px 15px;font-size:14px}.work-hint strong{font-size:14px}.worker-lines{padding:0 10px 5px}.worker-line{grid-template-columns:minmax(0,1fr) 76px;gap:7px}.tap-row{min-height:108px;grid-template-columns:minmax(0,1fr) 72px;gap:5px 10px;padding:13px}.tap-row .dimensions{font-size:23px}.tap-row .amount{font-size:26px}.tap-row .description{font-size:13px}.tap-action{grid-column:1/-1;justify-self:start;font-size:15px;gap:6px}.tap-action svg{width:24px;height:24px;padding:4px}.exception{font-size:14px;min-height:80px;padding:7px}.work-foot{font-size:14px;padding:12px 15px;align-items:start}.work-foot>span:last-child{max-width:60%;text-align:right}.bottom-tools{align-items:start;gap:8px}.saved{font-size:12px;margin-top:13px}.bottom-tools .quiet{font-size:14px}.notebook-tools{gap:6px;flex-wrap:wrap}.date-field{flex-basis:100%;margin-bottom:6px}.date-field input{width:100%}.notebook-tabs{width:100%}.notebook-tabs .button{flex:1;min-height:52px;font-size:16px}.notebook{padding:0 10px 18px 23px}.notebook::before{left:14px}.book-title{padding-top:20px}.book-title h2{font-size:22px}.book-title span{display:none}.book-meta{gap:8px;flex-wrap:wrap}.book-meta label{flex-basis:100%}.book-number{font-size:14px}.book-name{font-size:18px}.book-table th{font-size:11px;padding:8px 2px}.book-table td{padding:5px 2px;height:65px}.book-table .dimension-cell{width:43%}.book-table .narrow{width:16%}.book-table .offcut-cell{width:13%}.book-table .delete-cell{width:12%}.book-table input[type=number]{font-size:18px;height:54px;padding:5px 0}.book-dimensions{gap:2px}.book-table input[type=checkbox]{width:25px;height:25px}.delete-row{width:100%;height:54px;font-size:22px}.book-actions{align-items:stretch;flex-direction:column;gap:12px}.book-actions .button{width:100%}.book-notes{gap:5px}.book-notes button{padding:10px 6px;font-size:14px}.book-meta select{font-size:21px}.success{padding:30px 18px}.success h2{font-size:26px}.success-actions{flex-direction:column}.success-actions .button{width:100%}.job-choice{padding:15px;gap:10px}.job-choice strong{font-size:21px}.job-choice small{font-size:14px}.job-choice .job-count{font-size:21px}.toast{font-size:14px;padding:10px 12px;gap:12px}.dialog{padding:20px}.dialog-header h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.tap-row,.button{transition:background .12s}.success{animation:appear .2s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+/* A whole notebook page, rather than a stack of forms. */
+body:has(.ledger-mode) .trial,body:has(.operator-mode) .trial{display:none}
+.shell:has(.ledger-mode),.shell:has(.operator-mode){height:100dvh;padding:0 12px 4px;display:flex;flex-direction:column;overflow:hidden}
+.shell:has(.ledger-mode) .bottom-tools,.shell:has(.operator-mode) .bottom-tools{min-height:20px;height:20px;margin:2px 0 0;flex-shrink:0;align-items:center}
+.shell:has(.ledger-mode) .saved,.shell:has(.operator-mode) .saved{font-size:11px;margin:0}
+.shell:has(.ledger-mode) .bottom-tools .quiet,.shell:has(.operator-mode) .bottom-tools .quiet{min-height:20px;height:20px;padding:0 6px;font-size:11px}
+.ledger-mode{display:flex;flex-direction:column;min-height:0;flex:1;gap:4px}
+.sheet-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;flex-shrink:0}
+.sheet-day,.sheet-actions{display:flex;gap:10px;align-items:center;min-width:0}
+.sheet-day h1{font-size:21px;letter-spacing:-.5px;white-space:nowrap}
+.sheet-day input{height:34px;min-width:0;max-width:165px;border:1px solid #c6d1be;border-radius:6px;background:#fff;padding:3px 6px;font-size:15px}
+.sheet-actions .button{min-height:34px;padding:4px 12px;font-size:14px;border-radius:6px}
+.sheet-actions strong{font-size:17px;white-space:nowrap}
+.sheet-legend{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#6c7c60;line-height:18px}
+.day-spread{display:grid;gap:10px;flex:1;min-height:0;align-items:start;overflow:auto;padding-bottom:2px}
+.spread-column{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ledger-card{background:#fffef8;border:1px solid #cbd4bf;border-radius:5px;overflow:hidden;box-shadow:0 2px 5px #20340c06}
+.ledger-card-head{display:flex;align-items:center;gap:8px;height:28px;min-height:28px;background:#f0f4e8;border-bottom:1px solid #cbd6bd;padding:0 8px}
+.ledger-card-head>strong{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ledger-board-total{font-size:19px;min-width:30px;color:#254b31;border-right:1px solid #c0cfb3;padding-right:8px}
+.ledger-settings{margin-left:auto;width:32px;min-width:32px;min-height:28px;border:0;background:transparent;font-size:24px;line-height:20px;padding:0;color:#66775a}
+.ledger-caption{font-size:12px;padding:0 8px;color:#6f7a64;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ledger-panels{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px;padding:0 7px}
+.ledger-table{width:100%;border-collapse:collapse;table-layout:auto;align-self:start}
+.ledger-table th{text-align:right;height:17px;line-height:17px;padding:0 2px;border-bottom:1px solid #b8c8a8;color:#6c7b60;font-size:11px;font-weight:500;white-space:nowrap}
+.ledger-table th:first-child{text-align:left}
+.ledger-table td{height:var(--ledger-row,28px);line-height:1.1;padding:0 3px;border-bottom:1px solid #dce3d2;vertical-align:middle;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger-table tbody tr:last-child td{border-bottom:0}
+.ledger-dimension{color:#234b62;letter-spacing:-.5px;font-weight:600}
+.ledger-edit-row{cursor:pointer}
+.ledger-edit-row:hover,.ledger-edit-row:focus-visible{background:#fff1bb;outline:2px solid #c5b76c;outline-offset:-2px}
+.ledger-group-boards{text-align:center;width:32px;color:#536d42;font-size:15px!important;font-weight:600}
+.ledger-group-boards.has-brace{border-left:2px solid #8ea77a;position:relative}
+.ledger-group-boards.has-brace::before,.ledger-group-boards.has-brace::after{content:'';position:absolute;left:0;width:5px;height:2px;background:#8ea77a}
+.ledger-group-boards.has-brace::before{top:4px}.ledger-group-boards.has-brace::after{bottom:4px}
+.ledger-shared .ledger-dimension{padding-left:8px}
+.ledger-quantity{text-align:right;font-weight:650;color:#36533a;width:44px;background:linear-gradient(transparent 23%,#eef1b8a6 23%,#eef1b8a6 83%,transparent 83%)}
+.ledger-offcuts{border-left:1px dashed #c1cfb4}
+.ledger-offcuts .ledger-dimension{font-size:15px;font-weight:500;padding-left:5px}
+.ledger-offcuts .ledger-quantity{width:30px;font-size:16px}
+.ledger-strip{font-size:10px;letter-spacing:0;color:#8b682a}
+.ledger-none{color:#9aa68c;text-align:center}
+.ledger-card-foot{height:32px;min-height:32px;padding:2px 5px;display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #d4ddc9;background:#f8faf1}
+.ledger-add,.ledger-send{min-height:28px;border-radius:4px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.ledger-add{border:0;color:#456a39;background:transparent}
+.ledger-send{background:#246944;color:white;border:0;font-weight:600}
+.ledger-status{font-size:13px;color:#3d6a32}.ledger-card-foot>span{font-size:12px}
+.ledger-sent{background:#f4f6ef}.ledger-sent .ledger-quantity{background:#edf2e3}
+.ledger-sent .ledger-card-head{background:#e4eddd}
+.row-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row-field{display:grid;gap:6px;font-size:16px}.row-field input,.row-field select{width:100%;min-width:0;min-height:60px;border:1px solid #bfd0b3;border-radius:8px;background:#fffef7;padding:10px;font-size:25px;text-align:center}
+.row-field.full{grid-column:1/-1}.row-field.full input,.row-field select{font-size:20px;text-align:left}
+.row-flags{display:flex;gap:24px;align-items:center;margin:20px 0}.row-flags label{display:flex;align-items:center;gap:10px;min-height:50px}.row-flags input{width:30px;height:30px;accent-color:var(--green)}
+.row-dialog-actions{display:flex;justify-content:space-between;gap:15px;margin-top:20px}
+.row-dialog-actions .primary{flex:1}.row-delete{color:#9b4c35}
+#operatorEditList{display:grid;gap:10px}
+.operator-mode{min-height:0;flex:1;display:flex;flex-direction:column;overflow:auto}
+.cut-days{display:grid;gap:8px}.cut-day>button{width:100%;min-height:44px;justify-content:space-between;text-align:left;padding:8px 12px;font-size:16px}.cut-day>button[aria-expanded=true]{background:#e9f2e9}.cut-day>button small{margin-left:auto;color:var(--muted)}.cut-day>button::after{content:'▾';color:var(--green)}.cut-day>button[aria-expanded=true]::after{content:'▴'}.cut-day-panel{display:grid;gap:8px;padding-top:8px}.swatch{background-size:cover;background-position:center}
+.operator-mode>.heading{margin:0 0 8px;min-height:46px}.operator-mode>.heading h1{font-size:25px}.operator-mode>.heading p{font-size:14px;margin-top:2px}.operator-mode>.heading .button{min-height:44px;font-size:15px;padding:8px 14px}
+.operator-paper{background:#fffef8;border:1px solid #cbd4bf;border-radius:10px;overflow:hidden}
+.operator-paper-head{display:flex;align-items:center;gap:12px;height:54px;padding:8px 18px;background:#f0f4e8;border-bottom:1px solid #c4d2b7}
+.operator-paper-head h2{font-size:25px}.operator-paper-head p{font-size:14px;color:var(--muted)}.operator-paper-head>strong{margin-left:auto;font-size:23px}.operator-paper-head .swatch{width:30px;height:30px}
+.operator-panels{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;padding:0 18px}
+.operator-panels .ledger-table th{font-size:13px;height:22px}
+.operator-panels .ledger-table td{height:var(--operator-row,45px);font-size:clamp(17px,2.1vw,25px)}
+.operator-panels .ledger-group-boards{font-size:20px!important;width:65px}
+.operator-panels .ledger-quantity{width:80px}
+.operator-panels .ledger-dimension{letter-spacing:0}
+.operator-row{cursor:pointer}.operator-row:focus-visible{outline:2px solid #426d31;outline-offset:-2px}
+.operator-row:active{background:#dce9d2}
+.ledger-tick{width:46px;text-align:center;font-size:25px!important;color:#73995d}
+.ledger-done{background:#e2efda}.ledger-done .ledger-dimension{text-decoration:line-through;text-decoration-thickness:1px;color:#73836b}.ledger-done .ledger-quantity{background:#dbeacb}.ledger-done .ledger-tick{color:#246944}
+.operator-paper-foot{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:54px;border-top:1px solid #cbd8c1;background:#f3f7ed;font-size:14px}.operator-paper-foot strong{font-size:17px;white-space:nowrap}.operator-paper-foot>span{color:var(--muted);margin-right:auto}.operator-paper-foot .button{min-height:40px;padding:7px 12px;font-size:14px}
+@media(max-width:1000px){.ledger-card-head>strong{font-size:16px}.ledger-table td{font-size:17px}.operator-paper-foot>span{display:none}.operator-paper-foot .button{margin-left:auto}}
+@media(max-width:699px){.shell:has(.ledger-mode),.shell:has(.operator-mode){height:auto;min-height:100dvh;overflow:visible}.day-spread{display:block}.spread-column{gap:12px}.ledger-card{margin-bottom:12px}.ledger-table td{height:34px!important}.sheet-legend>span:last-child{display:none}.sheet-day h1{font-size:18px}.sheet-day input{max-width:133px;font-size:13px}.sheet-actions{gap:5px}.sheet-actions strong{display:none}.sheet-actions .button{padding:5px 8px;font-size:13px}.ledger-panels{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.row-flags{gap:12px;font-size:15px}.operator-panels{padding:0 8px;gap:8px}.operator-panels .ledger-table td{font-size:16px;height:40px!important}.operator-panels .ledger-group-boards{font-size:15px!important;width:28px}.operator-panels .ledger-quantity{width:32px}.operator-panels .ledger-tick{width:24px;font-size:20px!important}.operator-paper-head{padding:7px 12px}.operator-paper-head h2{font-size:22px}.operator-paper-head>strong{font-size:18px}.sheet-legend{font-size:11px}}
+
+/* Master notebook: a single vertical reading order on paged sheets. */
+.shell:has(.ledger-mode){background:#e9eeea;padding-left:20px;padding-right:20px}
+.ledger-mode{gap:8px}
+.ledger-mode .sheet-toolbar{min-height:38px;gap:12px}
+.ledger-mode .sheet-day{gap:18px}
+.day-step{min-width:38px;min-height:38px;border:1px solid #cbd7cc;border-radius:6px;background:#f6f8f4;font-size:25px;line-height:1;padding:2px 8px;color:#45634b}
+.ledger-mode .day-spread{scrollbar-gutter:stable;overscroll-behavior-y:contain}
+@media(max-width:699px){.ledger-mode .sheet-toolbar{flex-wrap:wrap}.day-step{min-width:34px;min-height:36px}.ledger-mode .sheet-day{gap:6px}}
+.ledger-mode .sheet-day h1{font-size:23px;font-weight:750;letter-spacing:-.6px}
+.ledger-mode .sheet-day input{background:#f6f8f4;border-color:#cbd7cc;border-radius:6px}
+.ledger-mode .sheet-actions .button{background:#f6f8f4;border-color:#cbd7cc}
+.ledger-mode .sheet-actions strong{font-size:16px;font-weight:650;color:#546a59}
+.ledger-mode .day-spread{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:1;min-height:0;background:#fffefa;border:1px solid #d1dbd0;border-radius:8px;padding:3px 0;box-shadow:0 3px 12px #203d1b07;overflow:auto}
+.ledger-mode .ledger-card{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:auto 34px;grid-template-areas:'identity rows' 'actions rows';min-height:98px;flex-shrink:0;background:transparent;border:0;border-bottom:1px solid #dbe2d5;border-radius:0;box-shadow:none}
+.ledger-mode .ledger-card:last-child{border-bottom:0}
+.ledger-mode .ledger-card-head{grid-area:identity;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;height:auto;min-height:0;background:transparent;border:0;padding:9px 12px 1px 16px}
+.ledger-mode .ledger-card-head>strong{font-size:18px;line-height:22px;font-weight:700;max-width:100%;padding-right:15px;color:#243e30}
+.ledger-mode .ledger-settings{position:absolute;top:5px;right:4px;width:27px;min-width:27px;height:27px;min-height:27px;font-size:22px;color:#8b9b86}
+.master-board-amount{font-size:20px;color:#647c58;line-height:24px}
+.master-board-amount b{font-weight:650}.master-board-amount small{font-size:13px;font-weight:400;color:#7b8972}
+.ledger-mode .ledger-panels{grid-area:rows;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;padding:0 16px;border-left:1px solid #e0e6d9}
+.ledger-mode .ledger-card-foot{grid-area:actions;height:34px;min-height:34px;justify-content:flex-start;gap:5px;border:0;background:transparent;padding:0 10px 4px 12px}
+.ledger-mode .ledger-add{min-height:28px;font-size:12px;padding:3px 5px}
+.ledger-mode .ledger-send{min-height:28px;font-size:12px;font-weight:600;padding:4px 11px;background:#2c6549;border-radius:5px}
+.ledger-mode .ledger-table th{height:20px;line-height:20px;font-size:11px;letter-spacing:.02em;color:#8a9681;border-bottom-color:#d3ddc9}
+.ledger-mode .ledger-table td{height:var(--ledger-row,28px);font-size:18px;border-bottom-color:#e6eadf;line-height:1.15}
+.ledger-mode .ledger-dimension{font-weight:500;color:#23495a;letter-spacing:0}
+.ledger-mode .ledger-quantity{width:70px;background:linear-gradient(transparent 22%,#edf1e38c 22%,#edf1e38c 84%,transparent 84%);font-size:18px;color:#304f38}
+.ledger-mode .ledger-group-boards{width:55px;font-size:16px!important;color:#789064}
+.ledger-mode .ledger-group-boards.has-brace{border-left-color:#a0b48d}
+.ledger-mode .ledger-group-boards.has-brace::before,.ledger-mode .ledger-group-boards.has-brace::after{background:#a0b48d}
+.ledger-mode .ledger-offcuts{border-left:1px dashed #d1dcc6}
+.ledger-mode .ledger-offcuts .ledger-dimension{font-size:16px;color:#6d7e64}
+.ledger-mode .ledger-offcuts .ledger-quantity{width:48px;font-size:17px}
+.ledger-mode .ledger-caption{grid-area:identity;align-self:end;font-size:11px;line-height:14px;padding:0 14px;color:#8a967d;transform:translateY(5px)}
+.ledger-mode .ledger-sent{opacity:.72;background:#f4f7ef}
+.ledger-mode .ledger-sent .ledger-card-head{background:transparent}
+
+
+
+@media(max-width:1000px){.shell:has(.ledger-mode){padding-left:12px;padding-right:12px}.ledger-mode .ledger-card{grid-template-columns:153px minmax(0,1fr)}.ledger-mode .ledger-panels{gap:15px;padding:0 12px}.ledger-mode .ledger-card-head{padding-left:12px}.ledger-mode .ledger-card-head>strong{font-size:16px}.ledger-mode .ledger-table td{font-size:17px}.ledger-mode .ledger-offcuts .ledger-dimension{font-size:15px}.ledger-mode .ledger-group-boards{width:40px}.ledger-mode .ledger-quantity{width:48px}}
+@media(max-width:699px){.ledger-mode .sheet-day{gap:8px}.ledger-mode .sheet-day h1{font-size:18px}.ledger-mode .ledger-card{grid-template-columns:105px minmax(0,1fr);min-height:110px}.ledger-mode .ledger-card-head{padding:8px 7px}.ledger-mode .ledger-card-head>strong{font-size:14px;white-space:normal;line-height:17px;padding-right:10px}.master-board-amount{font-size:18px}.master-board-amount small{font-size:11px}.ledger-mode .ledger-card-foot{padding:2px 5px;gap:3px;height:40px}.ledger-mode .ledger-send{font-size:11px;padding:4px 7px}.ledger-mode .ledger-add{font-size:11px;padding:2px}.ledger-mode .ledger-panels{gap:5px;padding:0 6px}.ledger-mode .ledger-table td{font-size:14px}.ledger-mode .ledger-offcuts .ledger-dimension{font-size:12px}.ledger-mode .ledger-group-boards{width:24px;font-size:12px!important}.ledger-mode .ledger-quantity{width:30px;font-size:14px}.ledger-mode .ledger-offcuts .ledger-quantity{width:24px;font-size:13px}}
+
+.ledger-mode .ledger-colour{padding:0 17px 1px 0;min-height:30px;border:0;border-bottom:1px dashed #9cb199;background:transparent;color:#234733;font-size:18px;line-height:22px;font-weight:700;text-align:left;max-width:100%;white-space:normal}
+.ledger-colour .swatch{width:16px;height:16px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.ledger-mode .ledger-colour:disabled{border-bottom-color:transparent;color:#6d7e68;cursor:default}
+.colour-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;max-height:55dvh;overflow:auto}
+.colour-option{min-height:72px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d1ddcb;border-radius:10px;background:#f8faf4;text-align:left;font-size:18px;font-weight:600}
+.colour-option[aria-pressed=true]{background:#e5f0df;border-color:#5b8a4b}.colour-option .swatch{width:34px;height:34px}
+#colourSearch{font-size:19px;min-height:56px;text-align:left}
+.trial-pallet{position:fixed;z-index:4;width:min(350px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:hidden;border:1px solid #a8bba0;border-radius:13px;background:#fffef8;box-shadow:0 12px 42px #1c351c35}
+.trial-pallet-handle{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#214f37;color:white;padding:9px 12px;min-height:50px;cursor:grab;touch-action:none;user-select:none}
+.trial-pallet-handle:active{cursor:grabbing}.trial-pallet-handle strong{font-size:17px;font-weight:650}
+.trial-pallet-handle button{width:38px;height:34px;border:1px solid #ffffff60;border-radius:7px;background:#ffffff12;color:white;font-size:23px;line-height:1}
+.trial-pallet-body{padding:12px;max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain}
+#trialPalletItems{max-height:36dvh;overflow:auto}.pallet-empty{font-size:16px;color:#718067;padding:10px 2px 18px}
+.pallet-item{padding:10px 0;border-bottom:1px solid #dce4d1;display:grid;gap:3px}.pallet-item>strong{font-size:16px;color:#385335}.pallet-item>span{font-size:17px}
+.pallet-item-controls{display:flex;align-items:center;gap:10px;margin-top:6px}.pallet-item-controls input{width:105px;min-height:44px;border:1px solid #c3d2b6;border-radius:7px;background:white;padding:7px 10px;font-size:20px;font-weight:600}.pallet-remove{min-width:44px;min-height:44px;margin-left:auto;border:0;border-radius:7px;background:#f5e9e2;color:#925c44;font-size:24px}
+#trialPalletTotal{margin:12px 0;font-size:16px;font-weight:650;color:#4f6844}#trialPalletClose{width:100%;min-height:54px;font-size:16px}#trialPalletSent{display:block;font-size:13px;color:#7b8c6d;margin-top:9px}
+.row-pallet{min-height:34px;padding:6px 9px;border:1px solid #b5cca5;border-radius:6px;background:#eaf3e2;color:#39602d;font-size:14px;font-weight:650}.row-pallet:disabled{opacity:.45}
+.operator-panels .ledger-offcuts .ledger-quantity{width:44px}
+@media(max-width:850px){.ledger-mode .ledger-colour{font-size:16px}.operator-panels{gap:12px;padding:0 10px}.operator-panels .ledger-group-boards{width:37px;font-size:16px!important}.operator-panels .ledger-quantity{width:46px}.operator-panels .ledger-tick{width:26px;font-size:20px!important}.row-pallet{font-size:12px;padding:6px}.operator-panels .ledger-dimension{font-size:17px}}
+@media(max-width:550px){.colour-options{grid-template-columns:1fr}.colour-option{min-height:64px}.ledger-mode .ledger-colour{font-size:14px}.row-pallet{font-size:10px;padding:4px}.operator-panels .ledger-dimension{font-size:14px}.trial-pallet{width:min(310px,calc(100vw - 16px))}}
+
+/* Consistent paper, controls and touch feedback; existing workflow is retained. */
+body{--ink:#203c30;--muted:#68796c;--green:#286647;--dark:#214e37;--line:#d8e1d5;background:#edf1ec}
+button{transition:background-color .14s,border-color .14s,box-shadow .14s}
+.shell:has(.ledger-mode){background:#e9eeea;padding-left:22px;padding-right:22px}
+.ledger-mode{gap:11px}
+.ledger-mode .sheet-toolbar{min-height:44px}
+.ledger-mode .sheet-day{gap:16px}
+.ledger-mode .sheet-day h1{font-size:25px;letter-spacing:-.85px;color:#243d31}
+.day-control{display:flex;align-items:center;background:#fffefb;border:1px solid #cad7c8;border-radius:9px;overflow:hidden;box-shadow:0 1px 3px #22391505}
+.day-control .day-step{min-height:42px;min-width:40px;border:0;background:transparent;border-radius:0;color:#4a6b45;font-size:25px}
+.ledger-mode .day-control input{height:42px;max-width:150px;border:0;border-left:1px solid #e5ebe0;border-right:1px solid #e5ebe0;border-radius:0;background:transparent;padding:5px 10px;font-size:15px;font-weight:550}
+.ledger-mode .sheet-actions{gap:9px}
+.ledger-mode .sheet-actions strong{font-size:16px;color:#6c7d63;margin-right:4px}
+.ledger-mode .sheet-actions .button{min-height:42px;padding:8px 15px;border-radius:8px;background:#f7f9f4;border-color:#ccd8c8;box-shadow:0 1px 3px #263e1604}
+.ledger-mode .sheet-actions .add-colour{background:var(--green);border-color:var(--green);color:white}
+.ledger-mode .day-spread{border-color:#d1dccb;border-radius:11px;background:#fffefb;box-shadow:0 3px 12px #263c1a06;padding-top:2px;scrollbar-color:#bdcbb6 transparent;scrollbar-width:thin}
+.ledger-mode .ledger-card{border-bottom-color:#d9e2d0}
+.ledger-mode .ledger-card-head{padding:14px 14px 3px 17px;background:#f9faf4}
+.ledger-mode .ledger-colour{font-size:18px;letter-spacing:-.25px;line-height:23px;border-bottom-color:#bacbb0;padding-bottom:4px;min-height:35px}
+.master-board-amount{font-size:23px;line-height:28px;color:#59774c}
+.master-board-amount small{font-size:13px;color:#829277}
+.ledger-mode .ledger-settings{top:11px;right:7px;color:#718866;border-radius:5px}
+.ledger-mode .ledger-card-foot{background:#f9faf4;height:40px;min-height:40px;padding:2px 10px 7px 14px}
+.ledger-mode .ledger-card{grid-template-rows:auto 40px}
+.ledger-mode .ledger-add{min-height:32px;padding:5px 7px;font-size:13px}
+.ledger-mode .ledger-send{min-height:32px;padding:6px 11px;border-radius:6px;font-size:12px;box-shadow:0 1px 3px #1f3a1712}
+.ledger-mode .ledger-panels{border-left-color:#e0e6d9;padding-left:19px;padding-right:19px;gap:26px}
+.ledger-mode .ledger-table th{height:24px;line-height:24px;font-size:11px;letter-spacing:.03em;color:#7b8d70;border-bottom-color:#cfdcc2}
+.ledger-mode .ledger-table td{height:var(--ledger-row,36px);border-bottom-color:#e7ecdf;font-size:18px}
+.ledger-mode .ledger-dimension{color:#315466;font-weight:550}
+.ledger-mode .ledger-quantity{background:linear-gradient(transparent 23%,#edf2e47d 23%,#edf2e47d 82%,transparent 82%);color:#34513a}
+.ledger-mode .ledger-group-boards{color:#6e875f}
+.ledger-mode .ledger-offcuts .ledger-dimension{color:#6b8062;font-size:16px}
+.ledger-mode .ledger-sent{opacity:1;background:#f5f7f0}
+.ledger-mode .ledger-sent .ledger-card-head,.ledger-mode .ledger-sent .ledger-card-foot{background:#eef3e8}
+.ledger-mode .ledger-sent .ledger-dimension{color:#607869}
+.ledger-mode .ledger-status{font-size:12px;color:#54704a;background:#e3eddc;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.ledger-mode .ledger-card-foot>span:last-child{color:#7e8d75;font-size:11px}
+.dialog{border:1px solid #cfdbc8;border-radius:16px;box-shadow:0 22px 75px #16352130;background:#fffefb;padding:27px}
+.dialog::backdrop{background:#1831219c;backdrop-filter:blur(3px)}
+.dialog-header h2{font-size:23px;letter-spacing:-.45px}
+.close{background:#f0f4eb;border-color:#dbe5d3;border-radius:9px;min-width:46px;height:46px;color:#668059}
+.colour-options{gap:11px;margin-top:19px;padding:2px}
+.colour-option{min-height:74px;padding:13px 15px;border-radius:10px;background:#f8faf5;border-color:#d8e2d1;font-size:17px;font-weight:600}
+.colour-option .swatch{border-radius:7px;width:36px;height:36px;border:1px solid #00000018;box-shadow:inset 0 0 0 2px #ffffff30}
+.colour-option[aria-pressed=true]{background:#eaf2e3;border-color:#79996a;box-shadow:inset 0 0 0 1px #79996a}
+.colour-option[aria-pressed=true]::after{content:'✓';margin-left:auto;color:#477437;font-size:20px}
+#colourSearch{background:#fff;border-color:#cbdac1;border-radius:9px;min-height:54px;font-size:18px}
+.row-field{color:#687d5d;font-size:15px}.row-field input{border-color:#c9d7bd;border-radius:9px;background:#fcfdf8}
+.trial-pallet{border-color:#a9bea0;border-radius:14px;background:#fffefb;box-shadow:0 6px 18px #15351d15,0 20px 48px #15351d24}
+.trial-pallet-handle{min-height:54px;padding:8px 11px;background:#28553d;gap:9px}
+.trial-pallet-handle::before{content:'⋮⋮';color:#a6c19d;font-size:19px;letter-spacing:0}
+.trial-pallet-handle strong{margin-right:auto;font-size:16px;letter-spacing:-.15px}
+.trial-pallet-handle button{height:38px;min-width:38px;background:#ffffff0a;border-color:#ffffff30;border-radius:7px}
+.trial-pallet-body{padding:13px}
+.pallet-empty{font-size:15px;line-height:1.55;padding:18px 13px;background:#f4f7ef;border:1px dashed #cfddc5;border-radius:9px;margin:0 0 10px;color:#708361}
+.pallet-item{padding:12px 2px;border-bottom-color:#e0e8d8}
+.pallet-item>strong{font-size:15px;color:#6b805e}.pallet-item>span{font-size:18px;font-weight:600;color:#354f37}
+.pallet-item-controls input{background:#fff;border-color:#ccdabe;border-radius:8px;min-height:46px}
+.pallet-remove{background:#f7eee9;color:#9a6c54;border-radius:8px}
+#trialPalletTotal{font-size:15px;color:#6a805c;font-weight:600}
+#trialPalletClose{min-height:54px;border-radius:9px;background:#2d6748;border-color:#2d6748}
+.row-pallet{min-height:40px;background:#e9f2e0;border-color:#bfd1b0;border-radius:7px;padding:7px 10px;font-size:13px}
+.row-pallet:disabled{opacity:1;background:#f1f5ec;border-color:#dfe7d7;color:#9aa98f}
+.operator-paper{border-radius:12px;box-shadow:0 3px 12px #223b1605}
+.operator-paper-head{background:#f1f5e9;border-bottom-color:#d7e1c9}
+.operator-paper-foot{background:#f7faf2;border-top-color:#d8e2ce}
+@media(hover:hover){.colour-option:hover{border-color:#92ad80;background:#f0f5e9}.ledger-mode .ledger-colour:not(:disabled):hover{color:#174e2d;border-bottom-color:#548345}.ledger-mode .ledger-edit-row:hover{background:#f2f6e9;outline-color:#b6caa3}.day-step:hover{background:#edf3e6}.row-pallet:not(:disabled):hover{background:#dceccc}.ledger-settings:hover{background:#eaf1e0}}
+@media(max-width:1000px){.ledger-mode .ledger-card-head{padding-left:12px}.ledger-mode .ledger-panels{padding:0 13px;gap:16px}.ledger-mode .sheet-day{gap:10px}.ledger-mode .sheet-day h1{font-size:22px}.ledger-mode .day-control input{max-width:137px}.ledger-mode .sheet-actions .button{padding:7px 12px}.ledger-mode .ledger-colour{font-size:16px}}
+@media(max-width:699px){.shell:has(.ledger-mode){padding-left:10px;padding-right:10px}.ledger-mode .sheet-toolbar{gap:9px}.ledger-mode .sheet-day{gap:7px}.ledger-mode .sheet-day h1{font-size:19px}.day-control .day-step{min-width:34px}.ledger-mode .day-control input{max-width:132px;font-size:14px}.ledger-mode .sheet-actions{width:100%;justify-content:flex-end}.ledger-mode .ledger-panels{padding:0 7px;gap:7px}.ledger-mode .ledger-colour{font-size:14px}.master-board-amount{font-size:20px}.ledger-mode .ledger-card-foot{padding-left:5px;padding-right:4px;gap:2px}.ledger-mode .ledger-add,.ledger-mode .ledger-send{font-size:11px;padding:5px}.ledger-mode .ledger-table td{font-size:15px}.ledger-mode .ledger-offcuts .ledger-dimension{font-size:13px}.ledger-mode .ledger-status{font-size:10px}.dialog{padding:20px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+</style>
+<style>
+/* Shared layout for every workstation. */
+.shell,.shell:has(.ledger-mode,.operator-mode){max-width:none;padding-left:20px;padding-right:20px;background:#e9eeea}
+:is(.shell,.shell:has(.ledger-mode,.operator-mode))>:is(.top,.roles,main,.bottom-tools){width:100%;max-width:1220px;margin-inline:auto}
+.shell>.top{height:39px;min-height:39px;color:#244536}
+.top .brand{font-size:16px}
+.top .quiet{min-height:30px;padding:3px 10px;font-size:13px}
+.top #history{min-inline-size:7em}
+.shell>.roles{margin-block:2px 11px;padding:4px;gap:4px;flex-shrink:0;border:1px solid #d4dfd2;border-radius:9px;background:#dde6dc}
+.roles .role{min-height:42px;border-radius:7px;font-size:15px;font-weight:600;letter-spacing:-.1px}
+.roles .role svg{width:18px;height:18px}
+.roles .role[aria-current]{border-radius:6px;background:#fffefb;box-shadow:0 1px 5px #1f3c1710;color:#224e34}
+.heading,.operator-mode>.heading,.ledger-mode .sheet-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;margin:0 0 16px}
+.heading h1,.operator-mode>.heading h1,.ledger-mode .sheet-day h1{font-size:28px;line-height:1.2;font-weight:750;letter-spacing:-.7px;color:#243d31}
+.heading .button,.operator-mode>.heading .button,.ledger-mode .sheet-actions .button{min-height:48px;padding:10px 16px;border-radius:9px;font-size:16px}
+.heading p,.operator-mode>.heading p{font-size:15px;color:var(--muted)}
+@media(max-width:699px){.heading,.operator-mode>.heading,.ledger-mode .sheet-toolbar{flex-wrap:wrap;gap:10px}.heading h1,.operator-mode>.heading h1,.ledger-mode .sheet-day h1{font-size:23px}}
+.book-days{overflow:auto;min-height:0;align-content:start;padding:3px;scrollbar-gutter:stable}
+.ledger-mode .book-days .day-spread{overflow:visible}
+.cut-day-panel .operator-paper-head{height:auto;min-height:54px}
+.cut-day-panel .operator-paper-head>div{min-width:0;overflow-wrap:anywhere}
+.cut-day-panel .operator-paper-head>strong{white-space:nowrap}
+.ledger-mode [data-ledger-status="cut"],.cut-day [data-ledger-status="cut"]{background:#e2f1e4}
+.ledger-mode [data-ledger-status="stored"],.cut-day [data-ledger-status="stored"]{background:#e7e8e7}
+.ledger-mode tr[data-ledger-status] .ledger-quantity{background:transparent}
+.cut-day>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px}
+.cut-day-summary{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px}
+.cut-day-progress{padding:3px 6px;border-radius:4px;color:var(--ink);font-size:.875rem;white-space:nowrap}
+.inline-row-form{grid-column:1/-1;margin:8px 12px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.inline-row-form .row-form-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.inline-row-form input[type=number]{min-width:0;width:100%}
+.inline-row-form .row-dialog-actions{flex-wrap:wrap;margin-top:10px}
+@media(max-width:600px){.inline-row-form .row-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pallet-queue{display:grid;gap:16px;align-content:start}
+.pallet-queue .operator-paper-head{height:auto;min-height:54px}
+.pallet-queue .operator-paper-head>strong{white-space:nowrap}
+.pallet-queue .operator-paper-foot{flex-wrap:wrap}
+.pallet-summary{margin:0;padding:0 16px;list-style:none}
+.pallet-summary li{display:flex;align-items:center;gap:10px;padding:10px 0}
+.pallet-summary li+li{border-top:1px solid var(--line)}
+.pallet-summary li>span{overflow-wrap:anywhere}
+.pallet-summary .swatch{width:28px;height:28px}
+.pallet-summary .pallet-quantity{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pallet-labels{display:grid;gap:8px;max-height:55dvh;overflow:auto}
+.pallet-labels a{justify-content:space-between;text-decoration:none}
+.shell>#activityHistory{width:100%;max-width:1220px;margin-inline:auto;min-height:0;flex:1;overflow:auto}
+.activity-stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.activity-stages button{min-height:44px;padding:8px 14px}
+.activity-stages [aria-pressed=true]{background:var(--green);color:white}
+.activity-items{margin:8px 0 0;padding:0;list-style:none}
+.activity-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.activity-item strong{white-space:nowrap}
+.roles:has(.recut-tab){grid-template-columns:repeat(6,minmax(0,1fr))}
+.recut-mode{min-height:0;flex:1;overflow:auto}
+.recut-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px)}
+.recut-search{display:grid;grid-template-columns:minmax(150px,1.8fr) repeat(2,minmax(100px,1fr)) auto;gap:12px;align-items:end}
+.recut-panel .row-field :is(input,select){min-height:48px;font-size:17px}
+.recut-panel .button{min-height:48px;padding:8px 14px;font-size:16px}
+.recut-selection{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.recut-stock{display:grid;gap:8px;padding:0;border:0;margin:16px 0}
+.recut-stock [data-parts]{display:grid;gap:8px;margin-top:8px}
+.recut-choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.recut-choice:has(:checked){background:var(--soft);border-color:var(--green)}
+.recut-choice input{width:20px;height:20px;accent-color:var(--green)}
+.recut-choice strong,.recut-choice small{display:block;overflow-wrap:anywhere}
+.recut-booking{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:12px}
+.recut-booking .row-field{max-width:125px}
+.recut-panel [role=status]{min-height:1.45em;margin-top:10px}
+.recut-panel [role=status][data-error=true]{color:#8f292b}
+.recut-marked{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.recut-marked header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.recut-marked h2{font-size:20px}
+.recut-marked-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.recut-marked-groups section{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.recut-marked-groups h3{background:var(--soft);padding:8px 12px;font-size:16px}
+.recut-marked-groups ul{list-style:none;padding:0;margin:0}
+.recut-marked-groups li{font-size:15px}
+.recut-marked-groups li+li{border-top:1px solid var(--line)}
+.recut-marked-groups li:not(:has(button)){padding:8px 12px}
+.recut-marked-groups li button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;background:white;text-align:left}
+.recut-marked-groups li button:is(:hover,[aria-pressed=true]):not(:disabled){background:var(--soft)}
+.recut-marked-groups li span{overflow-wrap:anywhere}
+.recut-marked-groups li button>strong{white-space:nowrap}
+.recut-marked-groups small{display:block;color:var(--muted)}
+.recut-job-views button:last-child{margin-left:auto}
+.recut-jobs h2{font-size:22px}
+.recut-job-group{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.recut-job-group h3{padding:10px 14px;background:var(--soft);font-size:16px;overflow-wrap:anywhere}
+.recut-job-row{display:grid;align-items:center;gap:12px;width:100%;padding:12px 14px}
+.recut-job-row{grid-template-columns:minmax(0,1fr) auto 12px;min-height:64px;border:0;background:white;text-align:left}
+.recut-job-row:focus-visible{outline-offset:-4px}
+.recut-job-row:hover{background:#f4f8f2}
+.recut-job-row+.recut-job-row{border-top:1px solid var(--line)}
+.recut-job-part,.recut-job-amount{display:grid;gap:2px;min-width:0}
+.recut-job-part{overflow-wrap:anywhere}
+.recut-job-part small,.recut-job-amount small,.recut-job-empty,.recut-job-dialog .dialog-header small{color:var(--muted);font-size:14px}
+.recut-job-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+.recut-job-amount strong{font-size:18px;line-height:1.2}
+.recut-job-counts{display:grid;grid-template-columns:repeat(2,minmax(80px,1fr));gap:10px}
+.recut-job-counts .recut-job-amount:last-child strong,.recut-job-arrow{color:var(--green)}
+.recut-job-arrow{font-size:24px}
+.recut-work-card{padding:8px;display:grid;gap:8px}
+.recut-work-card>.recut-job-part strong{font-size:21px}
+.recut-work-task{grid-template-columns:max-content minmax(max-content,1fr) max-content;align-items:start;gap:clamp(4px,1vw,12px);max-width:100%;overflow-x:auto;font-size:clamp(12px,2.1vw,16px)}
+.recut-work-card .recut-work-colour{display:flex;align-items:center;gap:5px;min-height:36px;padding:0 6px;border-radius:6px;background:var(--soft);font-size:inherit;white-space:nowrap}
+.recut-work-colour:empty{visibility:hidden;padding:0}
+.recut-work-colour .swatch{width:16px;height:16px;border-radius:4px;background-position:center;background-size:cover}
+.recut-work-sources{list-style:none;display:grid;grid-template-columns:max-content auto minmax(max-content,1fr);margin:0;padding:0}
+.recut-work-sources li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;gap:clamp(4px,1vw,12px);min-height:36px;padding:0 2px}
+.recut-work-sources li+li{border-top:1px solid var(--line)}
+.recut-cut-arrow{color:var(--green);font-size:1.15em}
+.recut-cut-metric{display:flex;align-items:baseline;gap:clamp(3px,.7vw,10px);white-space:nowrap}
+.recut-cut-metric small{color:var(--muted);font-size:.85em}
+.recut-cut-amount{font-variant-numeric:tabular-nums}
+.recut-cut-target .recut-cut-amount{color:var(--green)}
+.recut-work-actions{display:flex;gap:4px}
+.recut-work-icon{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:7px;background:white;color:var(--muted)}
+.recut-work-icon svg{width:18px;height:18px}
+.recut-work-done{border-color:#cbdcc8;background:var(--soft);color:var(--green)}
+.recut-work-task[data-state=pending]{background:#edf0f0;border-color:#cdd4d4;color:#56605f}
+.recut-work-task[data-state=pending] :is(.recut-work-colour,.recut-work-icon){background:#e2e7e7;border-color:#cdd4d4}
+.recut-work-task[data-state=pending] :is(.recut-cut-arrow,.recut-cut-amount,.recut-work-done){color:inherit}
+.recut-work-task[data-state=complete]{background:#e6f4e3;border-color:#b4d2ab;color:#254d28}
+.recut-work-task[data-state=complete] :is(.recut-work-colour,.recut-work-done){background:#d7ebd2;border-color:#b4d2ab}
+@media(max-width:520px){
+  .recut-panel.recut-workshop-view{padding-inline:6px}
+  .recut-work-task{padding:3px}
+  .recut-work-task,.recut-work-sources li{gap:3px}
+  .recut-work-card .recut-work-colour{padding-inline:3px}
+  .recut-work-colour .swatch{display:none}
+  .recut-work-actions{gap:2px}
+  .recut-work-icon{width:32px}
+}
+.recut-job-empty{padding:10px 14px}
+.recut-job-status:empty{display:none}
+.recut-job-dialog{width:min(690px,calc(100% - 24px))}
+.recut-job-dialog .dialog-header{align-items:flex-start}
+.recut-job-dialog .dialog-header h2{overflow-wrap:anywhere}
+.recut-job-dialog .close{min-width:44px;height:44px}
+.recut-job-figures{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;padding:12px;background:var(--soft);border-radius:10px}
+.recut-job-figures .recut-job-part,.recut-job-figures .row-field{display:flex;align-items:center;gap:6px;min-width:0}
+.recut-job-figures .recut-job-part strong{white-space:nowrap;font-size:21px}
+.recut-job-figures .recut-job-part small{overflow-wrap:normal}
+.recut-job-figures .row-field input{width:clamp(54px,12vw,85px);min-height:44px;padding:5px;font-weight:650}
+.recut-job-editor,.recut-material-picker,.recut-source-block,.recut-source-list,.recut-picker-results{display:grid;gap:12px}
+.recut-job-actions,.recut-source-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.recut-source-line{border:1px solid var(--line);padding:10px;border-radius:8px}
+.recut-source-line .recut-job-part{flex:1;min-width:115px}
+.recut-source-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.recut-source-line .row-field{max-width:125px}
+.recut-source-block .recut-job-balance,.recut-job-dialog .recut-job-status{margin:0;font-size:15px}
+.recut-job-dialog [data-error=true]{color:#8f292b}
+.recut-job-footer{justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px}
+.recut-material-filter{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+.recut-picker-results{gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.recut-picker-results h4{margin:0;padding:9px 14px;background:var(--soft);font-size:15px}
+.recut-picker-results .recut-job-row:has(.recut-job-amount){grid-template-columns:minmax(0,1fr) auto 12px}
+.recut-picker-results .recut-job-row:not(:has(.recut-job-amount)){grid-template-columns:minmax(0,1fr) 12px}
+.recut-material-picker>button{justify-self:start}
+@media(max-width:500px){
+  .recut-job-views button:last-child{margin-left:0}
+  .recut-job-group .recut-job-row{grid-template-columns:minmax(0,1fr) 12px;gap:6px}
+  .recut-job-group .recut-job-arrow{grid-column:2;grid-row:1/3}
+  .recut-job-counts{grid-column:1;grid-row:2;justify-content:start;grid-template-columns:repeat(2,max-content);gap:14px}
+  .recut-job-counts .recut-job-amount{display:flex;align-items:baseline;gap:5px}
+  .recut-job-counts .recut-job-amount strong,.recut-job-counts .recut-job-amount small{font-size:13px}
+  .recut-material-filter{grid-template-columns:1fr 1fr}
+  .recut-material-filter>button{grid-column:1/-1}
+  .recut-job-figures .recut-job-part,.recut-job-figures .row-field{font-size:13px}
+  .recut-job-figures .recut-job-part small{font-size:13px}
+  .recut-job-figures .recut-job-part strong{font-size:18px}
+  .recut-source-counts{order:1;width:100%}
+  .recut-source-line .row-field{max-width:none}
+}
+@media(max-width:600px){.recut-marked-groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){.roles:has(.recut-tab){grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.recut-search{grid-template-columns:repeat(2,minmax(0,1fr))}.recut-search>:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<!-- CUTTING_DEMO_BANNER_START --><div id="cutting-preview-banner" class="trial" hidden>TABLETES PRÓBA · Mintaadatok, helyi mentés</div><!-- CUTTING_DEMO_BANNER_END -->
+<div class="shell">
+  <header class="top"><div class="brand">Divian-HUB <small>Gépterem</small></div><div class="top-tools"><button class="quiet" id="help">Segítség</button><button class="quiet" id="history" aria-controls="activityHistory" aria-expanded="false">Előzmények</button></div></header>
+  <nav class="roles" id="roles" aria-label="Munkakör választása"></nav>
+  <main id="main"></main>
+  <main id="activityHistory" hidden></main>
+  <footer class="bottom-tools"><span class="saved" id="saved" role="status" aria-live="polite"></span><button class="quiet" id="reset">Minta újrakezdése</button></footer>
+</div>
+<aside id="trialPallet" class="trial-pallet" aria-label="Mozgatható raklapkészítő" hidden>
+  <header id="trialPalletHandle" class="trial-pallet-handle" title="A fejlécnél fogva húzható" tabindex="0" aria-label="Raklapablak mozgatása; nyílbillentyűkkel is mozgatható"><strong id="trialPalletTitle">Aktív raklap</strong><button id="trialPalletCollapse" type="button" aria-label="Raklapablak összecsukása vagy kinyitása" aria-controls="trialPalletBody" aria-expanded="true">−</button></header>
+  <div id="trialPalletBody" class="trial-pallet-body"><div id="trialPalletItems"></div><p id="trialPalletTotal"></p><p id="trialPalletError" class="field-error" role="status" hidden></p><button id="trialPalletClose" class="button primary">Raklap lezárása és átadása</button><small id="trialPalletSent"></small></div>
+</aside>
+<dialog class="dialog" id="colourDialog" aria-labelledby="colourTitle">
+  <div class="dialog-header"><h2 id="colourTitle">Szín beállításai</h2><button class="close" data-close="colourDialog" aria-label="Bezárás">×</button></div>
+  <div class="row-form-grid"><label class="row-field full">Vágás neve · opcionális<input id="ledgerName" maxlength="80"></label></div>
+  <button id="saveLedgerBlock" class="button" style="width:100%;margin-top:18px">Mentés újrahasználható blokként</button>
+  <div class="row-dialog-actions"><button id="deleteLedgerColour" class="button row-delete">Szín törlése</button><button id="saveLedgerColour" class="button primary">Mentés</button></div>
+</dialog>
+<dialog class="dialog" id="colourPickerDialog" aria-labelledby="colourPickerTitle"><div class="dialog-header"><h2 id="colourPickerTitle">Melyik szín?</h2><button class="close" data-close="colourPickerDialog" aria-label="Bezárás">×</button></div><label class="row-field">Szín keresése<input id="colourSearch" type="search" autocomplete="off" placeholder="Kezdj el gépelni…"></label><div id="colourOptions" class="colour-options"></div></dialog>
+<dialog class="dialog" id="operatorEditDialog" aria-labelledby="operatorEditTitle"><div class="dialog-header"><h2 id="operatorEditTitle">Melyik méretet módosítod?</h2><button class="close" data-close="operatorEditDialog" aria-label="Bezárás">×</button></div><div id="operatorEditList"></div></dialog>
+<dialog class="dialog" id="palletLabelsDialog" aria-labelledby="palletLabelsTitle"><div class="dialog-header"><h2 id="palletLabelsTitle">Raklapcímkék</h2><button class="close" data-close="palletLabelsDialog" aria-label="Bezárás">×</button></div><div id="palletLabelList" class="pallet-labels"></div></dialog>
+<dialog class="dialog" id="numberDialog" aria-labelledby="numberTitle">
+  <div class="dialog-header"><h2 id="numberTitle">Eltérő darabszám</h2><button class="close" data-close="numberDialog" aria-label="Bezárás">×</button></div>
+  <p id="numberDescription"></p>
+  <div class="key-display"><button id="minus" aria-label="Eggyel kevesebb">−</button><div><div class="key-number" id="numberValue" aria-live="polite">0</div><div class="key-label" id="numberUnit">darab</div></div><button id="plus" aria-label="Eggyel több">+</button></div>
+  <div class="keypad" id="keypad"></div><p class="field-error" id="numberError" role="alert" hidden></p>
+  <button class="button primary key-save" id="numberSave">Mennyiség mentése</button>
+</dialog>
+<dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-header"><h2 id="helpTitle">A füzet digitális lapja</h2><button class="close" data-close="helpDialog" aria-label="Bezárás">×</button></div>
+  <div class="help-copy">
+    <div><strong>Napok és színek</strong><span>A dátumra koppintva nyílik meg a nap. A Szabászmester nézetben a dátummezővel másik napot is választhatsz. A megnyitott füzetlapon minden szín egymás alatt látható.</span></div>
+    <div><strong>Beírás és javítás</strong><span>Új mérethez koppints a + Sor gombra, majd töltsd ki a vágás alatti mezőket. Meglévő méret javításához érintsd meg a sorát.</span></div>
+    <div><strong>Egyszerű színválasztás</strong><span>Érintsd meg közvetlenül a szín nevét. A kereshető, nagy gombos választóban egy érintés menti a színt. A + Szín gomb és a blokkok is ezzel indulnak. Az opcionális vágásnév a hárompontos menüben maradt.</span></div>
+    <div><strong>Kiküldés színenként</strong><span>Minden színnél saját kiküldőgomb van. A többiek ettől még a füzetben maradnak.</span></div>
+    <div><strong>Vágás és raklapozás</strong><span>A szabász a méretsorra koppintva jelöli a vágást, majd a Raklapra gombbal pakol. A raklapablak a fejlécénél fogva mozgatható és összecsukható. A darabszám javítható, a tétel levehető. A Raklap lezárása és átadása gomb küldi a raklapot a fóliázóhoz.</span></div>
+    <div><strong>Fóliázás és elpakolás</strong><span>A raklapkártyán színenként látod a darabszámot. Eltérés esetén használd a Darabszám módosítása gombot. Ha elkészültél, jelöld késznek a teljes raklapot.</span></div>
+  </div>
+  <p>A 199 táblás terv másolatával működő próba. Az éles gyártási adatokat nem módosítja; nyomtatás és többfelhasználós adatkapcsolat még nincs bekötve.</p>
+</dialog>
+
+<dialog class="dialog" id="resetDialog" aria-labelledby="resetTitle"><div class="dialog-header"><h2 id="resetTitle">Újrakezded a mintát?</h2><button class="close" data-close="resetDialog" aria-label="Bezárás">×</button></div><p>Csak ennek a próbának a helyi módosításai törlődnek. Az éles adatokhoz nem nyúlunk.</p><button class="button primary key-save" id="confirmReset">Minta újrakezdése</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button id="toastUndo" hidden>Visszavonás</button></div>
+<!-- CUTTING_LIVE_ASSETS -->
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='divian-gepterem-tablet-trial-v3';
+const LIVE=window.CUTTING_LIVE||null;
+const workEnabled=!LIVE||LIVE.canManage;
+/* CUTTING_SAMPLE_START */
+const SAMPLE199 = {"day":"2026-01-15","total_boards":199,"plans":[{"id":"sample-plan-1","colour":"Fehér","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-1-mainRows-1","sizeMode":"manual","width":"724","height":"505","boards":"24","pieces":"289","strip100":false},{"id":"sample-1-mainRows-2","sizeMode":"manual","width":"720","height":"330","boards":"12","pieces":"217","strip100":false},{"id":"sample-1-mainRows-3","sizeMode":"manual","width":"763","height":"330","boards":"8","pieces":"145","strip100":false},{"id":"sample-1-mainRows-4","sizeMode":"manual","width":"824","height":"505","boards":"8","pieces":"97","strip100":false},{"id":"sample-1-mainRows-5","sizeMode":"manual","width":"563","height":"330","boards":"8","pieces":"193","strip100":false},{"id":"sample-1-mainRows-6","sizeMode":"manual","width":"563","height":"320","boards":"4","pieces":"97","strip100":false},{"id":"sample-1-mainRows-7","sizeMode":"manual","width":"863","height":"320","boards":"4","pieces":"73","strip100":false},{"id":"sample-1-mainRows-8","sizeMode":"manual","width":"763","height":"320","boards":"8","pieces":"145","strip100":false},{"id":"sample-1-mainRows-9","sizeMode":"manual","width":"663","height":"330","boards":"4","pieces":"97","strip100":false},{"id":"sample-1-mainRows-10","sizeMode":"manual","width":"363","height":"330","boards":"4","pieces":"85","strip100":false},{"id":"sample-1-mainRows-11","sizeMode":"manual","width":"363","height":"320","boards":"","pieces":"85","strip100":false},{"id":"sample-1-mainRows-12","sizeMode":"manual","width":"413","height":"330","boards":"4","pieces":"73","strip100":false},{"id":"sample-1-mainRows-13","sizeMode":"manual","width":"413","height":"320","boards":"","pieces":"73","strip100":false}],"offcutRows":[{"id":"sample-1-offcutRows-1","sizeMode":"manual","width":"963","height":"330","pieces":""},{"id":"sample-1-offcutRows-2","sizeMode":"manual","width":"963","height":"320","pieces":""},{"id":"sample-1-offcutRows-3","sizeMode":"manual","width":"613","height":"330","pieces":""},{"id":"sample-1-offcutRows-4","sizeMode":"manual","width":"263","height":"330","pieces":""},{"id":"sample-1-offcutRows-5","sizeMode":"manual","width":"213","height":"330","pieces":""},{"id":"sample-1-offcutRows-6","sizeMode":"manual","width":"213","height":"320","pieces":""}]},{"id":"sample-plan-2","colour":"Kasmír","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-2-mainRows-1","sizeMode":"manual","width":"824","height":"570","boards":"4","pieces":"24","strip100":false},{"id":"sample-2-mainRows-2","sizeMode":"manual","width":"874","height":"570","boards":"","pieces":"13","strip100":false},{"id":"sample-2-mainRows-3","sizeMode":"manual","width":"2017","height":"550","boards":"16","pieces":"49","strip100":false},{"id":"sample-2-mainRows-4","sizeMode":"manual","width":"563","height":"550","boards":"","pieces":"13","strip100":false},{"id":"sample-2-mainRows-5","sizeMode":"manual","width":"563","height":"530","boards":"","pieces":"37","strip100":false},{"id":"sample-2-mainRows-6","sizeMode":"manual","width":"720","height":"330","boards":"","pieces":"33","strip100":false}],"offcutRows":[]},{"id":"sample-plan-3","colour":"San Remo","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-3-mainRows-1","sizeMode":"manual","width":"824","height":"505","boards":"11","pieces":"97","strip100":true},{"id":"sample-3-mainRows-2","sizeMode":"manual","width":"598","height":"720","boards":"4","pieces":"37","strip100":false},{"id":"sample-3-mainRows-3","sizeMode":"manual","width":"298","height":"720","boards":"","pieces":"9","strip100":false},{"id":"sample-3-mainRows-4","sizeMode":"manual","width":"448","height":"720","boards":"3","pieces":"37","strip100":false},{"id":"sample-3-mainRows-5","sizeMode":"manual","width":"763","height":"290","boards":"","pieces":"43","strip100":false},{"id":"sample-3-mainRows-6","sizeMode":"manual","width":"363","height":"290","boards":"","pieces":"22","strip100":false}],"offcutRows":[]},{"id":"sample-plan-4","colour":"Canyon","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-4-mainRows-1","sizeMode":"manual","width":"824","height":"505","boards":"5","pieces":"97","strip100":true},{"id":"sample-4-mainRows-2","sizeMode":"manual","width":"763","height":"290","boards":"8","pieces":"145","strip100":false},{"id":"sample-4-mainRows-3","sizeMode":"manual","width":"763","height":"280","boards":"4","pieces":"85","strip100":false},{"id":"sample-4-mainRows-4","sizeMode":"manual","width":"763","height":"505","boards":"4","pieces":"49","strip100":false},{"id":"sample-4-mainRows-5","sizeMode":"manual","width":"720","height":"398","boards":"8","pieces":"121","strip100":false},{"id":"sample-4-mainRows-6","sizeMode":"manual","width":"359","height":"798","boards":"","pieces":"17","strip100":false}],"offcutRows":[]},{"id":"sample-plan-5","colour":"Sonoma","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-5-mainRows-1","sizeMode":"manual","width":"720","height":"398","boards":"8","pieces":"121","strip100":false},{"id":"sample-5-mainRows-2","sizeMode":"manual","width":"359","height":"720","boards":"","pieces":"17","strip100":false}],"offcutRows":[]},{"id":"sample-plan-6","colour":"Fehér fényes evogloss","material":"Evogloss lap","boardSize":"2800 × 1220 mm","mainRows":[{"id":"sample-6-mainRows-1","sizeMode":"manual","width":"720","height":"398","boards":"12","pieces":"109","strip100":false},{"id":"sample-6-mainRows-2","sizeMode":"manual","width":"359","height":"798","boards":"","pieces":"13","strip100":false},{"id":"sample-6-mainRows-3","sizeMode":"manual","width":"359","height":"398","boards":"","pieces":"17","strip100":false}],"offcutRows":[]},{"id":"sample-plan-7","colour":"Etna","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"sample-7-mainRows-1","sizeMode":"manual","width":"720","height":"398","boards":"12","pieces":"49","strip100":false},{"id":"sample-7-mainRows-2","sizeMode":"manual","width":"720","height":"598","boards":"12","pieces":"49","strip100":false}],"offcutRows":[{"id":"sample-7-offcutRows-1","sizeMode":"manual","width":"293","height":"397","pieces":"25"}]}]};
+/* CUTTING_SAMPLE_END */
+const icons={plan:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h8M8 18h4"/>',cut:'<path d="M5 4l15 16M5 20L20 4"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',wrap:'<path d="M3 8l9-5 9 5v10l-9 4-9-4zM3 8l9 5 9-5M12 13v9"/>',store:'<path d="M3 10l9-7 9 7v11H3zM8 21v-8h8v8"/>',check:'<path d="M5 12l4 4L19 6"/>',edit:'<path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/>',back:'<path d="M9 5l-7 7 7 7M3 12h18"/>'};
+const svg=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.check}</svg>`;
+const roles={plan:'Szabászmester',cut:'Szabász',wrap:'Fóliázó',store:'Elpakolás'};
+if(LIVE?.recut)Object.assign(roles,{recut:'Visszavágás',inventory:'Készletkönyvelés'});
+const cutVerb='Levágtam';
+const colours={'Fehér':'#f0f1eb','Kasmír':'#c4b6a4','San Remo':'#b49c79','Canyon':'#b29371','Sonoma':'#c5ae85','Fehér fényes evogloss':'#f9faf7','Etna':'#716e68','Antracit':'#505355','Artizán tölgy':'#ad9368','Bianco':'#f3f4da'};
+const decorImages={'Artizán tölgy':'artizan-tolgy.webp','Bianco':'bianco.webp'};
+const decorPath=(window.location?.protocol==='file:'?'../../':'/')+'assets/cutting-plan/colours/';
+const canonicalColour=colour=>colour==='Artisan tölgy'?'Artizán tölgy':colour;
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Budapest'}).format(new Date());
+const formatDay=day=>new Date(day+'T12:00:00').toLocaleDateString('hu-HU',{month:'long',day:'numeric',weekday:'long'});
+const row=(w,h,boards,pieces,cut=false,group='main')=>({w,h,boards,pieces,actual:pieces,cut,wrap:false,reject:0,stored:false,group});
+function seed(){
+  const convert=(r,group)=>({...row(Number(r.width),Number(r.height),r.boards===''||r.boards===undefined?'':Number(r.boards),r.pieces===''?'':Number(r.pieces),false,group),strip100:!!r.strip100});
+  const jobs=SAMPLE199.plans.map((p,index)=>{
+    const id=String(index+1).padStart(3,'0');
+    return {id:`VT-${id}`,pallet:`R-${id}`,name:'',colour:p.colour,material:p.material,stage:'plan',day:today,
+      rows:[...p.mainRows.map(r=>convert(r,'main')),...p.offcutRows.map(r=>convert(r,'offcut'))],
+      source_id:p.id,source_day:SAMPLE199.day,events:[{time:new Date().toISOString(),text:'A 199 táblás terv másolata'}]};
+  });
+  return {version:3,jobs,templates:jobs.map(j=>({name:`${j.colour} · ${j.rows.reduce((n,r)=>n+Number(r.boards||0),0)} tábla`,rows:structuredClone(j.rows)}))};
+}
+let state;
+if(LIVE)state={version:3,jobs:[],templates:[]};else try{state=JSON.parse(localStorage.getItem(KEY));if(state?.version!==3||!Array.isArray(state.jobs)||!Array.isArray(state.templates))state=seed();}catch(_){state=seed();}
+state.pallets ||= [];state.activePallets ||= {};
+const restoredHistory=workEnabled&&window.location?.hash==='#elozmenyek'?window.history?.state:null;
+const restoredRole=restoredHistory?.cuttingRole;
+let role=Object.hasOwn(roles,restoredRole)?restoredRole:(LIVE?.role||'plan');
+let bookDay=today,bookOpen=true,bookTab='day',numberContext=null,numberText='0',freshNumber=true,undo=null,toastTimer;
+let historyOpen=false,historyRequest=0,palletWasVisible=false;
+let masterHistoryStage=['cut','wrap','store'].includes(restoredHistory?.cuttingHistoryStage)?restoredHistory.cuttingHistoryStage:'cut';
+let cutDay;
+const bookScrolls=new Map();let renderedBookDay=null;
+const stageKey=()=>({cut:'cut',wrap:'wrap',store:'stored'})[role];
+const good=r=>Number(r.actual)-Number(r.reject||0);
+const storedQuantity=r=>r.storedActual===undefined?good(r):Number(r.storedActual);
+const sum=(job,key)=>job.rows.reduce((n,r)=>n+(key==='boards'&&r.group==='offcut'?0:Number(r[key]||0)),0);
+function boardContext(job,index){
+  const r=job.rows[index];
+  if(r.group==='offcut')return {boards:0,shared:false,offcut:true};
+  if(Number(r.boards)>0)return {boards:Number(r.boards),shared:false,offcut:false};
+  for(let i=index-1;i>=0;i--)if(job.rows[i].group!=='offcut'&&Number(job.rows[i].boards)>0)return {boards:Number(job.rows[i].boards),shared:true,offcut:false};
+  return {boards:0,shared:false,offcut:false};
+}
+function boardLabel(job,index){const c=boardContext(job,index);return c.offcut?'Leeső · 0 új tábla':`${c.shared?'közös ':''}${c.boards} tábla`;}
+const done=job=>job.rows.filter(r=>r[stageKey()]).length;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function btn(text,cls,fn){const n=el('button',text,cls);n.type='button';n.addEventListener('click',fn);return n;}
+function swatch(colour, showFallback=true){
+  const name=canonicalColour(colour),n=el('span',undefined,'swatch');
+  if(!showFallback&&!Object.hasOwn(colours,name))return null;
+  n.style.backgroundColor=colours[name]||'#cad4c2';
+  if(decorImages[name])n.style.backgroundImage=`url("${decorPath}${decorImages[name]}")`;
+  return n;
+}
+function palletCustomName(job){
+  const name=job.name?.trim();
+  return name&&name!==job.pallet&&!/^Raklap(?:\s+\d+)?$/i.test(name)?name:'';
+}
+const palletLabel=job=>palletCustomName(job)||'Raklap';
+function log(job,text){job.events.push({time:new Date().toISOString(),text});}
+let liveToken=null,liveBusy=false,liveBaseline=null;
+function persist(){if(LIVE){saveLive();return;}try{localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='✓ Mentve ezen a tableten';$('saved').classList.remove('warning');}catch(_){$('saved').textContent='A mentés nem elérhető. Ne zárd be az oldalt.';$('saved').classList.add('warning');}}
+async function liveRequest(options){const response=await fetch(LIVE.endpoint,{cache:'no-store',...options});const payload=await response.json();if(!response.ok||payload.ok===false)throw new Error(payload.error||'A mentés sikertelen.');return payload;}
+function acceptLive(payload,preferences={}){state=payload.state;state.activePallets=preferences.activePallets||{};state.palletCollapsed=preferences.palletCollapsed;liveToken=payload.token;liveBaseline=structuredClone(state);$('saved').textContent='✓ Mentve a közös adatbázisba';$('saved').classList.remove('warning');}
+async function saveLive(){
+  if(liveBusy||!liveToken)return;
+  for(const job of [...state.jobs,...state.templates])for(const r of job.rows)r._id ||= window.crypto?.randomUUID?.()||`r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  const desired=structuredClone(state),ready=desired.pallets.filter(p=>p.status==='ready'&&!liveBaseline.pallets.some(old=>old.id===p.id&&old.status==='ready'));liveBusy=true;document.body.inert=true;$('saved').textContent='Mentés…';
+  try{acceptLive(await liveRequest({method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'Divian-HUB'},body:JSON.stringify({token:liveToken,state:desired})}),desired);for(const p of ready){try{const response=await fetch('/apps/szabasterv/raklapok',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'Divian-HUB'},body:JSON.stringify({action:'print',day:p.day,id:p.id})});const result=await response.json();if(!response.ok||!result.print?.ok)notify('A raklap mentve, de a címke nem nyomtatódott ki. A Raklapcímke gombbal nyisd meg.');}catch(_){notify('A raklap mentve, a címke nyomtatását ellenőrizd.');}}}
+  catch(error){state=structuredClone(liveBaseline);undo=null;$('toastUndo').hidden=true;try{acceptLive(await liveRequest(),desired);}catch(_){}$('saved').textContent='A módosítás nem mentődött.';$('saved').classList.add('warning');notify(error.message);}
+  finally{liveBusy=false;document.body.inert=false;render();}
+}
+async function startLive(){
+  document.body.inert=true;$('saved').textContent='Közös adatok betöltése…';$('reset').hidden=true;
+  try{acceptLive(await liveRequest());bookDay=[...groupDays(bookJobs()).keys()][0]||today;render();}
+  catch(error){$('main').replaceChildren(heading('Az adatok nem tölthetők be',error.message,btn('Újrapróbálom','button primary',startLive)));$('saved').textContent='Nincs kapcsolat az adatbázissal.';$('saved').classList.add('warning');}
+  finally{document.body.inert=false;syncHistoryLocation();}
+}
+function notify(text,onUndo){clearTimeout(toastTimer);$('toastText').textContent=text;undo=LIVE?null:onUndo||null;$('toastUndo').hidden=!undo;$('toast').hidden=false;if(!undo)toastTimer=setTimeout(()=>$('toast').hidden=true,4200);}
+$('toastUndo').addEventListener('click',()=>{const fn=undo;undo=null;$('toast').hidden=true;if(fn)fn();});
+function switchRole(next){
+  if(historyOpen&&role===next)return;
+  role=next;undo=null;$('toast').hidden=true;render();
+  $('main').scrollTop=0;window.scrollTo({top:0});
+  if(historyOpen){
+    workScroll=0;
+    rememberHistory();
+    const root=$('activityHistory');renderHistory(root);root.scrollTop=0;
+  }
+}
+function renderNav(){
+  $('roles').replaceChildren();
+  for(const [key,label] of Object.entries(roles)){
+    const n=btn('',key==='recut'?'role recut-tab':'role',()=>switchRole(key));n.innerHTML=svg(key==='recut'?'cut':key);n.append(el('span',label));
+    if(role===key)n.setAttribute('aria-current','page');
+    $('roles').append(n);
+  }
+}
+function heading(title,sub,action){const n=el('header',undefined,'heading'),copy=el('div');copy.append(el('h1',title));if(sub)copy.append(el('p',sub));n.append(copy);if(action)n.append(action);return n;}
+function render(){
+  $('trialPallet').hidden=true;
+  if(historyOpen)palletWasVisible=false;
+  const oldSheet=$('main').querySelector('.book-days');if(oldSheet&&renderedBookDay)bookScrolls.set(renderedBookDay,oldSheet.scrollTop||0);
+  renderNav();$('main').className='';$('main').replaceChildren();
+  if(!workEnabled&&role!=='recut'&&role!=='inventory'){
+    const notice=el('section',undefined,'empty');
+    notice.append(el('h1','Fejlesztés alatt'));
+    $('main').append(notice);return;
+  }
+  if(role==='plan'){renderBook();renderedBookDay=bookDay;const sheet=$('main').querySelector('.book-days');if(sheet)sheet.scrollTop=bookScrolls.get(bookDay)||0;return;}
+  if(role==='recut'){
+    const root=$('main');root.className='recut-mode';
+    root.append(heading('Visszavágás','Kisszabászat'),window.cuttingRecutJobs(colour=>swatch(colour,false),svg));return;
+  }
+  if(role==='inventory'){
+    const root=$('main');root.className='recut-mode';
+    root.append(heading('Készletkönyvelés','Félkész raktár · Insight teszt (9002)'),window.cuttingRecutPanel());return;
+  }
+  const list=state.jobs.filter(j=>j.stage===role);
+  const root=$('main');root.className='operator-mode';
+  const labelAction=LIVE&&role==='cut'?btn('Raklapcímkék','button',openPalletLabels):null;
+  root.append(heading({cut:'Vágás',wrap:'Fóliázás',store:'Elpakolás'}[role],null,labelAction));
+  if(role==='cut'&&list.length){renderCutDays(list);return;}
+  if(!list.length){
+    const empty=el('section',undefined,'empty');empty.innerHTML=svg('check');
+    empty.append(el('h2',role==='cut'?'Nincs vágásra váró munka':'Nincs várakozó raklap'));root.append(empty);
+    if(role==='cut')updatePalletPanel(palletDay);
+    return;
+  }
+  const queue=el('div',undefined,'pallet-queue');root.append(queue);
+  list.forEach(job=>renderPalletCard(job,queue));
+}
+function groupDays(list,extraDay){
+  const groups=new Map();
+  for(const job of list){
+    if(!groups.has(job.day))groups.set(job.day,[]);
+    groups.get(job.day).push(job);
+  }
+  if(extraDay&&!groups.has(extraDay))groups.set(extraDay,[]);
+  return new Map([...groups.keys()].sort().reverse().map(day=>[day,groups.get(day)]));
+}
+function renderDayPanel(list,prefix,day,jobs,open,onToggle,stored){
+  const panel=el('div',undefined,'cut-day-panel'),group=el('section',undefined,'cut-day');
+  const toggle=btn('','button',()=>{
+    if(onToggle()){render();$(toggle.id).focus?.();}
+  });
+  toggle.id=prefix+'-toggle-'+day;panel.id=prefix+'-day-'+day;panel.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-controls',panel.id);
+  const date=el('time',day.replaceAll('-','. ')+'.');date.dateTime=day;
+  const summary=el('span',undefined,'cut-day-summary');
+  summary.append(el('small',`${jobs.length} vágás`));
+  if(!open)showDayProgress(toggle,summary,jobs,stored);
+  toggle.append(date,summary);group.append(toggle,panel);list.append(group);
+  return panel;
+}
+function renderCutDays(list){
+  const root=$('main'),groups=groupDays(list);
+  if(cutDay!==null&&!groups.has(cutDay))cutDay=groups.keys().next().value;
+  const daysList=el('div',undefined,'cut-days');root.append(daysList);
+  for(const [day,jobs] of groups){
+    const open=day===cutDay;
+    const panel=renderDayPanel(daysList,'cut',day,jobs,open,()=>{
+      if(palletEditing){notify('Előbb mentsd vagy javítsd a raklap darabszámát.');return false;}
+      cutDay=open?null:day;return true;
+    });
+    if(!open)continue;
+    jobs.forEach(job=>renderCutWork(job,panel));
+    updatePalletPanel(day);
+  }
+}
+function advance(job,before){
+  const next=role==='wrap'?'store':'done';
+  job.stage=next;
+  log(job,next==='done'?'Raklap elpakolva, munka lezárva':'Raklap automatikusan átadva elpakolásra');
+  persist();render();
+  notify(`${palletLabel(job)} · ${next==='done'?'Elpakolva':'Átadva elpakolásra'}`,()=>{
+    const index=state.jobs.findIndex(item=>item.id===job.id);
+    state.jobs[index]=before;
+    log(before,'Utolsó művelet és átadás visszavonva');persist();render();
+  });
+}
+function setCutRow(job,index,cut){
+  if(palletEditing){notify('Előbb mentsd vagy javítsd a raklap darabszámát.');return false;}
+  const r=job.rows[index];
+  if(job.stage!=='cut'||r.cut===cut)return false;
+  if(cut&&r.actual===''){openNumber(job,index);return false;}
+  if(!cut&&allocatedQuantity(job.id,index)>0){notify('A levágva jelölés visszavonásához előbb vedd le a darabokat a raklapról.');return false;}
+  clearTimeout(toastTimer);undo=null;$('toast').hidden=true;
+  r.cut=cut;
+  log(job,`${r.w} × ${r.h}: ${cut?`${cutVerb} · ${r.actual} db`:'Levágva jelölés visszavonva'}`);
+  syncCutSources();persist();render();
+  return true;
+}
+function finishWholePallet(job){
+  if(job.stage!==role||!job.rows.length)return;
+  clearTimeout(toastTimer);undo=null;$('toast').hidden=true;
+  const before=structuredClone(job),key=stageKey();
+  job.rows.forEach(row=>row[key]=true);
+  advance(job,before);
+}
+const palletColour=(job,row)=>row.sourceColour||job.colour;
+const palletQuantity=row=>role==='store'?storedQuantity(row):good(row);
+function palletItemLabel(job,row){
+  const colour=palletColour(job,row);
+  const ambiguous=job.rows.some(item=>item!==row&&palletColour(job,item)===colour&&(item.w!==row.w||item.h!==row.h));
+  return ambiguous?`${colour} · ${row.w} × ${row.h} mm`:colour;
+}
+function openNumber(job,index){
+  numberContext={id:job.id,index,role};const r=job.rows[index];numberText=String(role==='cut'?r.actual:role==='wrap'?good(r):storedQuantity(r));freshNumber=true;
+  $('numberTitle').textContent={cut:'Hány darab lett?',wrap:'Hány jó darab lett?',store:'Hány darabot pakoltál el?'}[role];
+  $('numberDescription').textContent=role==='cut'?`${job.colour} · ${r.w} × ${r.h} mm · Terv: ${r.pieces} db`:
+    `${palletItemLabel(job,r)} · Raklapon: ${role==='store'?good(r):r.actual} db`;
+  $('numberUnit').textContent={cut:'tényleges darab',wrap:'jó darab',store:'elpakolt darab'}[role];$('numberError').hidden=true;updateNumber();$('numberDialog').showModal();
+}
+function updateNumber(){$('numberValue').textContent=numberText||'—';$('numberError').hidden=true;}
+function enterDigit(digit){numberText=freshNumber||numberText==='0'?digit:numberText.length<7?numberText+digit:numberText;freshNumber=false;updateNumber();}
+for(const value of ['1','2','3','4','5','6','7','8','9','Törlés','0','⌫']){
+  const n=btn(value,'key'+(/\D/.test(value)?' subtle':''),()=>{if(value==='Törlés'){numberText='0';freshNumber=true;}else if(value==='⌫'){numberText=numberText.slice(0,-1)||'0';freshNumber=false;}else{enterDigit(value);return;}updateNumber();});
+  if(value==='⌫')n.setAttribute('aria-label','Utolsó számjegy törlése');$('keypad').append(n);
+}
+for(const [id,step] of [['minus',-1],['plus',1]])$(id).addEventListener('click',()=>{numberText=String(Math.max(0,Math.min(9999999,Number(numberText)+step)));freshNumber=false;updateNumber();});
+$('numberDialog').addEventListener('keydown',event=>{if(event.ctrlKey||event.altKey||event.metaKey)return;if(/^\d$/.test(event.key)){event.preventDefault();enterDigit(event.key);}else if(event.key==='Backspace'){event.preventDefault();numberText=numberText.slice(0,-1)||'0';freshNumber=false;updateNumber();}});
+$('numberSave').addEventListener('click',()=>{
+  const context=numberContext,job=state.jobs.find(j=>j.id===context?.id);if(!job||job.stage!==context.role)return;
+  const r=job.rows[context.index],value=Number(numberText);
+  if(numberText===''){$('numberError').textContent='Add meg a tényleges darabszámot.';$('numberError').hidden=false;return;}
+  const minimum=context.role==='cut'?allocatedQuantity(job.id,context.index):0,maximum=context.role==='wrap'?Number(r.actual):context.role==='store'?good(r):9999999;
+  if(!Number.isInteger(value)||value<minimum||value>maximum){$('numberError').textContent=`A darabszám ${minimum} és ${maximum} közötti egész szám legyen.${minimum?' A már raklapra tett darabokat előbb a raklapon javítsd.':''}`;$('numberError').hidden=false;return;}
+  const previous=context.role==='cut'?r.actual:context.role==='wrap'?good(r):storedQuantity(r);
+  if(context.role==='cut')r.actual=value;else if(context.role==='wrap')r.reject=Number(r.actual)-value;else r.storedActual=value;
+  log(job,`${roles[context.role]} · ${r.w} × ${r.h}: darabszám javítva ${previous} → ${value} db`);persist();$('numberDialog').close();render();notify('Darabszám mentve.');
+});
+function nextId(){return String(Math.max(27,...state.jobs.map(j=>Number(j.id.split('-')[1])||0))+1).padStart(3,'0');}
+function newJob(template,chosenColour){
+  if(!chosenColour){openColourPicker(null,template);return null;}
+  const colour=chosenColour;
+  const existing=!template&&state.jobs.find(j=>j.day===bookDay&&j.stage==='plan'&&!j.blockName&&j.colour===colour);
+  if(existing){bookTab='day';bookOpen=true;render();notify('Ez a szín már szerepel a napi lapon.');return existing;}
+  for(const image of template?.images||[null]){
+    const rows=image?image.rows.map(r=>({...row(r.w,r.h,r.boards,r.pieces,false,r.group||'main'),strip100:!!r.strip100})):[row('','','','')];
+    const id=nextId(),job={id:`VT-${id}`,pallet:`R-${id}`,day:bookDay,colour,name:'',stage:'plan',rows,events:[]};
+    if(image)Object.assign(job,{blockId:image.blockId,blockName:template.name,cutName:image.cutName||'Vágási kép 1'});
+    log(job,image?'Blokk vágása felvéve':'Szín felvéve');state.jobs.push(job);
+  }
+  bookTab='day';bookOpen=true;persist();render();
+  $('main').querySelector('.day-spread')?.lastElementChild?.scrollIntoView?.({block:'nearest'});
+  return state.jobs.at(-1);
+}
+function selectBookDay(day){
+  bookDay=day;bookOpen=true;render();
+  $('book-toggle-'+day)?.scrollIntoView?.({block:'nearest'});
+}
+function shiftBookDay(step){
+  const date=new Date(bookDay+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+step);selectBookDay(date.toISOString().slice(0,10));
+}
+function sheetGroups(job){
+  const groups=new Map();let parent=null;
+  job.rows.forEach((r,index)=>{if(r.group==='offcut')return;if(Number(r.boards)>0||parent===null){parent=index;groups.set(parent,{start:index,indices:[],boards:Number(r.boards)||0});}groups.get(parent).indices.push(index);});
+  return groups;
+}
+function bookJobs(){return state.jobs.filter(job=>job.origin!=='pallet');}
+function storedRowKey(day,jobId,index){return `${day}:${jobId}:${index}`;}
+function storedRows(){
+  const totals=new Map();
+  for(const pallet of state.jobs){
+    if(pallet.origin!=='pallet')continue;
+    for(const row of pallet.rows){
+      if(!row.stored&&pallet.stage!=='done')continue;
+      const key=storedRowKey(pallet.day,row.sourceJobId,row.sourceRowIndex);
+      totals.set(key,(totals.get(key)||0)+Number(row.actual));
+    }
+  }
+  return totals;
+}
+function ledgerRowStatus(job,row,index,stored){
+  if(!row.cut)return '';
+  return stored&&Number(row.actual)>0&&stored.get(storedRowKey(job.day,job.id,index))>=Number(row.actual)?'stored':'cut';
+}
+function showDayProgress(toggle,summary,jobs,stored){
+  const counts={cut:0,stored:0};
+  let total=0;
+  for(const job of jobs){
+    total+=job.rows.length;
+    job.rows.forEach((row,index)=>{
+      const status=ledgerRowStatus(job,row,index,stored);
+      if(status)counts[status]++;
+    });
+  }
+  for(const [status,label] of [['cut','levágva'],['stored','elpakolva']]){
+    if(!counts[status])continue;
+    const badge=el('span',`${counts[status]} sor ${label}`,'cut-day-progress');
+    badge.setAttribute('data-ledger-status',status);
+    summary.append(badge);
+    if(counts[status]===total)toggle.setAttribute('data-ledger-status',status);
+  }
+}
+function renderBook(){
+  const root=$('main');root.className='ledger-mode';
+  const tools=el('header',undefined,'sheet-toolbar'),date=document.createElement('input');date.type='date';date.value=bookDay;date.required=true;date.setAttribute('aria-label','Füzet napja');
+  date.addEventListener('change',()=>{if(date.value&&date.checkValidity())selectBookDay(date.value);});
+  const previous=btn('‹','day-step',()=>shiftBookDay(-1)),next=btn('›','day-step',()=>shiftBookDay(1));previous.setAttribute('aria-label','Előző nap');previous.title='Előző nap';next.setAttribute('aria-label','Következő nap');next.title='Következő nap';
+  const left=el('div',undefined,'sheet-day');left.append(el('h1','Szabásfüzet'),previous,date,next);tools.append(left);
+  const actions=el('div',undefined,'sheet-actions');
+  const groups=groupDays(bookJobs(),bookDay),dayJobs=groups.get(bookDay);
+  actions.append(el('strong',`${dayJobs.reduce((n,j)=>n+sum(j,'boards'),0)} tábla`),btn(bookTab==='blocks'?'Napi lap':'Blokkok','button',()=>{bookTab=bookTab==='blocks'?'day':'blocks';render();}),btn('+ Szín','button add-colour',()=>{newJob();}));tools.append(actions);root.append(tools);
+  if(bookTab==='blocks'){root.className='';renderBlocks();return;}
+  const daysList=el('div',undefined,'cut-days book-days');root.append(daysList);
+  const stored=storedRows();
+  for(const [day,jobs] of groups){
+    const open=day===bookDay&&bookOpen;
+    const panel=renderDayPanel(daysList,'book',day,jobs,open,()=>{
+      bookDay=day;bookOpen=!open;return true;
+    },stored);
+    if(!open)continue;
+    if(!jobs.length){
+      const empty=el('div',undefined,'empty');empty.append(el('h2','Üres füzetlap'),btn('+ Szín felvétele','button primary',()=>newJob()));panel.append(empty);
+      continue;
+    }
+    const spread=el('div',undefined,'day-spread');spread.setAttribute('aria-label','Napi füzet, egymás alatti színek');spread.style.cssText='--ledger-row:36px';
+    jobs.forEach(job=>renderLedgerCard(spread,job,stored));panel.append(spread);
+  }
+}
+const canEditColour=job=>job.stage==='plan'||job.stage==='cut'&&!job.rows.some(row=>row.cut);
+const canEditLedgerRow=(job,index)=>job.stage==='plan'||job.stage==='cut'&&job.rows[index]?.cut===false;
+function renderLedgerCard(root,job,stored){
+  const card=el('article',undefined,'ledger-card'+(job.stage==='plan'?'':' ledger-sent'));card.setAttribute('aria-label',`${job.colour}, ${sum(job,'boards')} tábla`);
+  const head=el('header',undefined,'ledger-card-head'),colour=btn('', 'ledger-colour',()=>openColourPicker(job)),meta=btn('⋯','ledger-settings',()=>openColourEditor(job));meta.setAttribute('aria-label',`${job.colour} beállításai`);colour.title=job.colour;colour.setAttribute('aria-label',`${job.colour} szín módosítása`);colour.disabled=!canEditColour(job);
+  colour.append(swatch(job.colour),document.createTextNode(job.colour==='Fehér fényes evogloss'?'Evogloss':job.colour));
+  const amount=el('span',undefined,'master-board-amount');amount.append(el('b',String(sum(job,'boards'))),el('small',' tábla'));
+  head.append(colour,amount,meta);card.append(head);
+  const caption=cutCaption(job);
+  if(caption)card.append(el('div',caption,'ledger-caption'));
+  const entry=job.stage==='plan'||job.rows.some((_,index)=>canEditLedgerRow(job,index))?createInlineRow(job):null;
+  const panels=el('div',undefined,'ledger-panels');
+  const options={entry,stored};
+  panels.append(ledgerTable(job,false,options),ledgerTable(job,true,options));card.append(panels);
+  const foot=el('footer',undefined,'ledger-card-foot');
+  if(job.stage==='plan'){
+    const send=btn('Kiküldés','ledger-send',()=>dispatchColour(job));send.setAttribute('aria-label',`${job.colour} kiküldése`);foot.append(entry.add,send);
+  }else foot.append(el('span',`✓ ${job.stage==='done'?'Elpakolva':job.stage==='cut_done'?'Raklapra pakolva':roles[job.stage]}`,'ledger-status'),el('span',`${job.rows.length} méret`));
+  card.append(foot);if(entry)card.append(entry.form);root.append(card);
+}
+function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
+  const includeBoards=!offcut;
+  const table=el('table',undefined,'ledger-table'+(offcut?' ledger-offcuts':''));
+  table.setAttribute('aria-label',`${job.colour} ${offcut?'leeső':'normál'} méretek`);
+  const head=el('thead'),headers=el('tr');
+  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','t','db']){const th=el('th',!operator&&label==='t'?'Tábla':!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}if(operator)headers.append(el('th','✓'),el('th','Raklap'));head.append(headers);table.append(head);
+  const body=el('tbody'),groups=sheetGroups(job);
+  const entries=job.rows.map((r,index)=>({r,index})).filter(({r})=>(r.group==='offcut')===offcut);
+  for(const {r,index} of entries){
+    const completed=operator&&r.cut,editable=operator||canEditLedgerRow(job,index);
+    const tr=el('tr',undefined,operator?(completed?'ledger-done operator-row':'operator-row'):editable?'ledger-edit-row':'');
+    const context=boardContext(job,index);
+    if(!offcut&&context.shared)tr.className+=' ledger-shared';
+    if(editable){
+      tr.tabIndex=0;tr.setAttribute('role','button');
+      if(!operator){
+        tr.id=`edit-ledger-row-${job.id}-${index}`;
+        tr.setAttribute('aria-controls',entry.form.id);tr.setAttribute('aria-expanded','false');
+      }
+      const action=operator?()=>setCutRow(job,index,!completed):()=>entry.open(job.stage==='plan'&&emptyLedgerRow(r)?null:index,tr);
+      tr.addEventListener('click',action);tr.addEventListener('keydown',event=>{if(event.target===tr&&(event.key==='Enter'||event.key===' ')){event.preventDefault();action();}});
+    }
+    if(operator){
+      tr.setAttribute('aria-label',`${r.w} × ${r.h} mm, ${boardLabel(job,index)}, ${r.actual===''?'ismeretlen':r.actual} darab, ${completed?'levágva, jelölés visszavonása':cutVerb}`);
+    }else{
+      const status=ledgerRowStatus(job,r,index,stored);
+      if(status)tr.setAttribute('data-ledger-status',status);
+      tr.setAttribute('aria-label',`${job.colour}, ${index+1}. sor ${status?(status==='stored'?'· Elpakolva':'· Levágva'):'szerkesztése'}`);
+    }
+    const dimension=el('td',`${r.w||'…'} × ${r.h||'…'}`,'ledger-dimension');if(r.strip100)dimension.append(el('small',' +100','ledger-strip'));tr.append(dimension);
+    if(includeBoards&&!context.shared){
+      const group=groups.get(index),boards=el('td',`${context.boards||'—'}`,'ledger-group-boards'+(group?.indices.length>1?' has-brace':''));
+      boards.rowSpan=group?.indices.length||1;boards.title=boardLabel(job,index);boards.setAttribute('aria-label',`${context.boards} tábla${group?.indices.length>1?', közös '+group.indices.length+' mérethez':''}`);tr.append(boards);
+    }
+    const value=operator?r.actual:r.pieces;
+    const quantity=el('td',value===''?'—':String(value),'ledger-quantity');tr.append(quantity);
+    if(operator)tr.append(el('td',completed?'✓':'○','ledger-tick'));
+    if(operator){
+      const cell=el('td'),remaining=availableQuantity(job,index),add=btn(remaining>0?'Raklapra':allocatedQuantity(job.id,index)>0?'Raklapon':'Raklapra','row-pallet',event=>{event.stopPropagation();addToPallet(job,index);});
+      add.disabled=!r.cut||remaining<=0;add.setAttribute('aria-label',`${r.w} × ${r.h} raklapra pakolása`);cell.append(add);tr.append(cell);
+    }
+    body.append(tr);
+  }
+  if(!entries.length){const tr=el('tr'),empty=el('td','—','ledger-none');empty.colSpan=headers.children.length;tr.append(empty);body.append(tr);}
+  table.append(body);return table;
+}
+function validateColour(job){
+  for(let i=0;i<job.rows.length;i++){
+    const r=job.rows[i],dimension=Number(r.w)>0&&Number(r.w)<=4000&&Number.isInteger(Number(r.w))&&Number(r.h)>0&&Number(r.h)<=4000&&Number.isInteger(Number(r.h));
+    const pieces=r.group==='offcut'&&r.pieces===''||r.pieces!==''&&Number.isInteger(Number(r.pieces))&&Number(r.pieces)>=0&&Number(r.pieces)<=9999999;
+    const boards=r.boards===''||Number.isInteger(Number(r.boards))&&Number(r.boards)>=0&&Number(r.boards)<=9999999;
+    if(!dimension||!pieces||!boards||r.group!=='offcut'&&!boardContext(job,i).boards){
+      $(`edit-ledger-row-${job.id}-${i}`)?.click();
+      notify('Ellenőrizd a kijelölt sor méretét és mennyiségeit.');return false;
+    }
+  }return !!job.rows.length;
+}
+function dispatchColour(job){
+  if(job.stage!=='plan'||!validateColour(job))return;
+  const before=structuredClone(job);job.name=job.name.trim();job.stage='cut';log(job,`${job.colour} kiküldve szabászatra · ${sum(job,'boards')} tábla`);persist();render();
+  notify(`${job.colour} kiküldve.`,()=>{Object.assign(job,before);persist();render();});
+}
+let colourEditor=null;
+let colourPicker=null;
+const normalizeColour=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('hu');
+function openColourPicker(job,template){
+  if(job&&!canEditColour(job))return;
+  colourPicker={id:job?.id||null,template:template||null};$('colourPickerTitle').textContent=job?'Szín módosítása':template?'Blokk színe':'Szín kiválasztása';$('colourSearch').value='';renderColourOptions();$('colourPickerDialog').showModal();
+}
+function renderColourOptions(){
+  const root=$('colourOptions');root.replaceChildren();const query=normalizeColour($('colourSearch').value.trim());
+  const names=[...new Set([...Object.keys(colours),...state.jobs.filter(j=>j.origin!=='pallet').map(j=>canonicalColour(j.colour))])];
+  const job=state.jobs.find(j=>j.id===colourPicker?.id);
+  names.filter(name=>normalizeColour(name).includes(query)).forEach(name=>{
+    const option=btn('', 'colour-option',()=>chooseColour(name));option.append(swatch(name),el('span',name));option.setAttribute('aria-pressed',String(job?.colour===name));option.setAttribute('aria-label',`${name} kiválasztása`);root.append(option);
+  });if(!root.children.length)root.append(el('p','Nincs ilyen szín.'));
+}
+function chooseColour(colour){
+  if(!colourPicker)return;const context=colourPicker;
+  if(context.id){
+    const job=state.jobs.find(j=>j.id===context.id);if(!job||!canEditColour(job))return;
+    const peer=job.stage==='plan'&&!job.blockName&&state.jobs.find(j=>j!==job&&!j.blockName&&j.stage==='plan'&&j.day===job.day&&j.colour===colour);
+    if(peer){peer.rows.push(...job.rows);if(!peer.name)peer.name=job.name;state.jobs.splice(state.jobs.indexOf(job),1);}
+    else if(job.colour!==colour){job.colour=colour;job.rows.forEach(row=>row.actual=row.pieces);}
+    persist();render();
+  }else newJob(context.template,colour);
+  $('colourPickerDialog').close();colourPicker=null;
+}
+$('colourSearch').addEventListener('input',renderColourOptions);
+function emptyLedgerRow(row){
+  return [row.w,row.h,row.boards,row.pieces].every(value=>value==='')&&!row.strip100&&row.group!=='offcut';
+}
+function createInlineRow(job){
+  const form=el('form',undefined,'inline-row-form'),grid=el('div',undefined,'row-form-grid');
+  form.id='ledger-row-form-'+job.id;form.hidden=true;form.noValidate=true;
+  const fields={};
+  for(const [key,label,min,max] of [['w','Szélesség · mm',1,4000],['h','Magasság · mm',1,4000],['boards','Tábla',0,9999999],['pieces','Darab',0,9999999]]){
+    const field=el('label',label,'row-field'),input=el('input');input.type='number';input.inputMode='numeric';
+    input.name=key;input.min=String(min);input.max=String(max);input.step='1';input.required=min===1;
+    fields[key]=input;field.append(input);grid.append(field);
+  }
+  const flags=el('div',undefined,'row-flags');
+  for(const [key,label] of [['offcut','Leeső méret'],['strip','+100 mm csík']]){
+    const flag=el('label'),input=el('input');input.type='checkbox';input.name=key;
+    fields[key]=input;flag.append(input,el('span',label));flags.append(flag);
+  }
+  const hint=el('p'),error=el('p',undefined,'field-error');error.setAttribute('role','alert');
+  const save=el('button',undefined,'button primary');save.type='submit';
+  let index=null,trigger=null;
+  const open=(nextIndex=null,nextTrigger=add)=>{
+    if(form.hidden||index!==nextIndex){
+      index=nextIndex;
+      const current=job.rows[index],editing=index!==null;
+      for(const key of ['w','h','boards','pieces'])fields[key].value=String(current?.[key]??'');
+      fields.offcut.checked=current?.group==='offcut';fields.strip.checked=!!current?.strip100;
+      remove.hidden=!editing||job.stage!=='plan';
+      save.textContent=editing?'Módosítás mentése':'Sor hozzáadása';
+      form.setAttribute('aria-label',`${job.colour} · ${editing?'Méret szerkesztése':'Új méret'}`);
+      hint.hidden=!editing;
+      if(editing){
+        const context=boardContext(job,index);
+        hint.textContent=context.shared?`Közös ${context.boards} táblából. Az üres táblaszám az előző csoporthoz tartozik.`:'Üres táblaszám: az előző mérettel közös táblából.';
+      }
+      error.hidden=true;
+    }
+    trigger?.setAttribute('aria-expanded','false');
+    trigger=nextTrigger;trigger.setAttribute('aria-expanded','true');
+    form.hidden=false;fields.w.focus?.();
+  };
+  const add=btn('+ Sor','ledger-add',()=>open());
+  add.setAttribute('aria-label',`${job.colour} új sor`);
+  add.setAttribute('aria-controls',form.id);add.setAttribute('aria-expanded','false');
+  const close=()=>{
+    form.hidden=true;trigger?.setAttribute('aria-expanded','false');trigger?.focus?.();
+  };
+  const cancel=btn('Mégse','button',close);
+  const remove=btn('Sor törlése','button row-delete',()=>{
+    if(index===null||job.stage!=='plan')return;
+    const before=structuredClone(job.rows);
+    job.rows.splice(index,1);if(!job.rows.length)job.rows.push(row('','','',''));
+    persist();render();notify('Sor törölve.',()=>{job.rows=before;persist();render();});
+  });
+  const actions=el('div',undefined,'row-dialog-actions');actions.append(cancel,remove,save);
+  form.append(grid,hint,flags,error,actions);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    error.hidden=true;
+    const replacement=readLedgerRow(fields);
+    if(!replacement)return;
+    if(index===null){
+      if(job.stage!=='plan')return;
+      const placeholder=job.rows.findIndex(emptyLedgerRow);
+      commitLedgerRow(job,placeholder===-1?null:placeholder,replacement);
+      return;
+    }
+    if(!canEditLedgerRow(job,index))return;
+    const previous=job.rows[index];
+    if(job.stage==='cut'){
+      const candidate={...job,rows:job.rows.map((row,i)=>i===index?replacement:row)};
+      if(candidate.rows.some((row,i)=>row.group!=='offcut'&&!boardContext(candidate,i).boards&&(i===index||boardContext(job,i).boards))){
+        error.textContent='Adj meg táblaszámot a módosított csoport első sorában.';error.hidden=false;return;
+      }
+    }
+    if(previous.group!==replacement.group)replacement._id=undefined;
+    if(['w','h','boards','pieces','strip100','group'].some(key=>previous[key]!==replacement[key]))commitLedgerRow(job,index,replacement);
+    else close();
+  });
+  return {form,open,add};
+}
+function readLedgerRow(fields){
+  const offcut=fields.offcut.checked;
+  fields.pieces.required=!offcut;
+  const invalid=[fields.w,fields.h,fields.boards,fields.pieces].find(input=>!input.checkValidity());
+  if(invalid){invalid.reportValidity();return null;}
+  const value=key=>fields[key].value===''?'':Number(fields[key].value);
+  return {...row(value('w'),value('h'),value('boards'),value('pieces'),false,offcut?'offcut':'main'),strip100:!!fields.strip.checked};
+}
+function commitLedgerRow(job,index,replacement){
+  const before=structuredClone(job.rows);
+  if(index===null)job.rows.push(replacement);else job.rows[index]={...job.rows[index],...replacement};
+  log(job,'Füzet méretsora módosítva');persist();render();
+  notify('Sor mentve.',()=>{job.rows=before;persist();render();});
+}
+function openColourEditor(job){
+  colourEditor=job.id;$('colourTitle').textContent=job.colour;
+  $('ledgerName').value=job.name;$('ledgerName').disabled=!canEditColour(job);$('saveLedgerColour').disabled=!canEditColour(job);$('deleteLedgerColour').hidden=$('saveLedgerBlock').hidden=job.stage!=='plan';$('colourDialog').showModal();
+}
+function saveLedgerColour(){
+  const job=state.jobs.find(j=>j.id===colourEditor);if(!job||!canEditColour(job))return;
+  job.name=$('ledgerName').value.trim();
+  persist();$('colourDialog').close();render();
+}
+function cutCaption(job){
+  return [...new Set([job.blockName,job.cutName,job.name].filter(Boolean))].join(' · ');
+}
+function renderCutWork(job,root){
+  const paper=el('section',undefined,'operator-paper'),head=el('header',undefined,'operator-paper-head'),copy=el('div');
+  copy.append(el('h2',job.colour));
+  const caption=cutCaption(job);
+  if(caption)copy.append(el('p',caption));
+  head.append(swatch(job.colour),copy,el('strong',`${sum(job,'boards')} tábla`));paper.append(head);
+  const panels=el('div',undefined,'operator-panels');
+  const lines=Math.max(1,job.rows.filter(r=>r.group!=='offcut').length,job.rows.filter(r=>r.group==='offcut').length);
+  panels.style.cssText=`--operator-row:clamp(26px,calc((100dvh - 308px) / ${lines}),68px)`;
+  panels.append(ledgerTable(job,false,{operator:true}),ledgerTable(job,true,{operator:true}));paper.append(panels);
+  const foot=el('footer',undefined,'operator-paper-foot');foot.append(el('strong',`${done(job)} / ${job.rows.length} kész`),el('span','Érintsd meg a sort a levágva jelöléshez vagy a visszavonásához.'));
+  const edit=btn('Mennyiség / visszavonás','button',()=>openOperatorEditor(job));foot.append(edit);paper.append(foot);root.append(paper);
+}
+function renderPalletCard(job,root){
+  const totals=new Map();
+  for(const row of job.rows){
+    const colour=palletColour(job,row);
+    totals.set(colour,(totals.get(colour)||0)+palletQuantity(row));
+  }
+  const paper=el('section',undefined,'operator-paper'),head=el('header',undefined,'operator-paper-head'),copy=el('div');
+  const date=formatDay(job.day),name=palletCustomName(job);
+  copy.append(el('h2',name||date));
+  if(name)copy.append(el('p',date));
+  head.append(copy,el('strong',`${[...totals.values()].reduce((sum,quantity)=>sum+quantity,0)} db`));
+  const summary=el('ul',undefined,'pallet-summary');
+  for(const [colour,quantity] of totals){
+    const item=el('li');
+    item.append(swatch(colour),el('span',colour),el('strong',`${quantity} db`,'pallet-quantity'));
+    summary.append(item);
+  }
+  const foot=el('footer',undefined,'operator-paper-foot');
+  foot.append(btn('Darabszám módosítása','button',()=>openOperatorEditor(job)));
+  const finish=btn(role==='wrap'?'✓ Teljes raklap fóliázva':'✓ Teljes raklap elpakolva','button primary',()=>finishWholePallet(job));
+  finish.disabled=!job.rows.length;
+  foot.append(finish);
+  paper.append(head,summary,foot);root.append(paper);
+}
+function openOperatorEditor(job){
+  const cutting=role==='cut';
+  $('operatorEditTitle').textContent=cutting?'Melyik méretet módosítod?':'Melyik tétel darabszámát módosítod?';
+  const list=$('operatorEditList');list.replaceChildren();
+  job.rows.forEach((r,index)=>{
+    const label=cutting?`${r.w} × ${r.h}`:palletItemLabel(job,r);
+    const quantity=cutting?(r.actual===''?'—':r.actual):palletQuantity(r);
+    list.append(btn(`${label} · ${quantity} db${r[stageKey()]?' · kész':''}`,'button',()=>{
+      $('operatorEditDialog').close();openNumber(job,index);
+    }));
+    if(r[stageKey()]&&!(LIVE&&role==='store'))list.append(btn(`${label} · kész jelölés visszavonása`,'button',()=>{
+      if(cutting){
+        if(setCutRow(job,index,false))$('operatorEditDialog').close();
+        return;
+      }
+      r[stageKey()]=false;log(job,'Kész jelölés visszavonva');persist();$('operatorEditDialog').close();render();
+    }));
+  });
+  $('operatorEditDialog').showModal();
+}
+
+function renderBlocks(){
+  const root=el('div',undefined,'templates');
+  const blocks=new Map();
+  state.templates.forEach(template=>{
+    const key=template.blockId||template;
+    if(!blocks.has(key))blocks.set(key,{name:template.name,images:[]});
+    blocks.get(key).images.push(template);
+  });
+  for(const block of blocks.values()){
+    const card=el('article',undefined,'template-card');card.append(el('h3',block.name));
+    for(const image of block.images){
+      const sizes=el('div',undefined,'template-sizes');
+      if(block.images.length>1)sizes.append(el('h4',image.cutName));
+      image.rows.forEach((r,index)=>sizes.append(el('div',`${r.w} × ${r.h} mm · ${boardLabel(image,index)} · ${r.pieces===''?'—':r.pieces} db${r.strip100?' · +100 mm csík':''}`)));
+      card.append(sizes);
+    }
+    card.append(btn('Beírás a napi lapra','button primary',()=>newJob(block)));root.append(card);
+  }
+  $('main').append(root);
+}
+const activityStages={cut:'szabasz',wrap:'foliazo',store:'elpakolas'};
+const activityTime=new Intl.DateTimeFormat('hu-HU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Budapest'});
+let workScroll=0;
+function setHistoryView(open){
+  if(open===historyOpen)return;
+  historyOpen=open;
+  const root=$('activityHistory'),button=$('history');
+  $('main').hidden=open;root.hidden=!open;
+  button.textContent=open?'Vissza':'Előzmények';
+  button.setAttribute('aria-label',open?'Vissza a munkához':'Előzmények');
+  button.setAttribute('aria-expanded',String(open));
+  if(open){
+    palletWasVisible=!$('trialPallet').hidden;$('trialPallet').hidden=true;
+    workScroll=window.scrollY||0;
+    renderHistory(root);root.scrollTop=0;window.scrollTo({top:0});
+  }else{
+    historyRequest++;
+    $('trialPallet').hidden=!palletWasVisible;
+    window.scrollTo({top:workScroll});button.focus?.();
+  }
+}
+function syncHistoryLocation(){
+  if(!workEnabled)return;
+  setHistoryView(window.location?.hash==='#elozmenyek');
+}
+function rememberHistory(){
+  window.history?.replaceState({...window.history.state,cuttingRole:role,cuttingHistoryStage:masterHistoryStage},'');
+}
+function closeHistory(){
+  if(!historyOpen)return;
+  setHistoryView(false);
+  if(window.history?.state?.cuttingHistory)window.history.back();
+  else if(window.location?.hash==='#elozmenyek')window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+}
+function renderHistory(root){
+  root.replaceChildren(heading('Előzmények',LIVE?'Elmúlt 14 nap':'A befejezett raklapok és a műveletek.'));
+  const title=root.querySelector('h1');
+  title?.setAttribute('tabindex','-1');
+  title?.focus?.();
+  if(!LIVE){renderSampleHistory(root);return;}
+  const status=el('p');status.setAttribute('role','status');
+  const list=el('div',undefined,'history-list');
+  const tabs=el('div',undefined,'activity-stages'),buttons=new Map();
+  const allStages=['plan','recut','inventory'].includes(role);
+  const select=key=>{
+    if(allStages){masterHistoryStage=key;rememberHistory();}
+    for(const [stage,button] of buttons)button.setAttribute('aria-pressed',String(stage===key));
+    loadActivity(key,list,status);
+  };
+  if(allStages){
+    for(const [key,label] of Object.entries({cut:'Szabászat',wrap:'Fóliázás',store:'Elpakolás'})){
+      const option=btn(label,'button',()=>select(key));buttons.set(key,option);tabs.append(option);
+    }
+    root.append(tabs);
+  }
+  root.append(status,list);
+  select(allStages?masterHistoryStage:role);
+}
+async function loadActivity(key,list,status){
+  const request=++historyRequest;
+  status.textContent='Előzmények betöltése…';list.replaceChildren();
+  try{
+    const response=await fetch('/apps/szabasterv/tortenet?stage='+activityStages[key],{cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok||!result.ok||!Array.isArray(result.events))throw new Error('Az előzmények nem tölthetők be.');
+    if(request!==historyRequest)return;
+    status.textContent=result.events.length?'':'Az elmúlt 14 napban nincs rögzített művelet.';
+    for(const event of result.events)list.append(activityCard(key,event));
+  }catch(_){
+    if(request!==historyRequest)return;
+    status.textContent='Az előzmények nem tölthetők be.';
+    list.append(btn('Újrapróbálom','button',()=>loadActivity(key,list,status)));
+  }
+}
+function activityCard(key,event){
+  const card=el('details',undefined,'history-card');
+  const time=el('time',activityTime.format(new Date(event.occurred_at)));time.dateTime=event.occurred_at;
+  const colours=[...new Set(event.items.map(item=>item.colour).filter(Boolean))].join(', ');
+  const quantity=event.items.reduce((total,item)=>total+item.quantity,0);
+  const summary=el('summary');summary.append(time,document.createTextNode(`${colours?' · '+colours:''} · ${quantity} db`));
+  card.append(summary);
+  if(event.production_day)card.append(el('p','Vágás napja · '+event.production_day.replaceAll('-','. ')+'.'));
+  const first=event.items[0];
+  if(first?.cut_at)card.append(el('p','Szabva · '+activityTime.format(new Date(first.cut_at))));
+  if(key==='store'&&first?.edged_at)card.append(el('p','Fóliázva · '+activityTime.format(new Date(first.edged_at))));
+  const items=el('ul',undefined,'activity-items');
+  for(const item of event.items){
+    const line=el('li',undefined,'activity-item');
+    const size=item.strip100&&item.row_group==='offcutRows'?'+100 mm csík':`${item.width||'–'} × ${item.height||'–'} mm${item.strip100?' · +100 mm':''}`;
+    const label=[item.colour,item.cutting_image_name,size].filter(Boolean).join(' · ');
+    line.append(el('span',label),el('strong',`${item.quantity} db${key==='wrap'&&item.rejected?' · '+item.rejected+' db selejt':''}`));
+    items.append(line);
+  }
+  card.append(items);return card;
+}
+function renderSampleHistory(root){
+  const cards=el('div',undefined,'history-list'),list=state.jobs.filter(j=>j.stage==='done');
+  if(!list.length){const n=el('div',undefined,'empty');n.append(el('h2','Még nincs befejezett raklap'),el('p','Elpakolás után itt jelenik meg az előzmény.'));cards.append(n);}
+  list.forEach(job=>{const n=el('details',undefined,'history-card');n.append(el('summary',`${palletLabel(job)} · ${job.colour}`),el('p',`${formatDay(job.day)} · ${job.rows.reduce((n,r)=>n+storedQuantity(r),0)} db elpakolva`));const ul=el('ol',undefined,'events');job.events.forEach(event=>{const li=el('li'),time=el('time',new Date(event.time).toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Budapest'}));time.dateTime=event.time;li.append(time,document.createTextNode(job.pallet?event.text.replaceAll(job.pallet,()=>palletLabel(job)):event.text));ul.append(li);});n.append(ul);cards.append(n);});root.append(cards);
+}
+function allocatedQuantity(jobId,index,readyOnly=false){return state.pallets.reduce((n,p)=>n+(!readyOnly||p.status==='ready'?p.allocations.filter(a=>a.jobId===jobId&&a.rowIndex===index).reduce((v,a)=>v+a.quantity,0):0),0);}
+function availableQuantity(job,index){const r=job.rows[index];return r.cut?Math.max(0,Number(r.actual||0)-allocatedQuantity(job.id,index)):0;}
+function activeDraft(day){return state.pallets.find(p=>p.id===state.activePallets[day]&&p.day===day&&p.status==='draft')||state.pallets.find(p=>p.day===day&&p.status==='draft')||null;}
+function ensureDraft(day){let pallet=activeDraft(day);if(!pallet){const sequence=state.pallets.length+1;pallet={id:`RK-${String(sequence).padStart(3,'0')}`,name:'Raklap',day,status:'draft',allocations:[]};state.pallets.push(pallet);}state.activePallets[day]=pallet.id;return pallet;}
+function openPalletLabels(){
+  const list=$('palletLabelList');list.replaceChildren();
+  const ready=state.pallets.filter(p=>p.status==='ready').sort((a,b)=>(b.closedAt||b.day).localeCompare(a.closedAt||a.day));
+  const time=new Intl.DateTimeFormat('hu-HU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Budapest'});
+  const jobs=new Map(state.jobs.map(job=>[job.id,job]));
+  for(const pallet of ready){
+    const link=el('a',undefined,'button');
+    const params=new URLSearchParams({day:pallet.day,pallet_id:pallet.id});
+    link.href='/apps/szabasterv/raklap-nyomtatas?'+params;
+    link.target='_blank';link.rel='noopener';
+    const stamp=pallet.closedAt?new Date(pallet.closedAt):null;
+    const title=formatDay(pallet.day)+(stamp?' · '+time.format(stamp):'');
+    const colours=[...new Set(pallet.allocations.map(item=>jobs.get(item.jobId)?.colour).filter(Boolean))].join(', ');
+    link.append(el('span',colours?`${title} · ${colours}`:title),el('strong',`${pallet.allocations.reduce((total,item)=>total+item.quantity,0)} db`));
+    list.append(link);
+  }
+  if(!ready.length)list.append(el('p','Még nincs lezárt raklap.'));
+  $('palletLabelsDialog').showModal();
+}
+function palletLimit(job,index){const r=job.rows[index],key=[Number(r.w),Number(r.h)].sort((a,b)=>a-b).join('x');return {'505x724':144,'330x720':216}[key]||Infinity;}
+function palletRoom(pallet,job,index){const r=job.rows[index],key=[Number(r.w),Number(r.h)].sort((a,b)=>a-b).join('x');const used=pallet.allocations.reduce((n,a)=>{const source=state.jobs.find(j=>j.id===a.jobId)?.rows[a.rowIndex];return n+(source&&[Number(source.w),Number(source.h)].sort((a,b)=>a-b).join('x')===key?a.quantity:0);},0);return Math.max(0,palletLimit(job,index)-used);}
+function addToPallet(job,index){
+  if(palletEditing){notify('Előbb mentsd vagy javítsd a raklap darabszámát.');return;}
+  if(job.stage!=='cut'||!job.rows[index].cut)return;
+  const available=availableQuantity(job,index);if(!available){notify('Ebből a méretből nincs szabad levágott darab.');return;}
+  const pallet=ensureDraft(job.day),quantity=Math.min(available,palletRoom(pallet,job,index));
+  if(!quantity){notify('Ebből a méretből megtelt a raklap. Zárd le, és folytasd a következőn.');return;}
+  const allocation=pallet.allocations.find(a=>a.jobId===job.id&&a.rowIndex===index);if(allocation)allocation.quantity+=quantity;else pallet.allocations.push({jobId:job.id,rowIndex:index,quantity});
+  state.palletCollapsed=false;log(job,`${job.rows[index].w} × ${job.rows[index].h}: ${quantity} db a ${pallet.id} raklapra`);persist();render();
+  if(quantity<available)notify(`${quantity} db raklapra került. A maradék a következő raklapra tehető.`);
+}
+function setPalletQuantity(pallet,allocation,quantity){
+  if(pallet.status!=='draft')return false;const job=state.jobs.find(j=>j.id===allocation.jobId);if(!job)return false;
+  const max=allocation.quantity+Math.min(availableQuantity(job,allocation.rowIndex),palletRoom(pallet,job,allocation.rowIndex));
+  if(!Number.isInteger(quantity)||quantity<0||quantity>max){notify(`A raklapra 0 és ${max} közötti darabszám adható meg.`);return false;}
+  if(quantity)allocation.quantity=quantity;else pallet.allocations.splice(pallet.allocations.indexOf(allocation),1);persist();render();return true;
+}
+function syncCutSources(){for(const job of state.jobs.filter(j=>j.stage==='cut'&&j.origin!=='pallet'))if(job.rows.every((r,index)=>r.cut&&allocatedQuantity(job.id,index,true)>=Number(r.actual||0)))job.stage='cut_done';}
+function closePallet(day){
+  if(palletEditing){notify('Lezárás előtt ellenőrizd a raklap darabszámát.');return false;}
+  const pallet=activeDraft(day);if(!pallet?.allocations.length)return false;
+  for(const a of pallet.allocations){const job=state.jobs.find(j=>j.id===a.jobId),r=job?.rows[a.rowIndex];if(!job||job.day!==day||!r?.cut||!Number.isInteger(a.quantity)||a.quantity<=0||allocatedQuantity(job.id,a.rowIndex)>Number(r.actual)){notify('A raklap mennyiségeit ellenőrizni kell.');return false;}}
+  const rows=pallet.allocations.map(a=>{const source=state.jobs.find(j=>j.id===a.jobId),r=source.rows[a.rowIndex];return {...row(r.w,r.h,0,a.quantity,true,r.group),strip100:!!r.strip100,sourceColour:source.colour,sourceJobId:source.id,sourceRowIndex:a.rowIndex};});
+  const palette=[...new Set(rows.map(r=>r.sourceColour))],id=`VT-${nextId()}`;
+  const closedAt=new Date().toISOString();
+  const task={id,pallet:pallet.id,name:pallet.name,colour:palette.length===1?palette[0]:'Vegyes raklap',origin:'pallet',stage:'wrap',day,rows,events:[{time:closedAt,text:'Raklap lezárva és átadva fóliázásra'}]};
+  pallet.status='ready';pallet.taskId=id;pallet.closedAt=closedAt;delete state.activePallets[day];state.jobs.push(task);syncCutSources();persist();render();notify('Raklap átadva a fóliázónak.');return true;
+}
+let palletDay=today,palletPosition=null,palletDrag=null,palletEditing=false;
+function moveTrialPallet(x,y){
+  const panel=$('trialPallet'),rect=panel.getBoundingClientRect?.()||{width:340,height:400};
+  const width=window.innerWidth||1024,height=window.innerHeight||768;
+  const left=Math.max(8,Math.min(x,width-Math.min(rect.width||340,width-16)-8)),top=Math.max(8,Math.min(y,height-Math.min(rect.height||400,height-16)-8));
+  palletPosition={x:left,y:top};panel.style.left=left+'px';panel.style.top=top+'px';panel.style.right='auto';panel.style.bottom='auto';
+  try{localStorage.setItem('divian-trial-pallet-position',JSON.stringify(palletPosition));}catch(_){}
+}
+function updatePalletPanel(day){
+  palletEditing=false;$('trialPalletError').hidden=true;
+  palletDay=day;const panel=$('trialPallet'),pallet=activeDraft(day);panel.hidden=historyOpen;$('trialPalletBody').hidden=!!state.palletCollapsed;
+  if(historyOpen)palletWasVisible=true;
+  $('trialPalletCollapse').textContent=state.palletCollapsed?'+':'−';$('trialPalletCollapse').setAttribute('aria-expanded',String(!state.palletCollapsed));
+  const list=$('trialPalletItems');list.replaceChildren();
+  if(!pallet?.allocations.length)list.append(el('p','A levágott méret Raklapra gombjával tehetsz ide darabokat.','pallet-empty'));
+  for(const allocation of pallet?.allocations||[]){
+    const job=state.jobs.find(j=>j.id===allocation.jobId),r=job.rows[allocation.rowIndex],item=el('div',undefined,'pallet-item');
+    item.append(el('strong',job.colour),el('span',`${r.w} × ${r.h} mm`));
+    const line=el('div',undefined,'pallet-item-controls'),input=document.createElement('input');input.type='number';input.inputMode='numeric';input.step='1';input.min='0';input.max=String(allocation.quantity+Math.min(availableQuantity(job,allocation.rowIndex),palletRoom(pallet,job,allocation.rowIndex)));input.value=String(allocation.quantity);input.required=true;input.setAttribute('aria-label',`${job.colour} ${r.w} × ${r.h} raklapon lévő darab`);
+    input.savedQuantity=allocation.quantity;
+    input.addEventListener('input',()=>{
+      palletEditing=[...$('trialPalletItems').querySelectorAll('input')].some(field=>field.value===''||!field.checkValidity()||Number(field.value)!==field.savedQuantity);
+      $('trialPalletClose').disabled=palletEditing;
+      $('trialPalletError').hidden=!palletEditing;
+      $('trialPalletError').textContent=input.checkValidity()?'A módosított darabszámot Enterrel vagy a mező elhagyásával mentheted.':`Adj meg 0 és ${input.max} közötti egész darabszámot.`;
+      if(palletPosition)moveTrialPallet(palletPosition.x,palletPosition.y);
+    });
+    input.addEventListener('change',()=>{if(!input.reportValidity()){palletEditing=true;$('trialPalletClose').disabled=true;return;}if(!setPalletQuantity(pallet,allocation,Number(input.value)))input.value=String(allocation.quantity);});
+    input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(input.reportValidity())setPalletQuantity(pallet,allocation,Number(input.value));}});
+    const remove=btn('×','pallet-remove',()=>setPalletQuantity(pallet,allocation,0));remove.setAttribute('aria-label',`${r.w} × ${r.h} levétele a raklapról`);line.append(input,el('span','db'),remove);item.append(line);list.append(item);
+  }
+  const quantity=(pallet?.allocations||[]).reduce((n,a)=>n+a.quantity,0);$('trialPalletTotal').textContent=`${quantity} db · ${pallet?.allocations.length||0} méret`;$('trialPalletClose').disabled=!quantity;
+  const completed=state.pallets.filter(p=>p.day===day&&p.status==='ready');$('trialPalletSent').textContent=`${completed.length} lezárt raklap`;
+  if(!palletPosition){try{palletPosition=JSON.parse(localStorage.getItem('divian-trial-pallet-position'));}catch(_){}palletPosition ||= {x:(window.innerWidth||1024)-358,y:(window.innerHeight||768)-420};}
+  moveTrialPallet(palletPosition.x,palletPosition.y);
+}
+$('trialPalletClose').addEventListener('click',()=>closePallet(palletDay));
+$('trialPalletCollapse').addEventListener('click',()=>{state.palletCollapsed=!state.palletCollapsed;persist();updatePalletPanel(palletDay);});
+const palletHandle=$('trialPalletHandle');
+palletHandle.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('button'))return;const rect=$('trialPallet').getBoundingClientRect();palletDrag={x:event.clientX-rect.left,y:event.clientY-rect.top};palletHandle.setPointerCapture(event.pointerId);event.preventDefault();});
+palletHandle.addEventListener('pointermove',event=>{if(palletDrag)moveTrialPallet(event.clientX-palletDrag.x,event.clientY-palletDrag.y);});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])palletHandle.addEventListener(type,()=>palletDrag=null);
+palletHandle.addEventListener('keydown',event=>{if(event.target!==palletHandle)return;const offset={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[event.key];if(offset){event.preventDefault();moveTrialPallet((palletPosition?.x||8)+offset[0],(palletPosition?.y||8)+offset[1]);}});
+window.addEventListener?.('resize',()=>{if(!$('trialPallet').hidden&&palletPosition)moveTrialPallet(palletPosition.x,palletPosition.y);});
+
+$('saveLedgerColour').addEventListener('click',saveLedgerColour);
+$('saveLedgerBlock').addEventListener('click',()=>{
+  const job=state.jobs.find(j=>j.id===colourEditor);if(!job||job.stage!=='plan')return;$('colourDialog').close();if(!validateColour(job))return;
+  state.templates.push({name:job.name||`${job.colour} · ${sum(job,'boards')} tábla`,rows:structuredClone(job.rows)});persist();notify('Blokk mentve. A Blokkok lapon újra felhasználhatod.');
+});
+$('deleteLedgerColour').addEventListener('click',()=>{
+  const index=state.jobs.findIndex(j=>j.id===colourEditor&&j.stage==='plan');if(index<0)return;const job=state.jobs.splice(index,1)[0];
+  persist();$('colourDialog').close();render();notify('Szín törölve.',()=>{state.jobs.splice(index,0,job);persist();render();});
+});
+let resizeTimer;
+const inlineRowOpen=()=>document.querySelector('.inline-row-form:not([hidden])');
+window.addEventListener?.('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!historyOpen&&!inlineRowOpen()&&!$('colourDialog').open&&!$('colourPickerDialog').open&&!$('numberDialog').open&&!$('operatorEditDialog').open)render();},120);});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+$('help').addEventListener('click',()=>$('helpDialog').showModal());
+$('history').addEventListener('click',()=>{
+  if(!workEnabled)return;
+  if(historyOpen){closeHistory();return;}
+  window.history?.pushState({...window.history.state,cuttingHistory:true,cuttingRole:role,cuttingHistoryStage:masterHistoryStage},'','#elozmenyek');
+  setHistoryView(true);
+});
+window.addEventListener?.('popstate',syncHistoryLocation);
+$('reset').addEventListener('click',()=>$('resetDialog').showModal());
+$('confirmReset').addEventListener('click',()=>{closeHistory();state=seed();role='plan';bookDay=today;bookOpen=true;bookTab='day';$('resetDialog').close();$('toast').hidden=true;undo=null;persist();render();window.scrollTo({top:0});});
+syncHistoryLocation();
+if(LIVE&&!workEnabled){
+  $('history').hidden=$('help').hidden=$('reset').hidden=true;
+  render();
+}else{
+  if(LIVE)startLive();else{$('cutting-preview-banner').hidden=false;persist();render();}
+}
+if(LIVE&&workEnabled)setInterval(async()=>{if(historyOpen||liveBusy||!liveToken||palletEditing||inlineRowOpen()||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.tagName==='INPUT')return;const before=liveToken;try{const payload=await liveRequest();if(!historyOpen&&!liveBusy&&!inlineRowOpen()&&!document.querySelector('dialog[open]')&&liveToken===before&&payload.token!==liveToken){acceptLive(payload,state);undo=null;$('toastUndo').hidden=true;render();}}catch(_){if(!liveBusy){$('saved').textContent='A kapcsolat megszakadt. Újra próbálkozunk…';$('saved').classList.add('warning');}}},15000);
+})();
+</script>
+</body>
+</html>

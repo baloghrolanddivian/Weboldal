@@ -8,6 +8,7 @@ import tempfile
 import time
 import threading
 from pathlib import Path
+from uuid import uuid4
 
 from .base.common import *
 from .base.common import _production_date_label_cached
@@ -221,10 +222,13 @@ def sync_front_missing_state(runtime_root: Path, production_number: str, state_k
         production = productions.setdefault(clean_number, {"production_date": "", "categories": {}})
         categories = production.setdefault("categories", {})
         for key in clean_keys:
+            previous = None
             for category_key, category in list(categories.items()):
                 rows = category.get("rows", {}) if isinstance(category, dict) else {}
                 if isinstance(rows, dict):
-                    rows.pop(key, None)
+                    old = rows.pop(key, None)
+                    if isinstance(old, dict):
+                        previous = old
                 if not rows:
                     categories.pop(category_key, None)
             if normalized_state != "red":
@@ -233,6 +237,7 @@ def sync_front_missing_state(runtime_root: Path, production_number: str, state_k
             if not resolved:
                 continue
             category_data, row_snapshot = resolved
+            row_snapshot = {**row_snapshot, "recut_mark": previous.get("recut_mark", "") if previous else uuid4().hex}
             category_key = category_data.pop("key") or "front"
             category = categories.setdefault(category_key, {**category_data, "rows": {}})
             category.setdefault("rows", {})[key] = row_snapshot
@@ -343,10 +348,13 @@ def sync_korpusz_missing_state(runtime_root: Path, production_number: str, state
         production = productions.setdefault(clean_number, {"production_date": "", "categories": {}})
         categories = production.setdefault("categories", {})
         for key in clean_keys:
+            previous = None
             for category_key, category in list(categories.items()):
                 rows = category.get("rows", {}) if isinstance(category, dict) else {}
                 if isinstance(rows, dict):
-                    rows.pop(key, None)
+                    old = rows.pop(key, None)
+                    if isinstance(old, dict):
+                        previous = old
                 if not rows:
                     categories.pop(category_key, None)
             if normalized_state != "red":
@@ -355,6 +363,7 @@ def sync_korpusz_missing_state(runtime_root: Path, production_number: str, state
             if not resolved:
                 continue
             category_data, row_snapshot = resolved
+            row_snapshot = {**row_snapshot, "recut_mark": previous.get("recut_mark", "") if previous else uuid4().hex}
             category_key = category_data.pop("key") or "korpusz"
             category = categories.setdefault(category_key, {**category_data, "rows": {}})
             category.setdefault("rows", {})[key] = row_snapshot

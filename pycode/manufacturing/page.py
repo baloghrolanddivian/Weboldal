@@ -8,6 +8,7 @@ import urllib.parse
 from datetime import date
 
 from .damage_ui import DAMAGE_VIEW_STYLE, damage_view_script
+from .part_history_ui import part_history_script
 
 
 def _json_script_payload(payload: object) -> str:
@@ -3256,10 +3257,12 @@ def render_manufacturing_page(
         }}
       }}
       cacheProductionPayload(payload);
-      const forceRefreshForAdminChange = async (nextRevision) => {{
+      const forceRefreshForAdminChange = async (nextRevision, announce = true) => {{
         if (adminRevisionRefreshInFlight || !currentDocKey) return;
         adminRevisionRefreshInFlight = true;
         const preservedView = {{
+          productionNumber,
+          currentDocKey,
           currentViewKey,
           currentSubcategoryKey,
           secondaryViewKey,
@@ -3271,6 +3274,7 @@ def render_manufacturing_page(
         }};
         try {{
           await flushPendingWrites();
+          if (currentDocKey !== preservedView.currentDocKey || productionNumber !== preservedView.productionNumber) return;
           const isTopfloor = String(currentDocKey || "") === "topfloor";
           const url = productionDataUrl(isTopfloor ? "" : productionNumber, currentDocKey);
           url.searchParams.set("admin_revision", String(nextRevision || ""));
@@ -3279,6 +3283,7 @@ def render_manufacturing_page(
             headers: {{ "Accept": "application/json" }},
           }});
           const result = await response.json().catch(() => ({{}}));
+          if (currentDocKey !== preservedView.currentDocKey || productionNumber !== preservedView.productionNumber) return;
           if (!response.ok || !result.ok) {{
             throw new Error(result.error || "Az admin módosítás betöltése nem sikerült.");
           }}
@@ -3296,7 +3301,7 @@ def render_manufacturing_page(
           renderProductionChips(result.recentProductions);
           renderAll(preservedView.scrollState);
           adminChangeRevision = String(nextRevision || "");
-          setStatus("Admin módosítás automatikusan betöltve.", "is-success");
+          if (announce) setStatus("Admin módosítás automatikusan betöltve.", "is-success");
         }} catch (error) {{
           setStatus(error instanceof Error ? error.message : "Az admin módosítás betöltése nem sikerült.", "is-error");
         }} finally {{
@@ -3316,11 +3321,11 @@ def render_manufacturing_page(
           if (!response.ok || !result.ok) return;
           const nextRevision = String(result.revision || "");
           if (!nextRevision || nextRevision === adminChangeRevision) return;
-          await forceRefreshForAdminChange(nextRevision);
+          await forceRefreshForAdminChange(nextRevision, result.kind !== "recut");
         }} catch (_error) {{
         }}
       }};
-      window.setInterval(() => void pollAdminChangeRevision(), 10000);
+      window.setInterval(() => void pollAdminChangeRevision(), 5000);
       document.addEventListener("visibilitychange", () => {{
         if (!document.hidden) void pollAdminChangeRevision();
       }});
@@ -4778,6 +4783,7 @@ def render_manufacturing_page(
       }};
 
       {damage_view_script()}
+      {part_history_script()}
 
       const renderRows = (groups) => {{
         const document = currentDocument();
@@ -5569,6 +5575,22 @@ def render_manufacturing_page(
         const titleNode = choiceModalNode.querySelector(".mfg-choice-title");
         const copyNode = choiceModalNode.querySelector(".mfg-choice-copy");
         const redButton = choiceModalNode.querySelector('[data-choice-action="red"]');
+        let recutLink = choiceModalNode.querySelector("[data-recut-link]");
+        if (!recutLink) {{
+          recutLink = document.createElement("a");
+          recutLink.dataset.recutLink = "";
+          recutLink.className = "mfg-choice-button";
+          recutLink.textContent = "Visszavágás párosítása";
+          recutLink.target = "_blank";
+          recutLink.rel = "noopener";
+          redButton?.parentElement.append(recutLink);
+        }}
+        const operation = String(currentDocument()?.key || "");
+        recutLink.hidden = !["korpusz_osszekeszites","front_osszekeszites","cnc_furas"].includes(operation) || Boolean(payload.allowRed);
+        const recutParams = new URLSearchParams({{operation, production:payload.targetProductionNumber}});
+        for (const key of payload.sourceRowIds?.length ? payload.sourceRowIds : [payload.storageKey || payload.rowId])
+          recutParams.append("key",key);
+        recutLink.href = "/apps/szabasterv/visszavagas?" + recutParams;
         if (titleNode) titleNode.textContent = payload?.allowRed ? "Vegyes csoport" : "Piros tétel áthelyezése";
         if (copyNode) copyNode.textContent = payload?.allowRed ? "Milyen állapotot kapjon az egész csoport?" : "Hova kerüljön a kijelölt piros tétel?";
         if (redButton instanceof HTMLElement) redButton.hidden = !payload?.allowRed;

@@ -1,0 +1,462 @@
+{
+  "day": "2026-01-15",
+  "total_boards": 199,
+  "plans": [
+    {
+      "id": "sample-plan-1",
+      "colour": "Fehér",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-1-mainRows-1",
+          "sizeMode": "manual",
+          "width": "724",
+          "height": "505",
+          "boards": "24",
+          "pieces": "289",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-2",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "330",
+          "boards": "12",
+          "pieces": "217",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-3",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "330",
+          "boards": "8",
+          "pieces": "145",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-4",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "8",
+          "pieces": "97",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-5",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "330",
+          "boards": "8",
+          "pieces": "193",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-6",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "320",
+          "boards": "4",
+          "pieces": "97",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-7",
+          "sizeMode": "manual",
+          "width": "863",
+          "height": "320",
+          "boards": "4",
+          "pieces": "73",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-8",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "320",
+          "boards": "8",
+          "pieces": "145",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-9",
+          "sizeMode": "manual",
+          "width": "663",
+          "height": "330",
+          "boards": "4",
+          "pieces": "97",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-10",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "330",
+          "boards": "4",
+          "pieces": "85",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-11",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "320",
+          "boards": "",
+          "pieces": "85",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-12",
+          "sizeMode": "manual",
+          "width": "413",
+          "height": "330",
+          "boards": "4",
+          "pieces": "73",
+          "strip100": false
+        },
+        {
+          "id": "sample-1-mainRows-13",
+          "sizeMode": "manual",
+          "width": "413",
+          "height": "320",
+          "boards": "",
+          "pieces": "73",
+          "strip100": false
+        }
+      ],
+      "offcutRows": [
+        {
+          "id": "sample-1-offcutRows-1",
+          "sizeMode": "manual",
+          "width": "963",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "sample-1-offcutRows-2",
+          "sizeMode": "manual",
+          "width": "963",
+          "height": "320",
+          "pieces": ""
+        },
+        {
+          "id": "sample-1-offcutRows-3",
+          "sizeMode": "manual",
+          "width": "613",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "sample-1-offcutRows-4",
+          "sizeMode": "manual",
+          "width": "263",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "sample-1-offcutRows-5",
+          "sizeMode": "manual",
+          "width": "213",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "sample-1-offcutRows-6",
+          "sizeMode": "manual",
+          "width": "213",
+          "height": "320",
+          "pieces": ""
+        }
+      ]
+    },
+    {
+      "id": "sample-plan-2",
+      "colour": "Kasmír",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-2-mainRows-1",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "570",
+          "boards": "4",
+          "pieces": "24",
+          "strip100": false
+        },
+        {
+          "id": "sample-2-mainRows-2",
+          "sizeMode": "manual",
+          "width": "874",
+          "height": "570",
+          "boards": "",
+          "pieces": "13",
+          "strip100": false
+        },
+        {
+          "id": "sample-2-mainRows-3",
+          "sizeMode": "manual",
+          "width": "2017",
+          "height": "550",
+          "boards": "16",
+          "pieces": "49",
+          "strip100": false
+        },
+        {
+          "id": "sample-2-mainRows-4",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "550",
+          "boards": "",
+          "pieces": "13",
+          "strip100": false
+        },
+        {
+          "id": "sample-2-mainRows-5",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "530",
+          "boards": "",
+          "pieces": "37",
+          "strip100": false
+        },
+        {
+          "id": "sample-2-mainRows-6",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "330",
+          "boards": "",
+          "pieces": "33",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "sample-plan-3",
+      "colour": "San Remo",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-3-mainRows-1",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "11",
+          "pieces": "97",
+          "strip100": true
+        },
+        {
+          "id": "sample-3-mainRows-2",
+          "sizeMode": "manual",
+          "width": "598",
+          "height": "720",
+          "boards": "4",
+          "pieces": "37",
+          "strip100": false
+        },
+        {
+          "id": "sample-3-mainRows-3",
+          "sizeMode": "manual",
+          "width": "298",
+          "height": "720",
+          "boards": "",
+          "pieces": "9",
+          "strip100": false
+        },
+        {
+          "id": "sample-3-mainRows-4",
+          "sizeMode": "manual",
+          "width": "448",
+          "height": "720",
+          "boards": "3",
+          "pieces": "37",
+          "strip100": false
+        },
+        {
+          "id": "sample-3-mainRows-5",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "290",
+          "boards": "",
+          "pieces": "43",
+          "strip100": false
+        },
+        {
+          "id": "sample-3-mainRows-6",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "290",
+          "boards": "",
+          "pieces": "22",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "sample-plan-4",
+      "colour": "Canyon",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-4-mainRows-1",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "5",
+          "pieces": "97",
+          "strip100": true
+        },
+        {
+          "id": "sample-4-mainRows-2",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "290",
+          "boards": "8",
+          "pieces": "145",
+          "strip100": false
+        },
+        {
+          "id": "sample-4-mainRows-3",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "280",
+          "boards": "4",
+          "pieces": "85",
+          "strip100": false
+        },
+        {
+          "id": "sample-4-mainRows-4",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "505",
+          "boards": "4",
+          "pieces": "49",
+          "strip100": false
+        },
+        {
+          "id": "sample-4-mainRows-5",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "8",
+          "pieces": "121",
+          "strip100": false
+        },
+        {
+          "id": "sample-4-mainRows-6",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "798",
+          "boards": "",
+          "pieces": "17",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "sample-plan-5",
+      "colour": "Sonoma",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-5-mainRows-1",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "8",
+          "pieces": "121",
+          "strip100": false
+        },
+        {
+          "id": "sample-5-mainRows-2",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "720",
+          "boards": "",
+          "pieces": "17",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "sample-plan-6",
+      "colour": "Fehér fényes evogloss",
+      "material": "Evogloss lap",
+      "boardSize": "2800 × 1220 mm",
+      "mainRows": [
+        {
+          "id": "sample-6-mainRows-1",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "12",
+          "pieces": "109",
+          "strip100": false
+        },
+        {
+          "id": "sample-6-mainRows-2",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "798",
+          "boards": "",
+          "pieces": "13",
+          "strip100": false
+        },
+        {
+          "id": "sample-6-mainRows-3",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "398",
+          "boards": "",
+          "pieces": "17",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "sample-plan-7",
+      "colour": "Etna",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "sample-7-mainRows-1",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "12",
+          "pieces": "49",
+          "strip100": false
+        },
+        {
+          "id": "sample-7-mainRows-2",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "598",
+          "boards": "12",
+          "pieces": "49",
+          "strip100": false
+        }
+      ],
+      "offcutRows": [
+        {
+          "id": "sample-7-offcutRows-1",
+          "sizeMode": "manual",
+          "width": "293",
+          "height": "397",
+          "pieces": "25"
+        }
+      ]
+    }
+  ]
+}
