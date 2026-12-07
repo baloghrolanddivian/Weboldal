@@ -161,7 +161,7 @@ def complete(root, manufacturing_root, data, actor, catalogues, *, client=None):
         ids = [_request_id(mode, key) for mode, key, _, _ in moves]
         states = recut.booking_states(root, ids)
         if any(state in {"unknown", "pending"} for state in states.values()):
-            raise recut.RecutError("Az előző készletmozgás eredménye nem ismert. Ellenőrizd a teszt Insightban.", 409, uncertain=True)
+            raise recut.RecutError("Az előző készletmozgás eredménye nem ismert. Ellenőrizd az éles Insightban.", 409, uncertain=True)
         remaining = [move for move, key in zip(moves, ids) if states.get(key) != "complete"]
         if remaining:
             client = client or recut._client()

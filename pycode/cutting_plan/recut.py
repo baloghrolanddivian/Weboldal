@@ -1,4 +1,4 @@
-"""Signed Félkész inventory receipts on the Insight test server."""
+"""Signed Félkész inventory receipts on the production Insight server."""
 
 import hashlib
 import json
@@ -24,7 +24,9 @@ SEARCH_ROUTE = ROUTE + "/alkatreszek"
 BOOK_ROUTE = ROUTE + "/konyveles"
 COLOURS_ROUTE = ROUTE + "/szinek"
 MARKED_ROUTE = ROUTE + "/piros-alkatreszek"
-TEST_SERVER = "https://app01.internal.divian.hu:9002"
+INSIGHT_SERVER = "https://app01.internal.divian.hu:9000"
+# Keep production booking IDs and receipt links separate from test records.
+BOOKINGS_DB_NAME = "recut-production.sqlite3"
 LOCATION = 5
 RECEIPT_MOVEMENT = (135, 221, 1)
 MARKED_GROUPS = {
@@ -44,9 +46,9 @@ class RecutError(RuntimeError):
 
 def _client():
     try:
-        return ShopfloorApiClient.for_endpoint("recut", base_url=TEST_SERVER)
+        return ShopfloorApiClient.for_endpoint("recut", base_url=INSIGHT_SERVER)
     except (OSError, ValueError, RuntimeError) as error:
-        raise RecutError("Az Insight tesztszerverhez nem sikerült csatlakozni.") from error
+        raise RecutError("Az éles Insight szerverhez nem sikerült csatlakozni.") from error
 
 
 def _fold(value):
@@ -149,9 +151,9 @@ def _read_result(call):
         status, body = call()
         response = json.loads(body)
     except (OSError, ValueError) as error:
-        raise RecutError("Az Insight tesztszerver lekérdezése sikertelen.") from error
+        raise RecutError("Az Insight lekérdezése sikertelen.") from error
     if not 200 <= status < 300 or not isinstance(response, dict):
-        raise RecutError("Az Insight tesztszerver lekérdezése sikertelen.")
+        raise RecutError("Az Insight lekérdezése sikertelen.")
     return response, shopfloor_response_error(body)
 
 
@@ -163,11 +165,11 @@ def _lookup_item(client, part_number, mode):
     array = result.get("array")
     rows = array.get("data") if isinstance(array, dict) else None
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-        raise RecutError("Az Insight tesztszerver érvénytelen alkatrészlistát adott.")
+        raise RecutError("Az Insight érvénytelen alkatrészlistát adott.")
     if not rows:
         return None
     if error or result.get("returnValue") != 0:
-        raise RecutError("Az Insight tesztszerver nem tudta feloldani az alkatrészszámot.")
+        raise RecutError("Az Insight nem tudta feloldani az alkatrészszámot.")
     items = {
         (row["itmId"], row["transUomCode"], row.get("glcId"))
         for row in rows
@@ -184,7 +186,7 @@ def _stock_quantity(client, item_id, mode):
         timing_label="Visszavágás készlet",
     ))
     if error or not isinstance(locations.get("data"), list):
-        raise RecutError("A tesztkészlet nem kérdezhető le.")
+        raise RecutError("A Félkész raktár készlete nem kérdezhető le.")
     for location in locations["data"]:
         if not isinstance(location, dict) or location.get("lcId") != LOCATION:
             continue
@@ -241,7 +243,7 @@ def _transact(client, item, quantity, mode):
         "invtComment": "", "lcIdFrom": LOCATION,
         "lcIdTo": None, "isLocQty": False,
     }
-    uncertain = "A könyvelés eredménye nem ellenőrizhető. Ellenőrizd a teszt Insightban, mielőtt újra könyvelsz."
+    uncertain = "A könyvelés eredménye nem ellenőrizhető. Ellenőrizd az éles Insightban, mielőtt újra könyvelsz."
     try:
         status, body = client.run_procedure(checkpoint, tab, 2, payload)
         response = json.loads(body)
@@ -251,7 +253,7 @@ def _transact(client, item, quantity, mode):
         raise RecutError(uncertain, uncertain=True)
     error = shopfloor_response_error(body)
     if not 200 <= status < 300 or error or response.get("returnValue") not in (0, None):
-        raise RecutError("Az Insight tesztszerver elutasította a könyvelést.")
+        raise RecutError("Az Insight elutasította a könyvelést.")
     if response.get("returnValue") != 0:
         raise RecutError(uncertain, uncertain=True)
 
@@ -318,7 +320,7 @@ def _finish_receipt(conn, runtime_root, request_id, group, mark_id, part, quanti
 
 
 def booking_states(root, request_ids):
-    database = root / "recut.sqlite3"
+    database = root / BOOKINGS_DB_NAME
     if not database.is_file():
         return {}
     with closing(sqlite3.connect(database, timeout=10)) as conn:
@@ -357,7 +359,7 @@ def book(root, session, data, actor, *, client=None, manufacturing_root=None, re
         raise ValueError("Válassz alkatrészszámot a találatok közül.")
     identity = (str(actor), part, quantity, mode)
     root.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(root / "recut.sqlite3", timeout=10)) as conn:
+    with closing(sqlite3.connect(root / BOOKINGS_DB_NAME, timeout=10)) as conn:
         with conn:
             conn.execute("BEGIN IMMEDIATE")
             conn.execute("""CREATE TABLE IF NOT EXISTS recut_bookings (
@@ -400,7 +402,7 @@ def book(root, session, data, actor, *, client=None, manufacturing_root=None, re
                     result.update(_finish_receipt(conn, manufacturing_root, request_id, group, mark_id, part, quantity))
                 return result
             if previous_state == "pending":
-                raise RecutError("A könyvelés eredménye még nem ismert. Ellenőrizd a teszt Insightban.", 409, uncertain=True)
+                raise RecutError("A könyvelés eredménye még nem ismert. Ellenőrizd az éles Insightban.", 409, uncertain=True)
             raise RecutError(error_message, status, uncertain=previous_state == "unknown")
 
         try:
@@ -419,7 +421,7 @@ def book(root, session, data, actor, *, client=None, manufacturing_root=None, re
             client = client or _client()
             item = _lookup_item(client, part, mode)
             if not item:
-                raise RecutError("A kiválasztott cikkszám nem érhető el az Insight tesztszerveren.", 409)
+                raise RecutError("A kiválasztott cikkszám nem érhető el az éles Insightban.", 409)
             _transact(client, item, quantity, mode)
         except (ValueError, RecutError) as error:
             known = isinstance(error, RecutError)

@@ -128,13 +128,13 @@ class RecutTests(unittest.TestCase):
                 self.assertEqual(book({**payload, "request_id": str(uuid4())})["marked_remaining"], 1)
                 self.assertEqual(load_selection_state(state_root, "100")["row-a"], "red")
 
-    def test_booking_uses_test_server_felkesz_and_is_not_repeated(self):
+    def test_booking_uses_production_server_felkesz_and_is_not_repeated(self):
         with TemporaryDirectory() as folder, patch.object(recut.ShopfloorApiClient, "for_endpoint", return_value=self.client) as connect:
             root = Path(folder)
             self.assertEqual(recut.book(root, SESSION, self.payload, "worker"), {"part_number": PART, "quantity": 1})
             signed = {**self.payload, "mode": "receipt", "quantity": -1}
             self.assertEqual(recut.book(root, SESSION, signed, "worker"), {"part_number": PART, "quantity": -1})
-            connect.assert_called_once_with("recut", base_url="https://app01.internal.divian.hu:9002")
+            connect.assert_called_once_with("recut", base_url="https://app01.internal.divian.hu:9000")
             issues = [call.args[3] for call in self.client.run_procedure.call_args_list if call.args[2] == 2]
             self.assertEqual(len(issues), 1)
             self.assertEqual({key: issues[0][key] for key in ("itmId","lcIdFrom","lcIdTo","invtTypeId","invtTransUomQty","transUomCode")},

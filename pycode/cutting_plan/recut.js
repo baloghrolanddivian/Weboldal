@@ -264,7 +264,7 @@
         criteria = query;
         data.parts.forEach(addPart);
         results.hidden = data.parts.length === 0;
-        message(data.parts.length ? 'Válassz alkatrészszámot a találatok közül.' : 'Ehhez a színhez és mérethez nincs találat a Félkész tesztkészletben.');
+        message(data.parts.length ? 'Válassz alkatrészszámot a találatok közül.' : 'Ehhez a színhez és mérethez nincs találat a Félkész raktárban.');
         if (picked && data.parts.length) {
           const firstChoice = parts.querySelector('input');
           if (data.parts.length === 1) firstChoice.click();
@@ -298,7 +298,7 @@
         marked_id:quantity.valueAsNumber > 0 ? marked?.id || '' : ''};
       busy = true;
       controls();
-      message('Könyvelés ellenőrzése az Insight tesztszerveren…');
+      message('Könyvelés ellenőrzése az éles Insightban…');
       try {
         const response = await fetch(config.book, {
           method:'POST', headers:{'Content-Type':'application/json','X-Requested-With':'Divian-HUB'},
@@ -318,7 +318,7 @@
         let progress = '';
         if (data.marked_remaining > 0) progress = ` Még ${number.format(data.marked_remaining)} db hiányzik a kijelölt tételből.`;
         else if (data.production_changed) progress = ' A teljesített sor zöldre váltott az összekészítőben.';
-        message(`${data.part_number} · ${number.format(data.quantity)} db bekönyvelve a Félkész tesztkészletbe.${progress}`);
+        message(`${data.part_number} · ${number.format(data.quantity)} db bekönyvelve a Félkész raktárban.${progress}`);
         if (data.marked_remaining !== undefined) {
           if (data.production_changed && data.marked_remaining === 0) {
             marked = null;

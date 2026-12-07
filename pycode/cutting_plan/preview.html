@@ -580,7 +580,7 @@ function render(){
   }
   if(role==='inventory'){
     const root=$('main');root.className='recut-mode';
-    root.append(heading('Készletkönyvelés','Félkész raktár · Insight teszt (9002)'),window.cuttingRecutPanel());return;
+    root.append(heading('Készletkönyvelés','Félkész raktár · Éles Insight'),window.cuttingRecutPanel());return;
   }
   const list=state.jobs.filter(j=>j.stage===role);
   const root=$('main');root.className='operator-mode';

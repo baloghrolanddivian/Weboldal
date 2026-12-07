@@ -83,7 +83,7 @@ class RecutJobTests(unittest.TestCase):
     def test_existing_manual_materials_remain_editable(self):
         first, _ = self.make_needs()
         material = "a" * 32
-        with closing(sqlite3.connect(self.jobs / "recut-jobs.sqlite3")) as conn, conn:
+        with closing(sqlite3.connect(self.jobs / "recut-jobs-production.sqlite3")) as conn, conn:
             conn.execute("INSERT INTO materials VALUES (?,?)", (material, "900 × 550 Canyon tölgy"))
             conn.executemany("INSERT INTO assignments VALUES (?,?,?)", [(first, material, 3), (first, "own", 9)])
         before = recut_jobs.queue(self.jobs, self.manufacturing)
