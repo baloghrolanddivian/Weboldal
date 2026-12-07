@@ -25,6 +25,16 @@
           <button type="button" class="button" data-new-search hidden>Új keresés</button>
         </div>
       </form>
+      <dialog class="dialog" aria-labelledby="recut-confirm-title" aria-describedby="recut-confirm-quantity" data-confirm-booking>
+        <form method="dialog" class="recut-job-editor">
+          <h2 id="recut-confirm-title">Biztosan könyveled?</h2>
+          <p id="recut-confirm-quantity"></p>
+          <div class="recut-job-actions">
+            <button type="submit" class="button" value="cancel" autofocus>Mégse</button>
+            <button type="submit" class="button primary" value="confirm">Igen, könyvelem</button>
+          </div>
+        </form>
+      </dialog>
       <p role="status" aria-live="polite"></p>
       <button type="button" class="button" data-retry-colours hidden>Színek újratöltése</button>
       <section class="recut-marked" aria-labelledby="recut-marked-title">
@@ -42,6 +52,7 @@
     const quantity = results.elements.quantity;
     const submit = results.querySelector('[type=submit]');
     const newSearch = results.querySelector('[data-new-search]');
+    const confirmation = panel.querySelector('[data-confirm-booking]');
     const status = panel.querySelector('[role=status]');
     const colour = search.elements.colour;
     const retryColours = panel.querySelector('[data-retry-colours]');
@@ -282,10 +293,33 @@
     results.addEventListener('submit', async event => {
       event.preventDefault();
       if (busy || !selected) return;
-      if (!booking && quantity.valueAsNumber === 0) {
+      const count = quantity.valueAsNumber;
+      if (!booking && count === 0) {
         quantity.setCustomValidity('A darabszám nem lehet nulla.');
         quantity.reportValidity();
         return;
+      }
+      if (!booking && Math.abs(count) > 10) {
+        const signedCount = (count > 0 ? '+' : '') + number.format(count);
+        confirmation.querySelector('p').textContent = `${selected.part_number} készletváltozása az éles Insightban ${signedCount} db.`;
+        busy = true;
+        try {
+          const confirmed = await new Promise(resolve => {
+            const listeners = new AbortController();
+            const finish = (event, accepted) => {
+              event.preventDefault();
+              listeners.abort();
+              confirmation.close();
+              resolve(accepted);
+            };
+            confirmation.addEventListener('submit', event => finish(event, event.submitter?.value === 'confirm'), {signal:listeners.signal});
+            confirmation.addEventListener('cancel', event => finish(event, false), {signal:listeners.signal});
+            confirmation.showModal();
+          });
+          if (!confirmed) return;
+        } finally {
+          busy = false;
+        }
       }
       const requestId = () => {
         if (globalThis.crypto.randomUUID) return globalThis.crypto.randomUUID();
@@ -294,8 +328,8 @@
         bytes[8] = (bytes[8] & 63) | 128;
         return Array.from(bytes, (byte, index) => ([4, 6, 8, 10].includes(index) ? '-' : '') + byte.toString(16).padStart(2, '0')).join('');
       };
-      booking ||= {...criteria, part_number:selected.part_number, quantity:quantity.valueAsNumber, request_id:requestId(),
-        marked_id:quantity.valueAsNumber > 0 ? marked?.id || '' : ''};
+      booking ||= {...criteria, part_number:selected.part_number, quantity:count, request_id:requestId(),
+        marked_id:count > 0 ? marked?.id || '' : ''};
       busy = true;
       controls();
       message('Könyvelés ellenőrzése az éles Insightban…');
