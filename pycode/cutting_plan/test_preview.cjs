@@ -136,7 +136,15 @@ clickAria('Kasmír szín módosítása'); choosePalette('Antracit');
 assert.equal(app.state.jobs.find(j=>j.colour==='Antracit').stage,'cut');
 clickAria('Antracit szín módosítása'); choosePalette('Kasmír');
 app.switchRole('cut');
-assert.ok(controls().some(n => n.className === 'ledger-group-boards has-brace' && n.rowSpan === 2 && n.textContent === '4'));
+const cutGroups = controls().filter(n => n.className === 'operator-cut-group');
+assert.deepEqual(cutGroups.map(group => [group.attrs['aria-label'], group.children.length]),
+  [['Egybevágás · 4 tábla', 2], ['Egybevágás · 16 tábla', 4]]);
+for (const group of cutGroups) {
+  const [firstRow] = group.children;
+  const boards = firstRow.children.find(cell => cell.className === 'ledger-group-boards has-brace');
+  assert.equal(boards.rowSpan, group.children.length);
+  assert.ok(boards.children.some(label => label.textContent === 'Egybevágás'));
+}
 tapRow(0);
 assert.equal(job().rows[0].cut, true);
 assert.ok(tapRow(0).className.includes('ledger-done'));

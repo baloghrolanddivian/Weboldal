@@ -40,7 +40,7 @@ body:has(.ledger-mode) .trial,body:has(.operator-mode) .trial{display:none}
 .ledger-table th{text-align:right;height:17px;line-height:17px;padding:0 2px;border-bottom:1px solid #b8c8a8;color:#6c7b60;font-size:11px;font-weight:500;white-space:nowrap}
 .ledger-table th:first-child{text-align:left}
 .ledger-table td{height:var(--ledger-row,28px);line-height:1.1;padding:0 3px;border-bottom:1px solid #dce3d2;vertical-align:middle;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ledger-table tbody tr:last-child td{border-bottom:0}
+.ledger-table tbody:last-child tr:last-child td{border-bottom:0}
 .ledger-dimension{color:#234b62;letter-spacing:-.5px;font-weight:600}
 .ledger-edit-row{cursor:pointer}
 .ledger-edit-row:hover,.ledger-edit-row:focus-visible{background:#fff1bb;outline:2px solid #c5b76c;outline-offset:-2px}
@@ -255,6 +255,26 @@ button{transition:background-color .14s,border-color .14s,box-shadow .14s}
 .cut-day>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px}
 .cut-day-summary{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px}
 .cut-day-progress{padding:3px 6px;border-radius:4px;color:var(--ink);font-size:.875rem;white-space:nowrap}
+.ledger-mode .ledger-panels,.operator-panels{grid-template-columns:repeat(2,minmax(0,max-content))}
+.ledger-table td.ledger-dimension{padding-right:clamp(6px,1vw,12px)}
+.ledger-mode .ledger-group-boards{width:42px}
+.ledger-mode .ledger-quantity{width:48px}
+.operator-panels .ledger-group-boards{width:48px}
+.operator-panels .ledger-quantity{width:52px}
+.ledger-table:not(.ledger-offcuts) th:nth-child(2){text-align:center}
+.operator-cut-group{background:#eef4f7}
+.operator-panels .operator-cut-group tr:first-child td{border-top:2px solid #769aac}
+.operator-panels .operator-cut-group tr:last-child td,.operator-panels .operator-cut-group .has-brace{border-bottom:2px solid #769aac}
+.operator-cut-group .ledger-dimension{border-left:3px solid #769aac;padding-left:7px}
+.operator-cut-group td:last-child{border-right:2px solid #769aac}
+.operator-cut-group .has-brace{border-left:0;background:#dceaf2;color:#234b62}
+.operator-cut-group .has-brace::before,.operator-cut-group .has-brace::after{display:none}
+.ledger-group-label{display:block;padding:0 3px;font-size:clamp(10px,1vw,11px);line-height:1.2;color:#315b6f}
+@media(max-width:620px){
+  .ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,max-content)}
+  .ledger-mode .ledger-group-boards,.operator-panels .ledger-group-boards{width:30px}
+  .ledger-mode .ledger-quantity,.operator-panels .ledger-quantity{width:36px}
+}
 .inline-row-form{grid-column:1/-1;margin:8px 12px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .inline-row-form .row-form-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .inline-row-form input[type=number]{min-width:0;width:100%}
@@ -817,10 +837,18 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
   const table=el('table',undefined,'ledger-table'+(offcut?' ledger-offcuts':''));
   table.setAttribute('aria-label',`${job.colour} ${offcut?'leeső':'normál'} méretek`);
   const head=el('thead'),headers=el('tr');
-  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','t','db']){const th=el('th',!operator&&label==='t'?'Tábla':!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}if(operator)headers.append(el('th','✓'),el('th','Raklap'));head.append(headers);table.append(head);
-  const body=el('tbody'),groups=sheetGroups(job);
+  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','Tábla','db']){const th=el('th',!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}if(operator)headers.append(el('th','✓'),el('th','Raklap'));head.append(headers);table.append(head);
+  const groups=sheetGroups(job);
+  let body;
   const entries=job.rows.map((r,index)=>({r,index})).filter(({r})=>(r.group==='offcut')===offcut);
   for(const {r,index} of entries){
+    const group=groups.get(index);
+    const cutsTogether=operator&&group?.indices.length>1;
+    if(!body||(operator&&group)){
+      body=el('tbody',undefined,cutsTogether?'operator-cut-group':undefined);
+      if(cutsTogether)body.setAttribute('aria-label',`Egybevágás · ${group.boards} tábla`);
+      table.append(body);
+    }
     const completed=operator&&r.cut,editable=operator||canEditLedgerRow(job,index);
     const tr=el('tr',undefined,operator?(completed?'ledger-done operator-row':'operator-row'):editable?'ledger-edit-row':'');
     const context=boardContext(job,index);
@@ -843,7 +871,8 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
     }
     const dimension=el('td',`${r.w||'…'} × ${r.h||'…'}`,'ledger-dimension');if(r.strip100)dimension.append(el('small',' +100','ledger-strip'));tr.append(dimension);
     if(includeBoards&&!context.shared){
-      const group=groups.get(index),boards=el('td',`${context.boards||'—'}`,'ledger-group-boards'+(group?.indices.length>1?' has-brace':''));
+      const boards=el('td',`${context.boards||'—'}`,'ledger-group-boards'+(group?.indices.length>1?' has-brace':''));
+      if(cutsTogether)boards.append(el('small','Egybevágás','ledger-group-label'));
       boards.rowSpan=group?.indices.length||1;boards.title=boardLabel(job,index);boards.setAttribute('aria-label',`${context.boards} tábla${group?.indices.length>1?', közös '+group.indices.length+' mérethez':''}`);tr.append(boards);
     }
     const value=operator?r.actual:r.pieces;
@@ -855,8 +884,8 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
     }
     body.append(tr);
   }
-  if(!entries.length){const tr=el('tr'),empty=el('td','—','ledger-none');empty.colSpan=headers.children.length;tr.append(empty);body.append(tr);}
-  table.append(body);return table;
+  if(!body){const empty=el('td','—','ledger-none'),tr=el('tr');empty.colSpan=headers.children.length;tr.append(empty);body=el('tbody');body.append(tr);table.append(body);}
+  return table;
 }
 function validateColour(job){
   for(let i=0;i<job.rows.length;i++){
