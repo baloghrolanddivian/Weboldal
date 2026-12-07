@@ -19,7 +19,8 @@ class WorkshopTests(unittest.TestCase):
         self.mfg.mkdir()
         self.operation = self.mfg / "korpusz_osszekeszites"
         self.skus = {"A_724x505": 11, "B_824x505": 12, "D_2017x550": 13}
-        self.catalogues = ({"rows": [{"part_number": part, "icg_code": "Canyon tölgy"} for part in self.skus]}, None)
+        self.catalogues = ({"rows": [{"part_number": part, "description": f"{part[2:]}x18", "icg_code": "Canyon tölgy"}
+                                     for part in self.skus]}, None)
         self.moves = []
         self.receipt_error = None
         self.client = Mock()

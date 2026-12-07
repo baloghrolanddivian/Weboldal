@@ -163,6 +163,7 @@ def _manufacturing_cnc_sections(bundle: dict, production_number: str) -> tuple[l
                     "name": name,
                     "source_name": name,
                     "size": size_label,
+                    "material_thickness": field_value(fields, "Vastag"),
                     "color": color,
                     "drawer_drill": drawer_drill,
                     "side_type": side_type,
@@ -313,6 +314,7 @@ def _manufacturing_cnc_sections(bundle: dict, production_number: str) -> tuple[l
                     "name": name,
                     "source_name": name,
                     "size": size_label,
+                    "material_thickness": field_value(fields, "Vastag"),
                     "color": color,
                     "edge": "-",
                     "quantity": quantity,
@@ -3279,4 +3281,22 @@ def _manufacturing_cnc_sections(bundle: dict, production_number: str) -> tuple[l
             for section in special_view.get("sections", [])
             if isinstance(section, dict)
         )
+    # The display rows may be aggregated and show integer-rounded dimensions.
+    source_thickness = {
+        str(key).strip(): row["material_thickness"].replace(",", ".")
+        for section in raw_sections for row in section.get("rows", [])
+        if row.get("material_thickness")
+        for key in (row.get("row_id"), row.get("state_storage_key")) if key
+    }
+    if source_thickness:
+        sections = [*main_sections, *(section for view in special_views for section in view.get("sections", []))]
+        for section in sections:
+            for row in section.get("rows", []):
+                by_source = {key: source_thickness[key] for key in row_source_ids(row) if key in source_thickness}
+                values = set(by_source.values())
+                if len(values) == 1:
+                    row["material_thickness"] = values.pop()
+                elif values:
+                    row["material_thickness"] = "mixed"
+                    row["material_thickness_by_source"] = by_source
     return main_sections, row_count, special_views, cnc_source_type, cnc_source_label

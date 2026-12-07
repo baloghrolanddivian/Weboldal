@@ -378,6 +378,7 @@ def _manufacturing_front_sections(bundle: dict, production_number: str) -> tuple
                     "source_name": name,
                     "detail": model,
                     "size": size_label,
+                    "material_thickness": field_value(fields, "Vastag"),
                     "color": color,
                     "edge": "-",
                     "quantity": quantity,
