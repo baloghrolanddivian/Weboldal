@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from . import pallet_store as pallets
 from .putaway_page import render_page
-from .test_days import BROWSER
+from .test_days import BROWSER, legacy_page_handler
 from .test_pallets import DAY, allocation, seed
 
 
@@ -167,9 +167,9 @@ class PutawayBrowserTests(unittest.TestCase):
                 pallet_id = completed_pallet(root)
                 pending_id = pallets.save_pallet(root, DAY, None, 'Folyamatban', 'ready', [allocation(4)], 0)
                 body = render_page().decode('utf8').replace('</body>', CHECKS + '</body>').encode('utf8')
-                server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                server = ThreadingHTTPServer(("127.0.0.1", 0), legacy_page_handler(Handler, "/apps/szabasterv/elpakolas", body))
                 thread = threading.Thread(target=server.serve_forever, daemon=True)
-                with patch.object(app, 'RUNTIME_DIR', runtime), patch.object(app, 'render_cutting_putaway_page', return_value=body):
+                with patch.object(app, 'RUNTIME_DIR', runtime):
                     thread.start()
                     try:
                         conn = http.client.HTTPConnection('127.0.0.1', server.server_port)

@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from . import pallet_store, store
-from .test_days import BROWSER
+from .test_days import BROWSER, legacy_page_handler
 from .test_pallets import DAY, allocation, seed
 from .test_days import sample_plan
 from .wrapping_page import render_page
@@ -204,8 +204,8 @@ class WrappingBrowserTests(unittest.TestCase):
                     pallet_store.save_pallet(runtime/'szabasterv',DAY,None,'Raklap 1','ready',[allocation(6),allocation(2,'offcutRows','offcut-1')],0)
                 pallet_store.save_pallet(runtime/'szabasterv',DAY,None,'Felkesz raklap','draft',[allocation(4)],0)
                 body=render_page().decode('utf8').replace('</body>',CHECKS+'</body>').encode('utf8')
-                server=ThreadingHTTPServer(('127.0.0.1',0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True)
-                with patch.object(app,'RUNTIME_DIR',runtime),patch.object(app,'render_cutting_wrapping_page',return_value=body):
+                server=ThreadingHTTPServer(("127.0.0.1", 0), legacy_page_handler(Handler, "/apps/szabasterv/foliazo", body));thread=threading.Thread(target=server.serve_forever,daemon=True)
+                with patch.object(app,'RUNTIME_DIR',runtime):
                     thread.start()
                     try:
                         conn=http.client.HTTPConnection('127.0.0.1',server.server_port);conn.request('GET','/apps/szabasterv/raklaptervezo');response=conn.getresponse()

@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from . import store
 from .pallet_store import load_pallets
-from .test_days import BROWSER, sample_plan
+from .test_days import BROWSER, legacy_page_handler, sample_plan
 from .worker_page import render_page
 
 
@@ -206,11 +206,11 @@ class CombinedWorkerTests(unittest.TestCase):
                 runtime = Path(folder) / "runtime"
                 store.save_day(runtime / "szabasterv", "2026-11-18", plans, 0)
                 body = render_page().decode("utf-8").replace("</body>", checks + "</body>").encode("utf-8")
-                server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                server = ThreadingHTTPServer(("127.0.0.1", 0), legacy_page_handler(Handler, "/apps/szabasterv/szabasz", body))
                 thread = threading.Thread(target=server.serve_forever, daemon=True)
                 success = {"ok": True, "status": "sent", "job_id": 1}
                 failures = [{"ok": False, "status": "error", "error": "Printer offline"}, success] if print_fail_first else None
-                with patch.object(app, "RUNTIME_DIR", runtime), patch.object(app, "render_cutting_worker_page", return_value=body), patch.object(app, "print_cutting_pallet", side_effect=failures, return_value=success):
+                with patch.object(app, "RUNTIME_DIR", runtime), patch.object(app, "print_cutting_pallet", side_effect=failures, return_value=success):
                     thread.start()
                     try:
                         completed = subprocess.run([BROWSER, "--headless", "--disable-gpu", "--no-first-run",
