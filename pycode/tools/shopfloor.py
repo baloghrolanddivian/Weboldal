@@ -88,17 +88,20 @@ def _shopfloor_request_slot():
 class ShopfloorApiClient:
     """Small authenticated Shopfloor API client for multi-step workflows."""
 
-    def __init__(self, auth_header: str, connection_id: str):
+    def __init__(self, auth_header: str, connection_id: str, *, base_url: str | None = None):
         self.auth_header = auth_header
         self.connection_id = connection_id
         self.quoted_connection_id = urllib.parse.quote(connection_id, safe="")
+        self.base_url = (base_url or SHOPFLOOR_BASE_URL).rstrip("/")
         self.context = ssl._create_unverified_context()
 
     @classmethod
-    def for_endpoint(cls, ready_endpoint: str) -> "ShopfloorApiClient":
+    def for_endpoint(cls, ready_endpoint: str, *, base_url: str | None = None) -> "ShopfloorApiClient":
         """Create an API client with the credentials for an endpoint family."""
         auth_header = _shopfloor_auth_header(*_shopfloor_ready_endpoint_credentials(ready_endpoint))
-        return cls(auth_header, _shopfloor_negotiate_connection_id(auth_header))
+        if base_url is None:
+            return cls(auth_header, _shopfloor_negotiate_connection_id(auth_header))
+        return cls(auth_header, _shopfloor_negotiate_connection_id(auth_header, base_url=base_url), base_url=base_url)
 
     def post_json_url(
         self,
@@ -109,9 +112,17 @@ class ShopfloorApiClient:
         timing_label: str = "post-json",
     ) -> tuple[int, str]:
         """POST JSON to a Shopfloor URL and return status and body."""
-        headers = {"Authorization": self.auth_header, "Content-Type": "application/json"}
         data = json.dumps({} if payload is None else payload, ensure_ascii=False).encode("utf-8")
-        req = urllib.request.Request(url, method="POST", data=data, headers=headers)
+        return self._request(url, "POST", data, timeout=timeout, timing_label=timing_label)
+
+    def get_json(self, path: str, query: dict, *, timing_label: str) -> tuple[int, str]:
+        """Read a JSON resource from this client's Shopfloor server."""
+        url = f"{self.base_url}/{path.lstrip('/')}?{urllib.parse.urlencode(query)}"
+        return self._request(url, "GET", None, timeout=20, timing_label=timing_label)
+
+    def _request(self, url: str, method: str, data: bytes | None, *, timeout: int, timing_label: str) -> tuple[int, str]:
+        headers = {"Authorization": self.auth_header, "Content-Type": "application/json"}
+        req = urllib.request.Request(url, method=method, data=data, headers=headers)
         started_at = time.perf_counter()
         try:
             with _shopfloor_request_slot():
@@ -145,7 +156,7 @@ class ShopfloorApiClient:
         query_parts.append(f"connectionId={self.quoted_connection_id}")
         query = "&".join(query_parts)
         url = (
-            f"{SHOPFLOOR_BASE_URL}/api/shopfloor/checkpoints/{int(checkpoint_id)}"
+            f"{self.base_url}/api/shopfloor/checkpoints/{int(checkpoint_id)}"
             f"/tabs/{int(tab_id)}/runprocedure/{int(procedure_id)}?{query}"
         )
         label = f"runprocedure cpt={int(checkpoint_id)} tab={int(tab_id)} proc={int(procedure_id)}"
@@ -162,7 +173,7 @@ class ShopfloorApiClient:
         """Submit a validatescan/processscan request."""
         quoted_scan = urllib.parse.quote(str(scan_text or "").strip(), safe="")
         url = (
-            f"{SHOPFLOOR_BASE_URL}/api/shopfloor/checkpoints/{int(checkpoint_id)}"
+            f"{self.base_url}/api/shopfloor/checkpoints/{int(checkpoint_id)}"
             f"/tabs/{int(tab_id)}/{endpoint_name}/{quoted_scan}?connectionId={self.quoted_connection_id}"
         )
         label = f"{endpoint_name} cpt={int(checkpoint_id)} tab={int(tab_id)} scan={str(scan_text or '').strip()}"
@@ -479,10 +490,11 @@ def _shopfloor_auth_header(username: str = SHOPFLOOR_USERNAME, password: str = S
     return f"Basic {auth_b64}"
 
 
-def _shopfloor_negotiate_connection_id(auth_header: str) -> str:
+def _shopfloor_negotiate_connection_id(auth_header: str, *, base_url: str | None = None) -> str:
     """Open a SignalR-style Shopfloor session and return its connection id."""
     encoded_auth = urllib.parse.quote(auth_header, safe="")
-    negotiate_url = f"{SHOPFLOOR_BASE_URL}/api/hubs/mainhub/negotiate?authorize={encoded_auth}&negotiateVersion=1"
+    server = (base_url or SHOPFLOOR_BASE_URL).rstrip("/")
+    negotiate_url = f"{server}/api/hubs/mainhub/negotiate?authorize={encoded_auth}&negotiateVersion=1"
     req = urllib.request.Request(negotiate_url, method="POST")
     context = ssl._create_unverified_context()
     started_at = time.perf_counter()
@@ -970,6 +982,8 @@ def _shopfloor_ready_endpoint_credentials(ready_endpoint: str) -> tuple[str, str
     endpoint_key = str(ready_endpoint or "").strip().lower()
     if endpoint_key == "part_workstation":
         return "alkatresz", SHOPFLOOR_PASSWORD
+    if endpoint_key == "recut":
+        return os.getenv("SHOPFLOOR_RECUT_USERNAME", SHOPFLOOR_USERNAME), os.getenv("SHOPFLOOR_RECUT_PASSWORD", SHOPFLOOR_PASSWORD)
     if endpoint_key in {
         "topfloor_boxing",
         "topfloor-boxing",

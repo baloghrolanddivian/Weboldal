@@ -1,8 +1,12 @@
 """A shared, compact screen treatment for the three cutting workstations."""
 
+from pathlib import Path
+
 
 def style_page(page: str) -> str:
-    return page.replace("</head>", STYLE + "</head>", 1)
+    block_style = Path(__file__).with_name("block_style.css").read_text(encoding="utf-8")
+    picker_style = Path(__file__).with_name("colour_picker.css").read_text(encoding="utf-8")
+    return page.replace("</head>", STYLE + "<style>" + block_style + picker_style + "</style></head>", 1)
 
 
 STYLE = r'''<style>
@@ -94,5 +98,6 @@ STYLE = r'''<style>
  @media(hover:hover) and (pointer:fine){.cp-page :is(.cp-view-tabs,.cw-tabs,.fw-tabs) a:hover{background:#ffffff80;color:#285f41}.cp-page .cp-day-card:hover{border-color:#9bbda6;background:#fcfefc;box-shadow:0 5px 16px #173b2a0c}.cp-page .fw-card:hover{border-color:#9bbda6;box-shadow:0 5px 10px #173b2a07,0 14px 28px #173b2a0c;transform:translateY(-2px)}.cp-page .cp-add-plan:hover{background:#0b7d4c}.cp-page .cp-collapse-toggle:hover{background:#ffffff20}}
  @media(max-width:560px){.cp-page .cp-top{padding:12px 14px}.cp-page .cp-overview-head{grid-template-columns:1fr;padding:16px;gap:12px}.cp-page .cp-new-day{flex-wrap:nowrap}.cp-page .cp-new-day .cp-field{flex-basis:auto;min-width:0}.cp-page .cp-new-day input{min-width:0}.cp-page .cp-new-day button{flex-shrink:0}.cp-page .cp-day-card{grid-template-columns:minmax(100px,1fr) minmax(80px,1fr) 22px;gap:3px 10px;padding:12px 14px}.cp-page .cp-card-colours{grid-column:1/-1;grid-row:3;margin-top:5px}.cp-page .cp-card-open{grid-column:3}.cp-page :is(.cp-view-tabs,.cw-tabs,.fw-tabs) a{padding:9px 7px;font-size:.76rem}}
  @media(prefers-reduced-motion:reduce){.cp-page *{transition:none!important;scroll-behavior:auto!important}}
+
 }
 </style>'''

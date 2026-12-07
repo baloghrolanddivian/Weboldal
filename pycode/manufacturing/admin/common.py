@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from manufacturing.base.common import *
+from manufacturing.state_store import atomic_write_json
 
 
 def row_data_path(runtime_root: Path, production_number: str) -> Path:
@@ -235,16 +236,9 @@ def signal_admin_change(runtime_root: Path, *, kind: str, target: str) -> str:
     """Bump the revision observed by every open Manufacturing view."""
     runtime_root.mkdir(parents=True, exist_ok=True)
     revision = str(time.time_ns())
-    (runtime_root / "admin-change.json").write_text(
-        json.dumps(
-            {
-                "revision": revision,
-                "kind": str(kind or "").strip(),
-                "target": str(target or "").strip(),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    atomic_write_json(runtime_root / "admin-change.json", {
+        "revision": revision,
+        "kind": str(kind or "").strip(),
+        "target": str(target or "").strip(),
+    })
     return revision

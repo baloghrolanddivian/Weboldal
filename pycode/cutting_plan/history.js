@@ -13,7 +13,7 @@
   }
   function itemRow(item, preview = false) {
     const row = el(preview ? 'span' : 'div', '', preview ? 'fw-item' : 'cp-history-row');
-    const description = el('span', `${item.colour} · ${size(item)}`); description.title = description.textContent;
+    const description = el('span', `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size(item)}`); description.title = description.textContent;
     row.append(description, el('strong', `${item.quantity} db`));
     row.title = `${description.textContent} · ${item.quantity} db${item.rejected ? ` · Selejt: ${item.rejected} db` : ''}`;
     if (!preview && stage === 'foliazo' && item.rejected) row.append(el('small', `Selejt: ${item.rejected} db`));

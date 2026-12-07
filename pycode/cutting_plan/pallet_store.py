@@ -31,7 +31,7 @@ def _items(conn, day):
                 p = progress.get((plan["id"], group, row["id"]))
                 if not p or p["actual"] <= 0 or p["signature"] != _row_signature(plan, group, row):
                     continue
-                items.append({"plan_id": plan["id"], "row_group": group, "row_id": row["id"], "colour": plan["colour"], "material": plan["material"], "width": row.get("width", ""), "height": row.get("height", ""), "strip100": bool(row.get("strip100", False)), "actual": p["actual"], "pallet_limit": PALLET_LIMITS.get(_size_key(row))})
+                items.append({"plan_id": plan["id"], "row_group": group, "row_id": row["id"], "colour": plan["colour"], "material": plan["material"], "block_id": plan.get("block_id", ""), "cutting_image_name": plan.get("cutting_image_name", ""), "width": row.get("width", ""), "height": row.get("height", ""), "strip100": bool(row.get("strip100", False)), "actual": p["actual"], "pallet_limit": PALLET_LIMITS.get(_size_key(row))})
     return items
 
 
@@ -157,7 +157,7 @@ def list_putaway_pallets(root):
     return list_ready_pallets(root, for_putaway=True)
 
 
-def save_putaway(root, pallet_id, items=None):
+def save_putaway(root, pallet_id, items=None, quantities=None):
     if not isinstance(pallet_id, str) or not pallet_id or len(pallet_id) > 64:
         raise ValueError("Hibás raklapazonosító.")
     with _connect(root) as conn:
@@ -166,7 +166,17 @@ def save_putaway(root, pallet_id, items=None):
         if not pallet:
             raise ValueError("Csak készre fóliázott raklap jelölhető elpakoltnak.")
         keys = {wrapping_key(item) for item in json.loads(pallet["allocations"])}
-        if items is not None and (not isinstance(items, list) or not items or any(not isinstance(key, str) or key not in keys for key in items)):
+        wrapped_record = conn.execute("SELECT quantities FROM pallet_wrapping_quantities WHERE pallet_id=?", (pallet_id,)).fetchone()
+        wrapped = json.loads(wrapped_record[0]) if wrapped_record else {wrapping_key(a): a['quantity'] for a in json.loads(pallet['allocations'])}
+        previous_quantities = conn.execute("SELECT quantities FROM pallet_putaway_quantities WHERE pallet_id=?", (pallet_id,)).fetchone()
+        old_quantities = json.loads(previous_quantities[0]) if previous_quantities else wrapped
+        if quantities is not None:
+            if not isinstance(quantities, dict) or set(quantities) != keys or any(type(quantities[k]) is not int or not 0 <= quantities[k] <= wrapped[k] for k in keys):
+                raise ValueError('Az elpakolt mennyiség 0 és a jó darabszám közötti egész szám legyen.')
+            if conn.execute("SELECT 1 FROM pallet_putaway WHERE pallet_id=?", (pallet_id,)).fetchone() and quantities != old_quantities:
+                raise ValueError('A lezárt raklap darabszáma már nem módosítható.')
+            conn.execute("INSERT INTO pallet_putaway_quantities VALUES (?,?) ON CONFLICT(pallet_id) DO UPDATE SET quantities=excluded.quantities", (pallet_id, json.dumps(quantities)))
+        if items is not None and (not isinstance(items, list) or (not items and quantities is None) or any(not isinstance(key, str) or key not in keys for key in items)):
             raise ValueError("Válassz a raklapon szereplő méretek közül.")
         selected = keys if items is None else set(items)
         now = datetime.now(timezone.utc).isoformat()
@@ -183,10 +193,12 @@ def save_putaway(root, pallet_id, items=None):
         else:
             stored_at = None
         if not previously_stored:
-            quantities_record = conn.execute("SELECT quantities FROM pallet_wrapping_quantities WHERE pallet_id=?", (pallet_id,)).fetchone()
-            quantities = json.loads(quantities_record[0]) if quantities_record else {}
+            quantities = quantities if quantities is not None else old_quantities
             for key in selected - existing_items:
                 record_event(conn, "elpakolas", [pallet_id, key], now, pallet_snapshot(conn, pallet, quantities, {key}))
+            for key in selected & existing_items:
+                if quantities[key] != old_quantities[key]:
+                    record_event(conn, "elpakolas", [pallet_id, key, 'correction', now], now, pallet_snapshot(conn, pallet, quantities, {key}))
     return {"id": pallet_id, "stored_at": stored_at, "items": sorted(saved)}
 
 

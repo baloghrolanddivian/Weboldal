@@ -72,6 +72,7 @@ class PalletPrintTests(unittest.TestCase):
             self.assertIn("2026. 11. 18.", page)
             self.assertIn("Méret nélkül", page)
             self.assertIn("9 db", page)
+            self.assertNotIn("Raklap 1", page)
             for kwargs in ({"paper": "wrong"}, {"label_format": "wrong"}):
                 with self.assertRaises(ValueError):
                     render_page(folder, DAY, pallet_id, **kwargs)

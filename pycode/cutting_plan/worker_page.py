@@ -1,11 +1,13 @@
 """Tablet-friendly cutting execution view, separate from plan editing."""
 
 from pathlib import Path
+import json
 
 from .page import PAGE
 from .ui_style import style_page
 from .history_ui import add_history_tabs
 from .edge_catalog import with_edge_lookup
+from .colour_images import colour_image_catalog
 
 
 ROUTE = "/apps/szabasterv/szabasz"
@@ -14,7 +16,10 @@ ROUTE = "/apps/szabasterv/szabasz"
 def render_page():
     head = PAGE.split("</head>", 1)[0].replace("Gépterem", "Szabász nézet")
     logic = Path(__file__).with_name("worker_pallets.js").read_text(encoding="utf-8")
-    return style_page(with_edge_lookup(add_history_tabs(head + WORKER.replace("{{PALLET_LOGIC}}", logic), "szabasz"))).encode("utf-8")
+    swatch_logic = Path(__file__).with_name("colour_swatch.js").read_text(encoding="utf-8")
+    images_json = json.dumps(colour_image_catalog(), ensure_ascii=False).replace("</", "<\\/")
+    body = WORKER.replace("{{PALLET_LOGIC}}", logic).replace("{{COLOUR_SWATCH_LOGIC}}", swatch_logic).replace("{{COLOUR_IMAGES}}", images_json)
+    return style_page(with_edge_lookup(add_history_tabs(head + body, "szabasz"))).encode("utf-8")
 
 
 WORKER = r'''
@@ -70,6 +75,8 @@ WORKER = r'''
 </aside>
 <script>{{PALLET_LOGIC}}</script><script>
 (()=>{
+ const CUTTING_COLOUR_IMAGES={{COLOUR_IMAGES}};
+ {{COLOUR_SWATCH_LOGIC}}
  let record=null,dirty=new Set(),pending=0,allocationUpdaters=[];
  const overview=document.getElementById('workerOverview'),detail=document.getElementById('workerDetail'),root=document.getElementById('workerRows'),status=document.getElementById('workerStatus');
  function message(text,error=false){status.textContent=text;status.dataset.error=String(error);}
@@ -92,7 +99,9 @@ WORKER = r'''
   root.replaceChildren();allocationUpdaters=[];let total=0;
   record.plans.forEach(plan=>{
    const groups=cuttingBoardGroups(plan.mainRows,true),boardGroups=new Map(groups.map(item=>[item.row.id,item])),boardParents=new Set(groups.filter(item=>item.parent).map(item=>item.parent.id));
-   const block=el('section','','cp-card cw-colour'),heading=el('header','','cw-colour-head');heading.append(el('h2',plan.colour));block.append(heading);root.append(block);
+   const block=el('section','','cp-card cw-colour'),heading=el('header','','cw-colour-head'),title=el('h2','');
+   title.append(cuttingColourSwatch(plan.colour),el('span',plan.colour+(plan.block_id?' · Blokk':'')+(plan.cutting_image_name?' · '+plan.cutting_image_name:'')));
+   heading.append(title);block.append(heading);root.append(block);
    const columns=el('div','','cw-plan-columns');block.append(columns);
    cuttingColourCollapsible(heading,columns,JSON.stringify(['worker',record.day,plan.id]),plan.colour);
    for(const group of ['mainRows','offcutRows']){
