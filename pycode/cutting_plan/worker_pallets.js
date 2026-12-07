@@ -51,7 +51,7 @@ function createWorkerPallets({request, el, getRecord, onChange, onPending}) {
       card.append(el('small', `RK-${pallet.id.slice(0,8).toUpperCase()} · Vágási terv: ${pallet.day}`));
       for (const item of pallet.allocations) {
         const row = el('div', '', 'cw-sent-item'); const size = item.strip100 && item.row_group === 'offcutRows' ? '100 mm csík' : (item.width || item.height ? `${item.width || '–'} × ${item.height || '–'} mm` : 'Méret nélkül');
-        const description=el('span', `${item.colour} · ${size}`);if(item.strip100&&item.row_group!=='offcutRows')description.append(el('small','100 mm csík','cw-strip-tag'));
+        const description=el('span', `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size}`);if(item.strip100&&item.row_group!=='offcutRows')description.append(el('small','100 mm csík','cw-strip-tag'));
         description.append(window.cuttingEdgeBadge(item.width,item.height,item.colour));
         row.append(description, el('strong', `${item.quantity} db`)); card.append(row);
       }
@@ -84,7 +84,7 @@ function createWorkerPallets({request, el, getRecord, onChange, onPending}) {
       const item = source(key(allocation));
       const line = el('div', '', 'cw-pallet-line');
       const size = item?.strip100 && item.row_group === 'offcutRows' ? '100 mm csík' : (item?.width || item?.height ? `${item.width || '–'} × ${item.height || '–'} mm` : 'Méret nélkül');
-      const description=el('strong', `${item?.colour || 'Tétel'} · ${size}`);if(item?.strip100&&item.row_group!=='offcutRows')description.append(el('small','100 mm csík','cw-strip-tag'));
+      const description=el('strong', `${item?.colour || 'Tétel'}${item?.block_id?' · Blokk':''}${item?.cutting_image_name?' · '+item.cutting_image_name:''} · ${size}`);if(item?.strip100&&item.row_group!=='offcutRows')description.append(el('small','100 mm csík','cw-strip-tag'));
       description.append(window.cuttingEdgeBadge(item?.width,item?.height,item?.colour));
       line.append(description);
       const footer = el('div', '');

@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 
 from .engine import dashboard
+from .ordering import render_ordering
 from .routes import (
     INVENTORY_ANALYTICS_DISCONTINUED_ROUTE,
     INVENTORY_ANALYTICS_DOORS_DISCONTINUED_ROUTE,
@@ -200,7 +201,7 @@ def _render_erp_inventory(data: dict, message: str, success: bool) -> bytes:
             ),
         )
     )
-    rows_html = "".join(_erp_row_html(row) for row in rows)
+    ordering = render_ordering(rows, upload_route, data.get("dataset", "parts"))
     latest = str(data.get("latest_snapshot", "")).replace("T", " ") or "Nincs adat"
     page = f"""<!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -282,7 +283,7 @@ body.admin-theme.erp-page{{background:#edf1eb!important;background-image:none!im
 .erp-consumption-card .erp-weekly-form>button:hover{{background:#285a6e!important}}
 .erp-upload-status{{display:block;margin-top:13px;color:#60736a;font-size:10px}}
 @media(max-width:900px){{.erp-category-grid{{grid-template-columns:repeat(2,1fr)!important}}.erp-weekly-card{{grid-template-columns:1fr;gap:0}}.erp-weekly-copy{{padding:30px}}.erp-weekly-form{{grid-template-columns:1fr!important}}.erp-hero{{padding:36px 28px}}}}
-@media(max-width:800px){{.erp-nav{{margin-top:10px}}.erp-stock-chart{{grid-template-columns:1fr;gap:28px}}.erp-segmented-ring{{margin:auto}}.erp-weekly-form>button{{min-height:58px}}}}
+@media(max-width:800px){{.erp-hero{{grid-template-columns:minmax(0,1fr)}}.erp-nav{{margin-top:10px}}.erp-stock-chart{{grid-template-columns:1fr;gap:28px}}.erp-segmented-ring{{margin:auto}}.erp-weekly-form>button{{min-height:58px}}}}
 </style></head><body class="erp-page">
 <main class="erp-shell">
   <header class="erp-nav"><a href="/" class="erp-brand"><i></i><div><strong>Divian-HUB</strong><span>Inventory Control</span></div></a>
@@ -314,16 +315,7 @@ body.admin-theme.erp-page{{background:#edf1eb!important;background-image:none!im
     </article>
   </section>
   <section class="erp-panel erp-categories"><div class="erp-section-head"><div><span>TERMÉKCSOPORT-ELEMZÉS</span><h2>Forgási idő termékcsoportonként</h2></div><p class="erp-section-note">Készlet ÷ havi átlagfogyás · a gyorsabban forgó csoportok kerülnek előre</p></div><div class="erp-category-grid">{category_html}</div></section>
-  <section class="erp-panel erp-data-panel">
-    <div class="erp-section-head"><div><span>OPERATÍV DÖNTÉSI LISTA · VÁRHATÓ ELFOGYÁSI SORREND</span><h2>A leghamarabb kifogyó tételek elöl</h2></div>
-      <div class="erp-tools"><input id="erp-search" type="search" placeholder="Cikkszám vagy megnevezés…"><select id="erp-status"><option value="">Minden státusz</option>{"<option value=\"__erp_reconcile__\">ERP-egyeztetést igényel</option>" if not is_doors else ""}<option>Kifutó</option><option>Készlethiány</option><option>Beérkezővel is kritikus</option><option>Biztonsági szint alatt</option><option>365 napja nem forgó</option><option>Tárolható mennyiség felett</option><option>Rendben</option></select></div>
-    </div>
-    <div class="erp-table-wrap"><table id="erp-table"><thead><tr>
-      <th>Kifutó</th><th>Státusz</th><th>Cikkszám / megnevezés</th><th>Kategória</th><th>Fizikai</th><th>Elérhető</th><th>Biztonsági ({"1 hó" if is_doors else "3 hó"})</th>
-      <th>Nyitott igény</th><th>Beérkező</th><th>Prognózis</th><th>7 nap havi átlag</th><th>90 nap havi átlag</th><th>365 nap havi átlag</th>
-      <th>Forgás / év</th><th>Várható elfogyás</th><th>Tárolható ({"2 hó" if is_doors else "6 hó"})</th><th>Trend</th><th>Javasolt rendelés</th>
-    </tr></thead><tbody>{rows_html}</tbody></table></div>
-  </section>
+  {ordering}
   <section class="erp-upload-grid" id="upload" style="grid-template-columns:1fr">
     <article class="erp-panel erp-upload weekly erp-weekly-card">
       <div class="erp-weekly-copy">
@@ -363,24 +355,6 @@ body.admin-theme.erp-page{{background:#edf1eb!important;background-image:none!im
 </main>
 <script>
 (() => {{
- const search=document.getElementById('erp-search'), status=document.getElementById('erp-status'), rows=[...document.querySelectorAll('#erp-table tbody tr')];
- const filter=()=>{{const q=search.value.trim().toLowerCase(), s=status.value;rows.forEach(row=>{{const statusMismatch=s==='__erp_reconcile__'?row.dataset.reconcile!=='1':(s&&row.dataset.status!==s);row.hidden=!!((q&&!row.dataset.search.includes(q))||statusMismatch);}});}};
- search.addEventListener('input',filter);status.addEventListener('change',filter);
- document.querySelectorAll('.erp-discontinued').forEach(box=>box.addEventListener('change',async()=>{{
-   box.disabled=true;
-   try{{
-     const body=new URLSearchParams({{sku:box.dataset.sku,discontinued:box.checked?'1':'0'}});
-     const response=await fetch('{discontinued_route}',{{method:'POST',headers:{{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'}},body}});
-     if(!response.ok) throw new Error('A mentés nem sikerült.');
-     const row=box.closest('tr'), statusBadge=row.querySelector('.erp-status'), orderValue=row.querySelector('.erp-suggested-order');
-     row.dataset.status=box.checked?'Kifutó':row.dataset.baseStatus;
-     statusBadge.textContent=row.dataset.status;
-     statusBadge.className='erp-status '+(box.checked?'discontinued':row.dataset.baseSeverity);
-     if(orderValue) orderValue.textContent=box.checked?'0':row.dataset.baseOrder;
-     box.disabled=false;
-     filter();
-   }}catch(error){{box.checked=!box.checked;box.disabled=false;alert(error.message);}}
- }}));
  const weeklyFile=document.getElementById('erp-weekly-file'), weeklyName=document.getElementById('erp-weekly-file-name');
  if(weeklyFile&&weeklyName) weeklyFile.addEventListener('change',()=>{{weeklyName.textContent=weeklyFile.files&&weeklyFile.files[0]?weeklyFile.files[0].name:'Beszerzés készletáttekintés{" ajtók" if is_doors else ""}.xlsx';}});
  const consumption90File=document.getElementById('erp-consumption-90-file'), consumption90Name=document.getElementById('erp-consumption-90-file-name');

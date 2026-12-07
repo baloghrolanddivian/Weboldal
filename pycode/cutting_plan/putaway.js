@@ -25,7 +25,7 @@
   function contents(container, pallet, tag = 'div', limit = Infinity) {
     for (const item of pallet.allocations.slice(0, limit)) {
       const key = JSON.stringify([item.plan_id, item.row_group, item.row_id]);
-      const description = `${item.colour} · ${size(item)}`, quantity = pallet.wrapping_quantities[key];
+      const description = `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size(item)}`, quantity = pallet.wrapping_quantities[key];
       const row = el(tag, '', 'fw-item'); row.dataset.key = key; row.dataset.stored = String((pallet.putaway_items || []).includes(key)); row.title = `${description} · ${quantity} db`;
       row.append(el('span', description), el('strong', `${quantity} db`));
       if (container === lines) {

@@ -113,6 +113,7 @@ localStorage.removeItem('divian-cutting-plan-v2');
 window.cuttingConfirm=async()=>true;
 window.records={};window.failSave=false;window.conflictSave=false;
 window.fetch=async(url,options)=>{
+  if(url==='/apps/szabasterv/blokkok')return {ok:true,json:async()=>({ok:true,blocks:[]})};
   const days=()=>Object.keys(records).sort().reverse().map(day=>{
     const totals={};records[day].plans.forEach(plan=>{totals[plan.colour]=(totals[plan.colour]||0)+plan.mainRows.reduce((sum,row)=>sum+Number(row.boards||0),0);});
     return {day,colours:Object.entries(totals).map(([colour,boards])=>({colour,boards})),total_boards:Object.values(totals).reduce((sum,n)=>sum+n,0)};

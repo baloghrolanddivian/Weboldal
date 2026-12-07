@@ -37,14 +37,20 @@ def run_dev_supervisor(
     def build_watch_snapshot() -> dict[str, tuple[int, int]]:
         """Build the watched file mtime/size snapshot."""
         snapshot: dict[str, tuple[int, int]] = {}
-        for file_path in base_dir.rglob("*"):
-            if not file_path.is_file():
-                continue
-            relative_path = file_path.relative_to(base_dir)
-            if not should_watch_path(relative_path):
-                continue
-            stat = file_path.stat()
-            snapshot[str(relative_path)] = (stat.st_mtime_ns, stat.st_size)
+        # Prune ignored directories before descending. Filtering after rglob
+        # still traverses dependency trees and can prevent the server starting.
+        for folder, directories, files in os.walk(base_dir):
+            directories[:] = [name for name in directories if name not in ignored_dirs]
+            for name in files:
+                file_path = Path(folder) / name
+                relative_path = file_path.relative_to(base_dir)
+                if not should_watch_path(relative_path):
+                    continue
+                try:
+                    stat = file_path.stat()
+                except FileNotFoundError:
+                    continue
+                snapshot[str(relative_path)] = (stat.st_mtime_ns, stat.st_size)
         return snapshot
 
     def spawn_child(reload_token: str) -> subprocess.Popen:

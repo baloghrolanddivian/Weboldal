@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from .ui_style import style_page
 from .edge_catalog import with_edge_lookup
+from .store import BLOCK_COLOURS
+from .colour_images import colour_image_catalog
 
 ROUTE = "/apps/szabasterv"
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "korpusz-alkatresz-meretek.json"
@@ -21,7 +23,10 @@ def render_page(
     colour_catalog = load_colour_catalog(board_catalog)
     colour_catalog = sorted(set(colour_catalog) | {str(item["colour"]) for item in size_catalog}, key=str.casefold)
     colour_json = json.dumps(colour_catalog, ensure_ascii=False).replace("</", "<\\/")
-    return style_page(with_edge_lookup(PAGE.replace("{{COLOUR_CATALOG}}", colour_json, 1))).encode("utf-8")
+    block_logic = Path(__file__).with_name("blocks.js").read_text(encoding="utf-8").replace("{{BLOCK_COLOURS}}", json.dumps(BLOCK_COLOURS), 1)
+    picker_logic = Path(__file__).with_name("colour_swatch.js").read_text(encoding="utf-8") + Path(__file__).with_name("colour_picker.js").read_text(encoding="utf-8")
+    images_json = json.dumps(colour_image_catalog(), ensure_ascii=False).replace("</", "<\\/")
+    return style_page(with_edge_lookup(PAGE.replace("{{COLOUR_CATALOG}}", colour_json, 1).replace("{{BLOCK_LOGIC}}", block_logic, 1).replace("{{COLOUR_IMAGES_LOGIC}}", picker_logic, 1).replace("{{COLOUR_IMAGES}}", images_json, 1))).encode("utf-8")
 
 
 def load_colour_catalog(board_catalog: dict[str, object] | None = None) -> list[str]:
@@ -179,6 +184,15 @@ PAGE = r'''<!doctype html>
     .cp-confirm::backdrop{background:#14231c80;backdrop-filter:blur(4px)}
     .cp-confirm h2{margin:0;font:700 1.3rem Space Grotesk,sans-serif}.cp-confirm p{margin:14px 0 24px;color:var(--muted);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}
     .cp-confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.cp-confirm-actions button{min-height:44px}.cp-confirm-danger{background:var(--red)}
+    .cp-editor-main{min-width:0}
+    .cp-shell.cp-block-planning{max-width:1180px}
+    #editor[data-block-mode="true"] .cp-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+    .cp-block-summary{position:sticky;top:16px;padding:18px;margin-top:12px;min-width:0;max-height:calc(100vh - 32px);overflow:auto}
+    .cp-block-summary h2{margin:0;font:700 1.1rem Space Grotesk,sans-serif}.cp-block-summary p{color:var(--muted);font-size:.76rem;line-height:1.5}
+    .cp-block-totals{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.76rem}.cp-block-totals th{padding:10px 3px;text-align:left;color:var(--muted);font-size:.67rem}.cp-block-totals td{padding:10px 3px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.cp-block-totals th:first-child{width:40%}.cp-block-totals th:nth-child(2){width:23%}.cp-block-totals th:last-child{width:37%}
+    .cp-block-totals input{width:100%;min-width:0;min-height:40px;padding:7px;border:1px solid var(--line);border-radius:8px;font:700 .8rem Manrope,sans-serif}.cp-block-totals strong{display:block;line-height:40px;white-space:nowrap;font-variant-numeric:tabular-nums}.cp-block-difference{display:block;margin-top:5px;color:var(--muted);font-size:.67rem;font-weight:700}.cp-block-totals tr[data-balance="short"] .cp-block-difference{color:var(--red)}.cp-block-totals tr[data-balance="extra"] .cp-block-difference{color:var(--orange)}.cp-block-totals tr[data-balance="met"] .cp-block-difference{color:var(--green-dark)}
+    @media(max-width:1100px){.cp-shell.cp-block-planning{max-width:768px}#editor[data-block-mode="true"] .cp-editor-layout{grid-template-columns:minmax(0,1fr)}.cp-block-summary{position:static;max-height:none}}
+    @media print{.cp-block-summary{position:static;max-height:none;overflow:visible}#editor[data-block-mode="true"] .cp-editor-layout{display:block}}
   </style>
   <script>
     window.cuttingColourCollapsible=(()=>{
@@ -241,19 +255,33 @@ PAGE = r'''<!doctype html>
         <div><h1 id="overviewHeading" tabindex="-1">Tervezett vágási napok</h1><p>Válassz egy napot a részletekhez és a szerkesztéshez, vagy készíts új napi tervet.</p></div>
         <form class="cp-new-day" id="newDayForm"><label class="cp-field"><span>Új vágási nap dátuma</span><input id="newDayDate" type="date" required /></label><button class="cp-add-plan" id="newDayButton" type="submit">Új nap</button></form>
       </header>
+      <section class="cp-card" style="padding:22px;margin-top:18px" aria-labelledby="blocksHeading"><h2 id="blocksHeading">Blokkok</h2><p>Megmaradó szabástervek vágási képekkel és méretekkel. A színt szabászatra küldéskor választhatod ki.</p><button type="button" class="cp-add-plan" id="newBlock">Új blokk</button><div class="cp-day-grid" id="blockCards"></div></section>
       <p class="cp-overview-status" id="overviewEmpty" hidden>Még nincs mentett vágási nap. Válassz dátumot, és kattints az Új nap gombra.</p>
       <div class="cp-day-grid" id="dayCards" aria-label="Mentett vágási napok"></div>
     </section>
     <div id="editor" tabindex="-1" aria-label="Napi vágási terv" hidden>
     <button class="cp-add-row cp-editor-back" id="backToDays" type="button">← Vissza a napokhoz</button>
+    <div class="cp-editor-layout"><div class="cp-editor-main">
     <section class="cp-card cp-create" aria-label="Új színblokk">
       <label class="cp-field"><span>Szín</span><select id="colour" aria-label="Bútorlap színe"></select></label>
       <button class="cp-add-plan" id="addPlan" type="button">Szín hozzáadása</button>
     </section>
+    <section class="cp-card cp-create" id="createCuttingImage" aria-label="Új vágási kép" hidden>
+      <label class="cp-field"><span>Vágási kép neve</span><input id="cuttingImageName" type="text" maxlength="200" required placeholder="Pl. Oldalak és polcok" /></label>
+      <button class="cp-add-plan" id="addCuttingImage" type="button">Vágási kép létrehozása</button>
+    </section>
     <section class="cp-card cp-empty" id="emptyState"><strong>Még nincs felvett szín.</strong><p>Válassz színt, majd add hozzá az első tervblokkot.</p></section>
     <div class="cp-plans" id="plans"></div>
+    </div><aside class="cp-card cp-block-summary" id="blockSummary" aria-labelledby="blockSummaryHeading" hidden>
+      <h2 id="blockSummaryHeading">Összesítés</h2>
+      <p>A vágási képek összes darabszáma és a szükséges mennyiség méretenként.</p>
+      <p id="blockSummaryEmpty">A megadott méretek itt jelennek meg.</p>
+      <table class="cp-block-totals" id="blockSummaryTable" hidden><thead><tr><th scope="col">Méret · mm</th><th scope="col">Terv</th><th scope="col">Kell</th></tr></thead><tbody id="blockSummaryRows"></tbody></table>
+      <p id="blockSummaryTotal" aria-live="polite"></p>
+    </aside></div>
     <footer class="cp-editor-actions">
       <button class="cp-add-row" id="importLegacy" type="button" hidden>Korábbi helyi terv átvétele</button>
+      <button class="cp-add-plan" id="dispatchBlock" type="button" hidden>Szín beállítása és kiküldés szabászatra</button>
       <button class="cp-add-plan" id="saveDay" type="button">Napi terv mentése</button>
     </footer>
     </div>
@@ -279,12 +307,14 @@ PAGE = r'''<!doctype html>
   (() => {
     const STORAGE_KEY = "divian-cutting-plan-v2";
     const COLOUR_CATALOG = {{COLOUR_CATALOG}};
+    const CUTTING_COLOUR_IMAGES = {{COLOUR_IMAGES}};
     const plansRoot = document.getElementById("plans"), emptyState = document.getElementById("emptyState");
     const colourInput = document.getElementById("colour");
     COLOUR_CATALOG.forEach(colour => {
       const option=document.createElement("option");option.value=colour;option.textContent=colour;colourInput.appendChild(option);
     });
     if(COLOUR_CATALOG.includes("Antracit"))colourInput.value="Antracit";
+    let activeBlock=null;
     let lockedRows = new Set();
     let plans = [], activeDay = "", revision = 0, dirty = false, busy = false, editVersion = 0;
     const saveButton=document.getElementById("saveDay");
@@ -295,7 +325,7 @@ PAGE = r'''<!doctype html>
     const overview=document.getElementById("overview"), editor=document.getElementById("editor"), newDayDate=document.getElementById("newDayDate");
     newDayDate.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
     function status(message,error=false){const el=document.getElementById("saveState");el.textContent=message;el.dataset.error=String(error);}
-    function setBusy(value){busy=value;saveButton.disabled=value||!activeDay;plansRoot.inert=value;document.querySelector(".cp-create").inert=value;importButton.disabled=value||lockedRows.size>0;document.getElementById("backToDays").disabled=value;document.getElementById("newDayButton").disabled=value;newDayDate.disabled=value;document.getElementById("dayCards").inert=value;}
+    function setBusy(value){busy=value;saveButton.disabled=value||(!activeDay&&!activeBlock);document.getElementById("blockCards").inert=value;document.getElementById("newBlock").disabled=value;document.getElementById("dispatchBlock").disabled=value||dirty;plansRoot.inert=value;document.getElementById("blockSummary").inert=value;document.querySelectorAll(".cp-create").forEach(section=>section.inert=value);importButton.disabled=value||lockedRows.size>0;document.getElementById("backToDays").disabled=value;document.getElementById("newDayButton").disabled=value;newDayDate.disabled=value;document.getElementById("dayCards").inert=value;}
     function showDays(days){
       const cards=document.getElementById("dayCards");cards.replaceChildren();document.getElementById("overviewEmpty").hidden=days.length>0;
       days.forEach(item=>{
@@ -311,11 +341,11 @@ PAGE = r'''<!doctype html>
         card.addEventListener("click",()=>openDay(item.day));cards.appendChild(card);
       });
     }
-    async function loadOverview(){setBusy(true);status("Napi tervek betöltése…");try{const data=await request("/apps/szabasterv/napok");showDays(data.days);status("");}catch(error){status(error.message,true);}finally{setBusy(false);}}
+    async function loadOverview(){setBusy(true);status("Napi tervek betöltése…");try{const data=await request("/apps/szabasterv/napok");showDays(data.days);await loadBlocks();status("");}catch(error){status(error.message,true);}finally{setBusy(false);}}
     async function backToOverview(){
       if(busy)return;
-      if(dirty&&!await cuttingConfirm("Vannak nem mentett módosítások. Visszalépsz a napokhoz? A helyi piszkozat megmarad."))return;
-      if(dirty)rememberDraft();dirty=false;activeDay="";editor.hidden=true;overview.hidden=false;document.getElementById("overviewHeading").focus();loadOverview();
+      if(dirty&&!await cuttingConfirm(activeBlock?"A blokk nem mentett módosításai elvesznek. Visszalépsz?":"Vannak nem mentett módosítások. Visszalépsz a napokhoz? A helyi piszkozat megmarad."))return;
+      if(dirty)rememberDraft();dirty=false;activeDay="";activeBlock=null;configureBlockEditor();editor.hidden=true;overview.hidden=false;document.getElementById("overviewHeading").focus();loadOverview();
     }
     async function request(url,options){const response=await fetch(url,options);if(!response.ok){let message="A napi terv nem érhető el. Próbáld újra.";try{message=(await response.json()).error||message;}catch(_){}throw new Error(message);}const data=await response.json();if(!data.ok)throw new Error(data.error||"Sikertelen művelet.");return data;}
     function draftKey(day){return `divian-cutting-day-draft:${day}`;}
@@ -327,7 +357,7 @@ PAGE = r'''<!doctype html>
       setBusy(true);
       try{
         const data=await request(`/apps/szabasterv/napok?day=${encodeURIComponent(day)}`);
-        const record=data.record;lockedRows=new Set((record.progress||[]).filter(item=>item.done).map(item=>JSON.stringify([item.plan_id,item.row_group,item.row_id])));activeDay=record.day;revision=record.revision;plans=record.plans.map(normalizePlan);dirty=false;editVersion++;
+        activeBlock=null;configureBlockEditor();const record=data.record;lockedRows=new Set((record.progress||[]).filter(item=>item.done).map(item=>JSON.stringify([item.plan_id,item.row_group,item.row_id])));activeDay=record.day;revision=record.revision;plans=record.plans.map(normalizePlan);dirty=false;editVersion++;
         let restored=false;
         try{const draft=JSON.parse(localStorage.getItem(draftKey(activeDay))||"null");if(draft&&Array.isArray(draft.plans)&&JSON.stringify(draft.plans)!==JSON.stringify(plans)&&await cuttingConfirm("Ehhez a naphoz helyi, nem mentett piszkozat található. Visszaállítod?")){plans=draft.plans.map(normalizePlan);revision=draft.revision;dirty=true;restored=true;}}catch(_){}
         restoreLockedRows(record.plans);
@@ -337,6 +367,7 @@ PAGE = r'''<!doctype html>
       }catch(error){status(error.message,true);}finally{setBusy(false);}
     }
     async function persistDay(){
+      if(activeBlock){await persistBlock();return;}
       if(busy||!activeDay)return;
       const savingVersion=editVersion, snapshot=JSON.parse(JSON.stringify(plans));setBusy(true);status("Mentés folyamatban…");
       try{const data=await request("/apps/szabasterv/napok",{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"Divian-HUB"},body:JSON.stringify({day:activeDay,plans:snapshot,revision})});revision=data.record.revision;dirty=editVersion!==savingVersion;showDays(data.days);if(dirty){rememberDraft();status("A korábbi állapot mentve. Az újabb módosítások még mentésre várnak.");}else{try{localStorage.removeItem(draftKey(activeDay));}catch(_){}status(`Napi terv mentve · ${activeDay}`);}}
@@ -354,7 +385,7 @@ PAGE = r'''<!doctype html>
       delete plan.rows;return plan;
     }
     function loadPlans() { try { const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(value)?value.map(normalizePlan):[]; } catch (_) { return []; } }
-    function savePlans() { dirty=true;editVersion++;status("Nem mentett módosítások · A szerverre mentéshez kattints a Napi terv mentése gombra.");rememberDraft(); }
+    function savePlans() { updateBlockSummary();dirty=true;editVersion++;document.getElementById("dispatchBlock").disabled=true;status(activeBlock?"Nem mentett módosítások · Kattints a Blokk mentése gombra.":"Nem mentett módosítások · A szerverre mentéshez kattints a Napi terv mentése gombra.");rememberDraft(); }
     function addPlan() {
       if(!activeDay){status("Előbb nyiss meg egy napot.",true);return;}
       const colour=colourInput.value.trim();if(!colour){colourInput.focus();return;}
@@ -376,10 +407,11 @@ PAGE = r'''<!doctype html>
       });
     }
     function bindSizeEditor(tr,row,plan) {
+      if(activeBlock)tr.querySelectorAll('input').forEach(input=>input.title=input.getAttribute('aria-label')||'');
       tr.querySelectorAll('[data-field]:not([type="checkbox"])').forEach(input=>{const field=input.dataset.field;input.value=row[field]??"";input.addEventListener("input",()=>{row[field]=input.value;savePlans();});});
-      const edge=window.cuttingEdgeBadge(row.width,row.height,plan.colour),sizeHeading=document.createElement('div');sizeHeading.className='cp-size-heading';
-      const sizeTitle=document.createElement('span');sizeTitle.textContent='Méret (mm)';sizeHeading.append(sizeTitle,edge);tr.querySelector('.cp-size-cell').prepend(sizeHeading);
-      tr.querySelectorAll('[data-field="width"],[data-field="height"]').forEach(input=>input.addEventListener('input',()=>window.cuttingUpdateEdgeBadge(edge,row.width,row.height,plan.colour)));
+      const edge=activeBlock?null:window.cuttingEdgeBadge(row.width,row.height,plan.colour),sizeHeading=document.createElement('div');sizeHeading.className='cp-size-heading';
+      const sizeTitle=document.createElement('span');sizeTitle.textContent='Méret (mm)';sizeHeading.append(sizeTitle);if(edge)sizeHeading.append(edge);tr.querySelector('.cp-size-cell').prepend(sizeHeading);
+      if(edge)tr.querySelectorAll('[data-field="width"],[data-field="height"]').forEach(input=>input.addEventListener('input',()=>window.cuttingUpdateEdgeBadge(edge,row.width,row.height,plan.colour)));
       const fields=[...tr.querySelectorAll('input[type="number"]')];
       fields.forEach((input,index)=>{
         input.inputMode='numeric';input.enterKeyHint='next';
@@ -427,26 +459,45 @@ PAGE = r'''<!doctype html>
     }
     function render() {
       plansRoot.innerHTML="";emptyState.hidden=plans.length>0;
+      emptyState.querySelector('strong').textContent=activeBlock?'Még nincs vágási kép.':'Még nincs felvett szín.';
+      emptyState.querySelector('p').textContent=activeBlock?'Adj nevet a vágási képnek, hozd létre, majd add meg a méreteket.':'Válassz színt, majd add hozzá az első tervblokkot.';
       plans.forEach(plan=>{
         const article=document.getElementById("planTemplate").content.firstElementChild.cloneNode(true);article.dataset.planId=plan.id;
-        article.expandColour=cuttingColourCollapsible(article.querySelector('.cp-plan-head'),article.querySelector('.cp-plan-columns'),JSON.stringify(['master',activeDay,plan.id]),plan.colour);
-        article.querySelector("[data-colour]").textContent=plan.colour;article.querySelector("[data-material]").textContent=plan.material;article.querySelector("[data-board-size]").textContent=plan.boardSize;
+        if(activeBlock){
+          article.setAttribute('aria-label',plan.cutting_image_name);
+          article.title=plan.cutting_image_name;
+          article.querySelector('.cp-swatch').remove();
+          article.expandColour=()=>{article.querySelector('.cp-plan-columns').hidden=false;};
+        }else article.expandColour=cuttingColourCollapsible(article.querySelector('.cp-plan-head'),article.querySelector('.cp-plan-columns'),JSON.stringify(['master',activeDay,plan.id]),plan.colour);
+        article.querySelector("[data-colour]").textContent=activeBlock?plan.cutting_image_name:plan.colour+(plan.block_id?" · Blokk":"")+(plan.cutting_image_name?` · ${plan.cutting_image_name}`:'');article.querySelector("[data-material]").textContent=activeBlock?'Vágási kép':plan.material;article.querySelector("[data-board-size]").textContent=plan.boardSize;
+        const removePlan=article.querySelector('.cp-remove-plan');removePlan.textContent=activeBlock?'×':'Szín törlése';
+        if(activeBlock){
+          removePlan.setAttribute('aria-label',`Vágási kép törlése: ${plan.cutting_image_name}`);removePlan.title=removePlan.getAttribute('aria-label');
+          article.querySelectorAll('.cp-subplan').forEach(panel=>{
+            const add=panel.querySelector('.cp-add-row'),label=panel.classList.contains('cp-main-panel')?'Normál méret hozzáadása':'Leeső méret hozzáadása';
+            add.textContent=panel.classList.contains('cp-main-panel')?'+ Méret':'+ Leeső';add.setAttribute('aria-label',label);add.title=label;
+            panel.querySelector('.cp-subplan-head').append(panel.querySelector('.cp-add-row-wrap'));
+          });
+        }
         const mainBody=article.querySelector("[data-main-body]"),offcutBody=article.querySelector("[data-offcut-body]");article.querySelector("[data-main-empty]").hidden=plan.mainRows.length>0;article.querySelector("[data-offcut-empty]").hidden=plan.offcutRows.length>0;
         plan.mainRows.forEach((row,index)=>{const tr=document.getElementById("mainRowTemplate").content.firstElementChild.cloneNode(true);tr.querySelector(".cp-row-number").textContent=String(index+1);bindSizeEditor(tr,row,plan);tr.querySelectorAll('[data-field="boards"],[data-field="pieces"]').forEach(input=>input.addEventListener("input",()=>updateSummary(article,plan)));tr.querySelector(".cp-remove-row").addEventListener("click",()=>{plan.mainRows=plan.mainRows.filter(item=>item.id!==row.id);savePlans();render();});lockRow(tr,plan.id,"mainRows",row.id);mainBody.appendChild(tr);});
         plan.offcutRows.forEach((row,index)=>{const tr=document.getElementById("offcutRowTemplate").content.firstElementChild.cloneNode(true);tr.querySelector(".cp-row-number").textContent=String(index+1);bindSizeEditor(tr,row,plan);tr.querySelector(".cp-remove-row").addEventListener("click",()=>{plan.offcutRows=plan.offcutRows.filter(item=>item.id!==row.id);savePlans();render();});lockRow(tr,plan.id,"offcutRows",row.id);offcutBody.appendChild(tr);});
         article.querySelector(".cp-add-main-row").addEventListener("click",()=>addSizeRow(plan,'mainRows'));
         article.querySelector(".cp-add-offcut-row").addEventListener("click",()=>addSizeRow(plan,'offcutRows'));
-        article.querySelector(".cp-remove-plan").addEventListener("click",async()=>{if(await cuttingConfirm(`Törlöd ezt a színt: ${plan.colour}?`,{title:'Szín törlése',accept:'Törlés',danger:true})){plans=plans.filter(item=>item.id!==plan.id);savePlans();render();}});
+        article.querySelector(".cp-remove-plan").addEventListener("click",async()=>{if(await cuttingConfirm(activeBlock?`Törlöd ezt a vágási képet: ${plan.cutting_image_name}?`:`Törlöd ezt a színt: ${plan.colour}?`,{title:activeBlock?'Vágási kép törlése':'Szín törlése',accept:'Törlés',danger:true})){plans=plans.filter(item=>item.id!==plan.id);savePlans();render();}});
         article.querySelector(".cp-remove-plan").disabled=[...lockedRows].some(key=>JSON.parse(key)[0]===plan.id);
         updateSummary(article,plan);plansRoot.appendChild(article);
       });
+      updateBlockSummary();
     }
+    {{COLOUR_IMAGES_LOGIC}}
+    {{BLOCK_LOGIC}}
     document.getElementById("newDayForm").addEventListener("submit",event=>{event.preventDefault();openDay(newDayDate.value);});
     document.getElementById("backToDays").addEventListener("click",backToOverview);
     saveButton.addEventListener("click",persistDay);
     importButton.addEventListener("click",async()=>{if(!activeDay||busy||lockedRows.size)return;if(plans.length&&!await cuttingConfirm("A napi tervet lecseréled a korábbi helyi tervre?"))return;plans=JSON.parse(JSON.stringify(legacyPlans));savePlans();render();});
     window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
-    document.getElementById("addPlan").addEventListener("click",addPlan);colourInput.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addPlan();}});render();loadOverview();
+    document.getElementById("addPlan").addEventListener("click",addPlan);colourInput.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addPlan();}});installCuttingColourPicker();render();loadOverview();
   })();
   </script>
 </body>

@@ -2,6 +2,7 @@
 
 from datetime import date
 from html import escape
+import re
 
 from .pallet_store import load_pallets
 
@@ -31,18 +32,21 @@ def render_page(root, day, pallet_id, paper="a4", label_format="a5"):
                 dimensions += " · +100"
         else:
             dimensions = "Méret nélkül"
-        rows.append(f'<tr><td>{escape(item["colour"])}</td><td>{escape(dimensions)}</td><td>{allocation["quantity"]}</td></tr>')
+        rows.append(f'<tr><td>{escape(item["colour"] + (" · Blokk" if item.get("block_id") else "") + (" · " + item["cutting_image_name"] if item.get("cutting_image_name") else ""))}</td><td>{escape(dimensions)}</td><td>{allocation["quantity"]}</td></tr>')
     width, height, _ = FORMATS[label_format]
     sheet_width, sheet_height = (210, 297) if paper == "a4" else (width, height)
     options = "".join(f'<option value="{key}"{" selected" if key == label_format else ""}>{value[2]}</option>' for key, value in FORMATS.items())
     paper_options = '<option value="a4"{}>A4-es tesztlap</option><option value="actual"{}>Saját méretű papír</option>'.format(" selected" if paper == "a4" else "", " selected" if paper == "actual" else "")
     cut_day = date.fromisoformat(day).strftime("%Y. %m. %d.")
+    name = pallet["name"]
+    if name == pallet_id or re.fullmatch(r"Raklap\s+[0-9]+", name, re.IGNORECASE):
+        name = "Raklap"
     replacements = {
         "{{WIDTH}}": str(width), "{{HEIGHT}}": str(height), "{{SHEET_WIDTH}}": str(sheet_width), "{{SHEET_HEIGHT}}": str(sheet_height),
         "{{MARGIN}}": "10" if paper == "a4" else "0", "{{PAGE_SIZE}}": "A4 portrait" if paper == "a4" else f"{width}mm {height}mm",
         "{{FORMAT}}": label_format, "{{OPTIONS}}": options, "{{PAPER_OPTIONS}}": paper_options,
         "{{DAY}}": escape(day), "{{PALLET_ID}}": escape(pallet_id, quote=True), "{{DATE}}": cut_day,
-        "{{NAME}}": escape(pallet["name"]), "{{TOTAL}}": str(pallet["total_pieces"]), "{{ROWS}}": "".join(rows),
+        "{{NAME}}": escape(name), "{{TOTAL}}": str(pallet["total_pieces"]), "{{ROWS}}": "".join(rows),
     }
     page = PAGE
     for token, value in replacements.items():

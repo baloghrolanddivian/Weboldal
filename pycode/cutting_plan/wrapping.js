@@ -30,8 +30,8 @@
       const preview = el('span', '', 'fw-card-items');
       for (const item of p.allocations.slice(0, 1)) {
         const row = el('span', '', 'fw-item');
-        row.append(el('span', `${item.colour} · ${size(item)}`), el('strong', `${item.quantity} db`));
-        row.title = `${item.colour} · ${size(item)} · ${item.quantity} db`;
+        row.append(el('span', `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size(item)}`), el('strong', `${item.quantity} db`));
+        row.title = `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size(item)} · ${item.quantity} db`;
         preview.append(row);
       }
       button.append(preview);
@@ -75,7 +75,7 @@
     lines.replaceChildren();
     for (const item of current.allocations) {
       const row = el('div', '', 'fw-check'), label = el('div', '', 'fw-check-label');
-      const description = el('span', `${item.colour} · ${size(item)}`); description.title = description.textContent;
+      const description = el('span', `${item.colour}${item.block_id?' · Blokk':''}${item.cutting_image_name?' · '+item.cutting_image_name:''} · ${size(item)}`); description.title = description.textContent;
       label.append(description, window.cuttingEdgeBadge(item.width,item.height,item.colour), el('strong', `${item.quantity} db`, 'fw-quantity'));
       const numberLabel = el('label', '', 'fw-good'), number = el('input', ''); number.type = 'number'; number.min = '0'; number.max = String(item.quantity); number.step = '1'; number.inputMode = 'numeric'; number.dataset.key = key(item);
       number.value = String(item.quantity - (current.wrapping_quantities?.[key(item)] ?? item.quantity)); number.setAttribute('aria-label', `${item.colour} ${size(item)} selejt darabszám`);

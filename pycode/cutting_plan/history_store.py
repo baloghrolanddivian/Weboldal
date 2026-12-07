@@ -15,7 +15,7 @@ def record_event(conn, stage, source, occurred_at, items):
 
 
 def snapshot_item(plan, row, group, quantity, rejected=0):
-    return {"colour": plan.get("colour", ""), "width": row.get("width", ""), "height": row.get("height", ""), "strip100": bool(row.get("strip100")), "row_group": group, "quantity": quantity, "rejected": rejected}
+    return {"block_id": plan.get("block_id", ""), "cutting_image_name": plan.get("cutting_image_name", ""), "colour": plan.get("colour", ""), "width": row.get("width", ""), "height": row.get("height", ""), "strip100": bool(row.get("strip100")), "row_group": group, "quantity": quantity, "rejected": rejected}
 
 
 def pallet_times(conn, pallet_id):

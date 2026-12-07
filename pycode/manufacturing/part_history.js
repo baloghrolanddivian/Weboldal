@@ -44,6 +44,11 @@
       const response = await fetch(`/apps/gyartasi-papirok/alkatresz-elozmeny?${params}`, {cache: 'no-store'});
       const result = await response.json();
       if (call !== requestId || !popup.open) return;
+      if (response.status === 403) {
+        note.hidden = true;
+        status.textContent = result.error || 'Fejlesztés alatt';
+        return;
+      }
       if (!response.ok || !result.ok) throw new Error(result.error || 'Az előzmények nem tölthetők be.');
       const history = result.history;
       status.textContent = '';
