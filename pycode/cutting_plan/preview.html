@@ -255,13 +255,20 @@ button{transition:background-color .14s,border-color .14s,box-shadow .14s}
 .cut-day>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px}
 .cut-day-summary{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px}
 .cut-day-progress{padding:3px 6px;border-radius:4px;color:var(--ink);font-size:.875rem;white-space:nowrap}
-.ledger-mode .ledger-panels,.operator-panels{grid-template-columns:repeat(2,minmax(0,max-content))}
+.ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.ledger-size-column{width:clamp(100px,12vw,144px)}
+.ledger-boards-column,.ledger-quantity-column{width:clamp(36px,4.4vw,56px)}
+.operator-panels .ledger-boards-column{width:clamp(60px,5.8vw,76px)}
+.ledger-tick-column{width:clamp(24px,4vw,46px)}
+.ledger-action-column{width:clamp(56px,8vw,84px)}
+.ledger-table td.ledger-fill,.ledger-table th.ledger-fill{padding:0}
 .ledger-table td.ledger-dimension{padding-right:clamp(6px,1vw,12px)}
 .ledger-mode .ledger-group-boards{width:42px}
 .ledger-mode .ledger-quantity{width:48px}
 .operator-panels .ledger-group-boards{width:48px}
 .operator-panels .ledger-quantity{width:52px}
 .ledger-table:not(.ledger-offcuts) th:nth-child(2){text-align:center}
+.operator-panels th.ledger-action-heading{text-align:left;padding-left:9px}
 .operator-cut-group{background:#eef4f7}
 .operator-panels .operator-cut-group tr:first-child td{border-top:2px solid #769aac}
 .operator-panels .operator-cut-group tr:last-child td,.operator-panels .operator-cut-group .has-brace{border-bottom:2px solid #769aac}
@@ -271,7 +278,7 @@ button{transition:background-color .14s,border-color .14s,box-shadow .14s}
 .operator-cut-group .has-brace::before,.operator-cut-group .has-brace::after{display:none}
 .ledger-group-label{display:block;padding:0 3px;font-size:clamp(10px,1vw,11px);line-height:1.2;color:#315b6f}
 @media(max-width:620px){
-  .ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,max-content)}
+  .ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,1fr)}
   .ledger-mode .ledger-group-boards,.operator-panels .ledger-group-boards{width:30px}
   .ledger-mode .ledger-quantity,.operator-panels .ledger-quantity{width:36px}
 }
@@ -836,8 +843,17 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
   const includeBoards=!offcut;
   const table=el('table',undefined,'ledger-table'+(offcut?' ledger-offcuts':''));
   table.setAttribute('aria-label',`${job.colour} ${offcut?'leeső':'normál'} méretek`);
+  const columns=el('colgroup');
+  columns.append(el('col',undefined,'ledger-size-column'));
+  if(includeBoards)columns.append(el('col',undefined,'ledger-boards-column'));
+  columns.append(el('col',undefined,'ledger-quantity-column'));
+  if(operator)columns.append(el('col',undefined,'ledger-tick-column'),el('col',undefined,'ledger-action-column'));
+  columns.append(el('col'));table.append(columns);
   const head=el('thead'),headers=el('tr');
-  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','Tábla','db']){const th=el('th',!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}if(operator)headers.append(el('th','✓'),el('th','Raklap'));head.append(headers);table.append(head);
+  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','Tábla','db']){const th=el('th',!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}
+  if(operator)headers.append(el('th','✓'),el('th','Raklap','ledger-action-heading'));
+  const fillerHeading=el('th',undefined,'ledger-fill');fillerHeading.setAttribute('aria-hidden','true');headers.append(fillerHeading);
+  head.append(headers);table.append(head);
   const groups=sheetGroups(job);
   let body;
   const entries=job.rows.map((r,index)=>({r,index})).filter(({r})=>(r.group==='offcut')===offcut);
@@ -882,6 +898,7 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
       const cell=el('td'),remaining=availableQuantity(job,index),add=btn(remaining>0?'Raklapra':allocatedQuantity(job.id,index)>0?'Raklapon':'Raklapra','row-pallet',event=>{event.stopPropagation();addToPallet(job,index);});
       add.disabled=!r.cut||remaining<=0;add.setAttribute('aria-label',`${r.w} × ${r.h} raklapra pakolása`);cell.append(add);tr.append(cell);
     }
+    const filler=el('td',undefined,'ledger-fill');filler.setAttribute('aria-hidden','true');tr.append(filler);
     body.append(tr);
   }
   if(!body){const empty=el('td','—','ledger-none'),tr=el('tr');empty.colSpan=headers.children.length;tr.append(empty);body=el('tbody');body.append(tr);table.append(body);}
