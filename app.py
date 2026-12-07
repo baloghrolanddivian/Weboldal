@@ -81,7 +81,7 @@ from manufacturing.admin import (
     configure_manufacturing as configure_admin_manufacturing,
     manufacturing_client_payload as admin_manufacturing_client_payload,
     manufacturing_module_payload as admin_manufacturing_module_payload,
-    load_admin_change_revision as load_admin_manufacturing_change_revision,
+    load_admin_change as load_admin_manufacturing_change,
     manufacturing_row_requires_edit_alert as admin_manufacturing_row_requires_edit_alert,
     render_manufacturing_module as render_admin_manufacturing_module,
     runtime_dir as admin_manufacturing_runtime_dir,
@@ -115,6 +115,28 @@ from inventory_analytics import (
     render_inventory_analytics,
     set_discontinued as set_inventory_item_discontinued,
 )
+from inventory_analytics.mail import build_order_draft, find_thunderbird, open_order_draft
+from cutting_plan import (
+    ROUTE as CUTTING_PLAN_ROUTE,
+    render_page as render_cutting_plan_page,
+)
+from cutting_plan.preview import ROUTE as CUTTING_PREVIEW_ROUTE, render_page as render_cutting_preview_page
+from cutting_plan.store import PlanConflict, list_days as list_cutting_days, load_day as load_cutting_day, save_day as save_cutting_day, save_progress as save_cutting_progress
+from cutting_plan.store import list_blocks as list_cutting_blocks, save_block as save_cutting_block, dispatch_block as dispatch_cutting_block
+from cutting_plan.worker_page import ROUTE as CUTTING_WORKER_ROUTE, render_page as render_cutting_worker_page
+from cutting_plan.wrapping_page import ROUTE as CUTTING_WRAPPING_ROUTE, render_page as render_cutting_wrapping_page
+from cutting_plan.putaway_page import ROUTE as CUTTING_PUTAWAY_ROUTE, render_page as render_cutting_putaway_page
+from cutting_plan.history_page import ROUTES as CUTTING_HISTORY_ROUTES, render_page as render_cutting_history_page
+from cutting_plan.history_store import list_history as list_cutting_history
+from cutting_plan.part_history import ROUTE as MANUFACTURING_PART_HISTORY_ROUTE, part_history as load_manufacturing_part_history
+from cutting_plan.pallet_store import load_pallets as load_cutting_pallets, save_pallet as save_cutting_pallet, delete_pallet as delete_cutting_pallet, list_ready_pallets as list_cutting_ready_pallets
+from cutting_plan.pallet_store import save_wrapping as save_cutting_wrapping
+from cutting_plan.pallet_store import list_putaway_pallets as list_cutting_putaway_pallets, save_putaway as save_cutting_putaway
+from cutting_plan.tablet import render_page as render_cutting_tablet_page, load_state as load_cutting_tablet_state, save_state as save_cutting_tablet_state
+from cutting_plan import recut as cutting_recut
+from cutting_plan import recut_jobs, recut_workshop
+from cutting_plan.pallet_print import ROUTE as CUTTING_PALLET_PRINT_ROUTE, render_page as render_cutting_pallet_print_page
+from cutting_plan.pallet_printer import print_pallet as print_cutting_pallet
 from damaged_items import (
     ADMIN_ACCESS_USER_IDS as DAMAGED_ITEMS_ADMIN_ACCESS_USER_IDS,
     ADMIN_DELETE_PREFIX as DAMAGED_ITEMS_ADMIN_DELETE_PREFIX,
@@ -163,6 +185,7 @@ from leltar.cutting_inventory import (
     apply_catalog_action as apply_cutting_inventory_catalog_action,
     close_inventory as close_cutting_inventory,
     configure_cutting_inventory,
+    load_catalog as load_cutting_inventory_catalog,
     render_admin_page as render_cutting_inventory_admin_page,
     render_worker_page as render_cutting_inventory_worker_page,
     start_inventory as start_cutting_inventory,
@@ -596,6 +619,7 @@ SEMIFINISHED_FRONT_INVENTORY_SUMMARY_META_PATH = SEMIFINISHED_FRONT_INVENTORY_RU
 
 
 AUTH_ROUTE_RULES: tuple[tuple[str, frozenset[str]], ...] = (
+    (CUTTING_PLAN_ROUTE, STANDARD_ACCESS_USER_IDS),
     (NETTFRONT_INVOICE_ADMIN_ROUTE, NETTFRONT_INVOICE_ADMIN_ACCESS_USER_IDS),
     (NETTFRONT_INVOICE_CHECK_ROUTE, NETTFRONT_INVOICE_CHECK_ACCESS_USER_IDS),
     (NETTFRONT_INVOICE_ROUTE, NETTFRONT_INVOICE_ACCESS_USER_IDS),
@@ -605,6 +629,7 @@ AUTH_ROUTE_RULES: tuple[tuple[str, frozenset[str]], ...] = (
     (HR_CONFIRM_ROUTE, HR_ACCESS_USER_IDS),
     (MANUFACTURING_ROUTE, STANDARD_ACCESS_USER_IDS),
     (MANUFACTURING_DATA_ROUTE, STANDARD_ACCESS_USER_IDS),
+    (MANUFACTURING_PART_HISTORY_ROUTE, STANDARD_ACCESS_USER_IDS),
     (MANUFACTURING_DAMAGE_ROUTE, STANDARD_ACCESS_USER_IDS),
     (MANUFACTURING_ISSUED_EDIT_COMPLETE_ROUTE, STANDARD_ACCESS_USER_IDS),
     (MANUFACTURING_ADMIN_REVISION_ROUTE, STANDARD_ACCESS_USER_IDS),
@@ -691,6 +716,22 @@ AUTH_ROUTE_RULES: tuple[tuple[str, frozenset[str]], ...] = (
     (MATT_INVENTORY_PROCESS_ROUTE, MATT_INVENTORY_ACCESS_USER_IDS),
     (MATT_INVENTORY_DOWNLOAD_ROUTE, MATT_INVENTORY_ACCESS_USER_IDS),
 )
+
+CUTTING_TABLET_ROLES = {
+    CUTTING_PLAN_ROUTE: "recut",
+    CUTTING_WORKER_ROUTE: "cut",
+    CUTTING_WRAPPING_ROUTE: "wrap",
+    CUTTING_PUTAWAY_ROUTE: "store",
+    cutting_recut.ROUTE: "recut",
+    cutting_recut.ROUTE + "/keszlet": "inventory",
+}
+CUTTING_RESTRICTED_USER_ROUTES = {
+    "GET": set(CUTTING_TABLET_ROLES) | {
+        cutting_recut.MARKED_ROUTE, cutting_recut.SEARCH_ROUTE, cutting_recut.COLOURS_ROUTE, recut_jobs.QUEUE_ROUTE,
+    },
+    "POST": {cutting_recut.BOOK_ROUTE, recut_jobs.QUEUE_ROUTE},
+}
+
 
 def _route_matches(path: str, route: str) -> bool:
     """Return whether a request path belongs to a route or route prefix."""
@@ -6096,12 +6137,30 @@ class InvoiceHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def reject_unauthorized_module(self) -> bool:
-        """Redirect unauthorized module requests to the home page."""
+        """Enforce module access and the Gépterem rollout permissions."""
         path = _normalize_path(self.path)
-        if _can_access_path(self.current_user(), path):
-            return False
-        self.redirect_to_home()
-        return True
+        user = self.current_user()
+        if not _can_access_path(user, path):
+            self.redirect_to_home()
+            return True
+        if not user.is_admin and (_route_matches(path, CUTTING_PLAN_ROUTE) or path == MANUFACTURING_PART_HISTORY_ROUTE):
+            if path not in CUTTING_RESTRICTED_USER_ROUTES.get(self.command, ()):
+                if self.command == "POST":
+                    # Drain ordinary rejected requests so Windows can deliver the 403 before closing.
+                    try:
+                        length = int(self.headers.get("Content-Length", "0"))
+                        if 0 < length <= 8 * 1024 * 1024:
+                            timeout = self.connection.gettimeout()
+                            try:
+                                self.connection.settimeout(1)
+                                self.rfile.read(length)
+                            finally:
+                                self.connection.settimeout(timeout)
+                    except (OSError, ValueError):
+                        pass
+                self.respond_json(403, {"ok": False, "error": "Fejlesztés alatt"})
+                return True
+        return False
 
     def do_GET(self):
         """Route authenticated GET requests to pages, JSON data, or downloads."""
@@ -6133,8 +6192,8 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             return
 
         if path == MANUFACTURING_ADMIN_REVISION_ROUTE:
-            revision = load_admin_manufacturing_change_revision(admin_manufacturing_runtime_dir())
-            self.respond_json(200, {"ok": True, "revision": revision})
+            change = load_admin_manufacturing_change(admin_manufacturing_runtime_dir())
+            self.respond_json(200, {"ok": True, "revision": "", **change})
             return
 
         if path == APP_ROUTE:
@@ -6197,6 +6256,175 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
 
+        if path == CUTTING_PLAN_ROUTE + "/tablet-state":
+            try:
+                self.respond_json(200, {"ok": True, **load_cutting_tablet_state(RUNTIME_DIR / "szabasterv")})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/raklaptervezo":
+            self.send_response(303)
+            self.send_header("Location", CUTTING_WRAPPING_ROUTE)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/tortenet":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                self.respond_json(200, {"ok": True, **list_cutting_history(RUNTIME_DIR / "szabasterv", query.get("stage", [""])[0])})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/elpakolasra-var":
+            self.respond_json(200, {"ok": True, **list_cutting_putaway_pallets(RUNTIME_DIR / "szabasterv")})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/foliazasra-var":
+            try:
+                result = list_cutting_ready_pallets(RUNTIME_DIR / "szabasterv")
+                self.respond_json(200, {"ok": True, **result})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == CUTTING_PALLET_PRINT_ROUTE:
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                body = render_cutting_pallet_print_page(
+                    RUNTIME_DIR / "szabasterv", query.get("day", [""])[0], query.get("pallet_id", [""])[0],
+                    paper=query.get("paper", ["a4"])[0], label_format=query.get("format", ["a5"])[0],
+                )
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/raklapok":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                state = load_cutting_pallets(RUNTIME_DIR / "szabasterv", query.get("day", [""])[0])
+                self.respond_json(200, {"ok": True, "state": state, "sent_today": list_cutting_ready_pallets(RUNTIME_DIR / "szabasterv")})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/blokkok":
+            self.respond_json(200, {"ok": True, "blocks": list_cutting_blocks(RUNTIME_DIR / "szabasterv")})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/napok":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                root = RUNTIME_DIR / "szabasterv"
+                day = query.get("day", [""])[0]
+                payload = {"ok": True, "days": list_cutting_days(root)}
+                if day:
+                    payload["record"] = load_cutting_day(root, day)
+                self.respond_json(200, payload)
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path in CUTTING_HISTORY_ROUTES:
+            body = render_cutting_history_page(CUTTING_HISTORY_ROUTES[path])
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path == recut_jobs.QUEUE_ROUTE:
+            try:
+                root = manufacturing_runtime_dir()
+                query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+                if "gotove" in query:
+                    parts = recut_workshop.receipt_options(root, query["gotove"][0], self.recut_inventory_catalogues())
+                    self.respond_json(200, {"ok": True, "parts": parts})
+                    return
+                if "anyag" in query:
+                    result = recut_jobs.search_materials(
+                        RUNTIME_DIR / "szabasterv", root, query["anyag"][0],
+                        query.get("hossz", [""])[0], query.get("szelesseg", [""])[0],
+                        self.recut_inventory_catalogues(),
+                    )
+                    self.respond_json(200, {"ok": True, **result})
+                    return
+                if query.get("operation") == ["cnc_furas"]:
+                    number = _manufacturing_normalize_number(query.get("production", [""])[0])
+                    keys = query.get("key", [])[:100]
+                    if number and keys:
+                        state = load_selection_state(root / "cnc_furas", number, fallback_runtime_root=root)
+                        red = [key for key in keys if state.get(key) == "red"]
+                        if red:
+                            recut_jobs.ensure_cnc_red(root, number, red)
+                self.respond_json(200, {"ok": True, **recut_jobs.queue(RUNTIME_DIR / "szabasterv", root)})
+            except cutting_recut.RecutError as exc:
+                self.respond_json(exc.status, {"ok": False, "error": str(exc)})
+            except (ValueError, OSError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == cutting_recut.MARKED_ROUTE:
+            self.respond_json(200, {"ok": True, **cutting_recut.marked_parts(manufacturing_runtime_dir())})
+            return
+
+        if path in {cutting_recut.SEARCH_ROUTE, cutting_recut.COLOURS_ROUTE}:
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                if path == cutting_recut.COLOURS_ROUTE:
+                    colours = {}
+                    for group in ("korpusz", "front"):
+                        session = self.recut_inventory_session(group)
+                        colours[group] = cutting_recut.list_colours(session) if session and session.get("rows") else []
+                    if not any(colours.values()):
+                        raise cutting_recut.RecutError("A Félkész raktár cikkszámlistája még nem érhető el.", 503)
+                    self.respond_json(200, {"ok": True, "colours": colours["korpusz"], "front_colours": colours["front"]})
+                else:
+                    group = query.get("group", ["korpusz"])[0]
+                    session = self.recut_inventory_session(group)
+                    parts = cutting_recut.search_parts(
+                        session, *(query.get(key, [""])[0] for key in ("colour", "width", "height")),
+                        mode=query.get("mode", ["issue"])[0], include_unstocked=group == "front",
+                    )
+                    self.respond_json(200, {"ok": True, "parts": parts})
+            except cutting_recut.RecutError as exc:
+                self.respond_json(exc.status, {"ok": False, "error": str(exc)})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path in CUTTING_TABLET_ROLES:
+            is_admin = self._theme_user.is_admin
+            body = render_cutting_tablet_page(CUTTING_TABLET_ROLES[path], can_manage=is_admin)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path == CUTTING_PREVIEW_ROUTE:
+            body = render_cutting_preview_page()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         if path in {MANUFACTURING_ROUTE, ADMIN_MANUFACTURING_ROUTE}:
             query = _manufacturing_query_params(self.path)
             render_module = render_admin_manufacturing_module if path == ADMIN_MANUFACTURING_ROUTE else render_manufacturing_module
@@ -6210,6 +6438,16 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+
+        if path == MANUFACTURING_PART_HISTORY_ROUTE:
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                history = load_manufacturing_part_history(
+                    RUNTIME_DIR / "szabasterv", query.get("colour", [""])[0], query.get("size", [""])[0])
+                self.respond_json(200, {"ok": True, "history": history})
+            except ValueError as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
             return
 
         if path in {MANUFACTURING_DATA_ROUTE, ADMIN_MANUFACTURING_DATA_ROUTE}:
@@ -7018,6 +7256,18 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             clean_document_key = "topfloor"
         return manufacturing_operation_runtime_dir(clean_document_key)
 
+    def recut_inventory_session(self, group):
+        if group == "korpusz":
+            path = SEMIFINISHED_INVENTORY_SESSION_PATH
+        elif group == "front":
+            path = SEMIFINISHED_FRONT_INVENTORY_SESSION_PATH
+        else:
+            raise ValueError("Érvénytelen alkatrészcsoport.")
+        return load_material_inventory_session_from_path(path)
+
+    def recut_inventory_catalogues(self):
+        return (self.recut_inventory_session(group) for group in ("korpusz", "front"))
+
     def manufacturing_legacy_state_runtime_root(self, state_runtime_root: Path) -> Path | None:
         """Return the former shared state root while an operation is migrated."""
         shared_root = manufacturing_runtime_dir()
@@ -7312,6 +7562,142 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             return
 
         if self.reject_unauthorized_module():
+            return
+
+        if path == recut_jobs.QUEUE_ROUTE:
+            if self.headers.get("X-Requested-With") != "Divian-HUB":
+                self.respond_json(403, {"ok": False, "error": "A párosítást a Visszavágás fülről indítsd."})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 32768:
+                    raise ValueError("Érvénytelen párosítási kérés.")
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Érvénytelen párosítási kérés.")
+                if payload.get("action") == "complete":
+                    result = recut_workshop.complete(
+                        RUNTIME_DIR / "szabasterv", manufacturing_runtime_dir(), payload,
+                        self.current_user().user_id, self.recut_inventory_catalogues(),
+                    )
+                else:
+                    result = recut_jobs.save_request(
+                        RUNTIME_DIR / "szabasterv", manufacturing_runtime_dir(), payload, self.recut_inventory_catalogues()
+                    )
+                self.respond_json(200, {"ok": True, **result})
+            except cutting_recut.RecutError as exc:
+                self.respond_json(exc.status, {"ok": False, "error": str(exc)})
+            except (ValueError, OSError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == cutting_recut.BOOK_ROUTE:
+            if self.headers.get("X-Requested-With") != "Divian-HUB":
+                self.respond_json(403, {"ok": False, "error": "A könyvelést a Visszavágás fülről indítsd."})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("Érvénytelen könyvelési kérés.")
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Érvénytelen könyvelési kérés.")
+                session = self.recut_inventory_session(payload.get("group", "korpusz"))
+                result = cutting_recut.book(
+                    RUNTIME_DIR / "szabasterv", session, payload, self._theme_user.user_id,
+                    manufacturing_root=manufacturing_runtime_dir(),
+                )
+                if result.get("production_changed"):
+                    try:
+                        signal_admin_manufacturing_change(
+                            admin_manufacturing_runtime_dir(), kind="recut-receipt", target=result["part_number"],
+                        )
+                    except OSError:
+                        print("[visszavagas] A gyártási nézet frissítési jelzése nem menthető.", flush=True)
+                self.respond_json(200, {"ok": True, **result})
+            except cutting_recut.RecutError as exc:
+                self.respond_json(exc.status, {"ok": False, "error": str(exc), "uncertain": exc.uncertain})
+            except (ValueError, UnicodeDecodeError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path == CUTTING_PLAN_ROUTE + "/tablet-state":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 8 * 1024 * 1024:
+                    raise ValueError("Túl nagy tabletes mentés.")
+                if self.headers.get("X-Requested-With") != "Divian-HUB":
+                    self.respond_json(403, {"ok": False, "error": "A mentést a modul oldaláról indítsd."})
+                    return
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Hibás tabletes mentés.")
+                result = save_cutting_tablet_state(RUNTIME_DIR / "szabasterv", payload.get("token"), payload.get("state"))
+                self.respond_json(200, {"ok": True, **result})
+            except PlanConflict as exc:
+                self.respond_json(409, {"ok": False, "error": str(exc)})
+            except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if path in {CUTTING_PLAN_ROUTE + "/blokkok", CUTTING_PLAN_ROUTE + "/napok", CUTTING_PLAN_ROUTE + "/teljesites", CUTTING_PLAN_ROUTE + "/raklapok", CUTTING_PLAN_ROUTE + "/foliazas", CUTTING_PLAN_ROUTE + "/elpakolas"}:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 2 * 1024 * 1024:
+                    self.respond_json(413, {"ok": False, "error": "A napi terv túl nagy vagy üres."})
+                    return
+                raw_payload = self.rfile.read(length)
+                if self.headers.get("X-Requested-With") != "Divian-HUB":
+                    self.respond_json(403, {"ok": False, "error": "A mentést a modul oldaláról indítsd."})
+                    return
+                payload = json.loads(raw_payload.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Hibás napi terv.")
+                root = RUNTIME_DIR / "szabasterv"
+                if path.endswith("/blokkok"):
+                    if payload.get("action") == "dispatch":
+                        record = dispatch_cutting_block(root, payload.get("id"), payload.get("block_revision"), payload.get("day"), payload.get("colour"), payload.get("revision"))
+                        self.respond_json(200, {"ok": True, "record": record})
+                    elif payload.get("action") == "save":
+                        record = save_cutting_block(root, payload.get("plan"), payload.get("revision"))
+                        self.respond_json(200, {"ok": True, "record": record})
+                    else:
+                        raise ValueError("Ismeretlen blokkművelet.")
+                    return
+                if path.endswith("/elpakolas"):
+                    self.respond_json(200, {"ok": True, "putaway": save_cutting_putaway(root, payload.get("id"), payload.get("items"))})
+                    return
+                if path.endswith("/foliazas"):
+                    result = save_cutting_wrapping(root, payload.get("id"), payload.get("revision"), payload.get("pallet_revision"), payload.get("items"), payload.get("complete", False), payload.get("quantities"))
+                    self.respond_json(200, {"ok": True, "wrapping": result})
+                    return
+                if path.endswith("/raklapok"):
+                    day = payload.get("day")
+                    print_result = None
+                    if payload.get("action") == "delete":
+                        delete_cutting_pallet(root, day, payload.get("id"), payload.get("revision"))
+                        pallet_id = None
+                    elif payload.get("action") == "save":
+                        pallet_id = save_cutting_pallet(root, day, payload.get("id"), payload.get("name"), payload.get("status"), payload.get("allocations"), payload.get("revision"))
+                        if payload.get("status") == "ready" and payload.get("print") is True:
+                            print_result = print_cutting_pallet(root, day, pallet_id)
+                    elif payload.get("action") == "print":
+                        pallet_id = payload.get("id")
+                        print_result = print_cutting_pallet(root, day, pallet_id, retry=True)
+                    else:
+                        raise ValueError("Ismeretlen raklapművelet.")
+                    self.respond_json(200, {"ok": True, "id": pallet_id, "state": load_cutting_pallets(root, day), "sent_today": list_cutting_ready_pallets(root), "print": print_result})
+                    return
+                if path.endswith("/teljesites"):
+                    progress = save_cutting_progress(root, payload.get("day"), payload.get("plan_id"), payload.get("row_group"), payload.get("row_id"), payload.get("actual"), payload.get("done"), payload.get("revision"), payload.get("plan_revision"))
+                    self.respond_json(200, {"ok": True, "progress": progress})
+                    return
+                record = save_cutting_day(root, payload.get("day"), payload.get("plans"), payload.get("revision"))
+                self.respond_json(200, {"ok": True, "record": record, "days": list_cutting_days(root)})
+            except PlanConflict as exc:
+                self.respond_json(409, {"ok": False, "error": str(exc)})
+            except (ValueError, UnicodeDecodeError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
             return
 
         is_direct_invoice_scan = (
@@ -8004,6 +8390,8 @@ class InvoiceHandler(BaseHTTPRequestHandler):
                     sync_front_missing_state(manufacturing_runtime_dir(), production_number, target_state_keys, state)
                 elif document_key == "korpusz_osszekeszites":
                     sync_korpusz_missing_state(manufacturing_runtime_dir(), production_number, target_state_keys, state)
+                elif document_key == "cnc_furas":
+                    recut_jobs.sync_cnc(manufacturing_runtime_dir(), production_number, target_state_keys, state)
             except Exception as exc:
                 self.respond_json(500, {"ok": False, "error": f"A mentés nem sikerült: {exc}"})
                 return
@@ -8420,7 +8808,7 @@ class InvoiceHandler(BaseHTTPRequestHandler):
                 standard_upload = uploaded_files.get("inventory_file")
                 if standard_upload is None and not any(
                     uploaded_files.get(key)
-                    for key in ("stock_file", "consumption_365_file", "consumption_90_file", "consumption_7_file")
+                    for key in ("stock_file", "consumption_365_file", "consumption_90_file", "consumption_7_file", "organization_file")
                 ):
                     body = render_inventory_analytics("Válassz ki legalább egy ERP-exportot.", dataset=inventory_dataset)
                     self.send_response(400)
@@ -8455,6 +8843,36 @@ class InvoiceHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+
+        if path in {f"{INVENTORY_ANALYTICS_ROUTE}/email-megnyitas", f"{INVENTORY_ANALYTICS_DOORS_ROUTE}/email-megnyitas"}:
+            content_length = int(self.headers.get("Content-Length", "0"))
+            if content_length <= 0 or content_length > 4 * 1024 * 1024:
+                self.respond_json(413, {"ok": False, "error": "A levél mérete nem megfelelő."})
+                return
+            # Only an explicit same-origin browser action may open a desktop app.
+            origin = urllib.parse.urlsplit(self.headers.get("Origin", ""))
+            if origin.netloc != self.headers.get("Host", "") or self.headers.get("X-Requested-With") != "Divian-HUB":
+                self.respond_json(403, {"ok": False, "error": "A megnyitást a modul oldaláról indítsd."})
+                return
+            try:
+                form_data = _parse_urlencoded_body(self.rfile.read(content_length))
+                draft = build_order_draft(form_data.get("recipient", ""), form_data.get("subject", ""), form_data.get("html", ""))
+                peer = self.client_address[0]
+                local_client = peer in {"127.0.0.1", "::1", self.connection.getsockname()[0]}
+                if local_client and find_thunderbird() is not None:
+                    open_order_draft(draft, RUNTIME_DIR / "keszlet-elemzes" / "email-drafts")
+                    self.respond_json(200, {"ok": True, "opened": True})
+                else:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "message/rfc822")
+                    self.send_header("Content-Disposition", 'attachment; filename="rendeles.eml"')
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Content-Length", str(len(draft)))
+                    self.end_headers()
+                    self.wfile.write(draft)
+            except (ValueError, OSError) as exc:
+                self.respond_json(400, {"ok": False, "error": str(exc)})
             return
 
         if path in {INVENTORY_ANALYTICS_DISCONTINUED_ROUTE, INVENTORY_ANALYTICS_DOORS_DISCONTINUED_ROUTE}:
@@ -9633,7 +10051,9 @@ class InvoiceHandler(BaseHTTPRequestHandler):
 
         if path.startswith(NETTFRONT_ORDER_LAUNCH_PREFIX + "/"):
             job_id = path[len(NETTFRONT_ORDER_LAUNCH_PREFIX) + 1 :]
-            result = launch_order_job(job_id)
+            raw_body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            fields = urllib.parse.parse_qs(raw_body.decode("utf-8"), keep_blank_values=True)
+            result = launch_order_job(job_id, start_row=fields.get("start_row", [None])[0])
             if result is None:
                 self.send_error(404)
                 return
@@ -9713,7 +10133,9 @@ class InvoiceHandler(BaseHTTPRequestHandler):
 
         if path.startswith(NETTFRONT_PROCUREMENT_LAUNCH_PREFIX + "/"):
             job_id = path[len(NETTFRONT_PROCUREMENT_LAUNCH_PREFIX) + 1 :]
-            result = launch_procurement_job(job_id)
+            raw_body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            fields = urllib.parse.parse_qs(raw_body.decode("utf-8"), keep_blank_values=True)
+            result = launch_procurement_job(job_id, start_row=fields.get("start_row", [None])[0])
             if result is None:
                 self.send_error(404)
                 return

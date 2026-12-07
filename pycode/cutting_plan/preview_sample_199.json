@@ -1,0 +1,462 @@
+{
+  "day": "2026-11-12",
+  "total_boards": 199,
+  "plans": [
+    {
+      "id": "mwn6v7zj-k2xj0z",
+      "colour": "Fehér",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn6v95u-eik2m3",
+          "sizeMode": "manual",
+          "width": "724",
+          "height": "505",
+          "boards": "24",
+          "pieces": "288",
+          "strip100": false
+        },
+        {
+          "id": "mwn6vhju-cozqic",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "330",
+          "boards": "12",
+          "pieces": "216",
+          "strip100": false
+        },
+        {
+          "id": "mwn6vwqy-m46e12",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "330",
+          "boards": "8",
+          "pieces": "144",
+          "strip100": false
+        },
+        {
+          "id": "mwn6w82m-ta0oua",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "8",
+          "pieces": "96",
+          "strip100": false
+        },
+        {
+          "id": "mwn6winv-nju78b",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "330",
+          "boards": "8",
+          "pieces": "192",
+          "strip100": false
+        },
+        {
+          "id": "mwn6wsay-53yboq",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "320",
+          "boards": "4",
+          "pieces": "96",
+          "strip100": false
+        },
+        {
+          "id": "mwn6x6tf-3rdkij",
+          "sizeMode": "manual",
+          "width": "863",
+          "height": "320",
+          "boards": "4",
+          "pieces": "72",
+          "strip100": false
+        },
+        {
+          "id": "mwn6xdv4-z4ew6x",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "320",
+          "boards": "8",
+          "pieces": "144",
+          "strip100": false
+        },
+        {
+          "id": "mwn6xlto-ry244o",
+          "sizeMode": "manual",
+          "width": "663",
+          "height": "330",
+          "boards": "4",
+          "pieces": "96",
+          "strip100": false
+        },
+        {
+          "id": "mwn6xtq0-hq956u",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "330",
+          "boards": "4",
+          "pieces": "84",
+          "strip100": false
+        },
+        {
+          "id": "mwn6y4n6-03ol6s",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "320",
+          "boards": "",
+          "pieces": "84",
+          "strip100": false
+        },
+        {
+          "id": "mwn6ybe7-bgmc5m",
+          "sizeMode": "manual",
+          "width": "413",
+          "height": "330",
+          "boards": "4",
+          "pieces": "72",
+          "strip100": false
+        },
+        {
+          "id": "mwn6yjdz-ac9hvn",
+          "sizeMode": "manual",
+          "width": "413",
+          "height": "320",
+          "boards": "",
+          "pieces": "72",
+          "strip100": false
+        }
+      ],
+      "offcutRows": [
+        {
+          "id": "mwn6ypdb-0rycs0",
+          "sizeMode": "manual",
+          "width": "963",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "mwn6yv71-4mxi0r",
+          "sizeMode": "manual",
+          "width": "963",
+          "height": "320",
+          "pieces": ""
+        },
+        {
+          "id": "mwn6yyam-s7xe38",
+          "sizeMode": "manual",
+          "width": "613",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "mwn6z2ip-l171yb",
+          "sizeMode": "manual",
+          "width": "263",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "mwn6z7og-gqh7hc",
+          "sizeMode": "manual",
+          "width": "213",
+          "height": "330",
+          "pieces": ""
+        },
+        {
+          "id": "mwn6zc0j-kuhc36",
+          "sizeMode": "manual",
+          "width": "213",
+          "height": "320",
+          "pieces": ""
+        }
+      ]
+    },
+    {
+      "id": "mwn71km8-mb6u8s",
+      "colour": "Kasmír",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn71m8h-w7ws92",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "570",
+          "boards": "4",
+          "pieces": "24",
+          "strip100": false
+        },
+        {
+          "id": "mwn71wdu-a7id6z",
+          "sizeMode": "manual",
+          "width": "874",
+          "height": "570",
+          "boards": "",
+          "pieces": "12",
+          "strip100": false
+        },
+        {
+          "id": "mwn723y8-iezjho",
+          "sizeMode": "manual",
+          "width": "2017",
+          "height": "550",
+          "boards": "16",
+          "pieces": "48",
+          "strip100": false
+        },
+        {
+          "id": "mwn72gy1-9i8act",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "550",
+          "boards": "",
+          "pieces": "12",
+          "strip100": false
+        },
+        {
+          "id": "mwn72my8-tuf1z2",
+          "sizeMode": "manual",
+          "width": "563",
+          "height": "530",
+          "boards": "",
+          "pieces": "36",
+          "strip100": false
+        },
+        {
+          "id": "mwn72vqn-d2jk52",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "330",
+          "boards": "",
+          "pieces": "32",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "mwn73f74-ylmh1c",
+      "colour": "San Remo",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn73i7r-wv1pu8",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "8",
+          "pieces": "96",
+          "strip100": true
+        },
+        {
+          "id": "mwn73pfx-t43dyz",
+          "sizeMode": "manual",
+          "width": "598",
+          "height": "720",
+          "boards": "4",
+          "pieces": "36",
+          "strip100": false
+        },
+        {
+          "id": "mwn73wy3-azvl5c",
+          "sizeMode": "manual",
+          "width": "298",
+          "height": "720",
+          "boards": "",
+          "pieces": "8",
+          "strip100": false
+        },
+        {
+          "id": "mwn743h5-w54wem",
+          "sizeMode": "manual",
+          "width": "448",
+          "height": "720",
+          "boards": "3",
+          "pieces": "36",
+          "strip100": false
+        },
+        {
+          "id": "mwn74du6-i6w7tc",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "290",
+          "boards": "",
+          "pieces": "42",
+          "strip100": false
+        },
+        {
+          "id": "mwn74kvt-sr5t4b",
+          "sizeMode": "manual",
+          "width": "363",
+          "height": "290",
+          "boards": "",
+          "pieces": "21",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "mwn754si-q8wi59",
+      "colour": "Canyon",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn759d4-w2i93s",
+          "sizeMode": "manual",
+          "width": "824",
+          "height": "505",
+          "boards": "8",
+          "pieces": "96",
+          "strip100": true
+        },
+        {
+          "id": "mwn75ron-f0k3oy",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "290",
+          "boards": "8",
+          "pieces": "144",
+          "strip100": false
+        },
+        {
+          "id": "mwn76a5y-x3s07r",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "280",
+          "boards": "4",
+          "pieces": "84",
+          "strip100": false
+        },
+        {
+          "id": "mwn778pp-pyp048",
+          "sizeMode": "manual",
+          "width": "763",
+          "height": "505",
+          "boards": "4",
+          "pieces": "48",
+          "strip100": false
+        },
+        {
+          "id": "mwn77i10-i8vmj3",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "8",
+          "pieces": "120",
+          "strip100": false
+        },
+        {
+          "id": "mwn77tkl-jpwqt7",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "798",
+          "boards": "",
+          "pieces": "16",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "mwn78hqk-6pi01t",
+      "colour": "Sonoma",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn78j0m-ta3aq0",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "8",
+          "pieces": "120",
+          "strip100": false
+        },
+        {
+          "id": "mwn78u4h-wr4ao5",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "720",
+          "boards": "",
+          "pieces": "16",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "mwn79585-pcd0k5",
+      "colour": "Fehér fényes evogloss",
+      "material": "Evogloss lap",
+      "boardSize": "2800 × 1220 mm",
+      "mainRows": [
+        {
+          "id": "mwn796d9-dxd339",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "12",
+          "pieces": "108",
+          "strip100": false
+        },
+        {
+          "id": "mwn79e6p-8e3whs",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "798",
+          "boards": "",
+          "pieces": "12",
+          "strip100": false
+        },
+        {
+          "id": "mwn79vk0-v8i0hg",
+          "sizeMode": "manual",
+          "width": "359",
+          "height": "398",
+          "boards": "",
+          "pieces": "16",
+          "strip100": false
+        }
+      ],
+      "offcutRows": []
+    },
+    {
+      "id": "mwn7xcrj-e732lr",
+      "colour": "Etna",
+      "material": "Standard bútorlap",
+      "boardSize": "2800 × 2070 mm",
+      "mainRows": [
+        {
+          "id": "mwn7xe7w-h38dkx",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "398",
+          "boards": "12",
+          "pieces": "48",
+          "strip100": false
+        },
+        {
+          "id": "mwnm04ti-q3w9li",
+          "sizeMode": "manual",
+          "width": "720",
+          "height": "598",
+          "boards": "12",
+          "pieces": "48",
+          "strip100": false
+        }
+      ],
+      "offcutRows": [
+        {
+          "id": "mwn7xojp-izpr63",
+          "sizeMode": "manual",
+          "width": "293",
+          "height": "397",
+          "pieces": "24"
+        }
+      ]
+    }
+  ]
+}

@@ -500,15 +500,19 @@ def load_shipment_date(runtime_root: Path, shipment_id: str) -> str:
         return ""
 
 
-def load_admin_change_revision(runtime_root: Path) -> str:
-    """Load the revision bumped by an Admin Manufacturing display edit."""
+def load_admin_change(runtime_root: Path) -> dict[str, str]:
+    """Load the notification observed by open Manufacturing views."""
     path = runtime_root / "admin-change.json"
-    if not path.exists():
-        return ""
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        return str(payload.get("revision", "") if isinstance(payload, dict) else "").strip()
-    except Exception:
-        return ""
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    return {field: str(payload.get(field) or "").strip() for field in ("revision", "kind")}
+
+
+def load_admin_change_revision(runtime_root: Path) -> str:
+    return load_admin_change(runtime_root).get("revision", "")
 
 
