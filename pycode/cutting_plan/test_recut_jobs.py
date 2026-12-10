@@ -45,7 +45,8 @@ class RecutJobTests(unittest.TestCase):
         rows = [("A_800x505", "Canyon tölgy"), ("B_900x550", "Canyon tölgy"), ("C_720x330", "Canyon tölgy"),
                 ("D_800x505", "Fehér"), ("E_800x505", "Canyon tölgy"), ("F_505x900", "Canyon tölgy"),
                 ("G_900x500", "Canyon tölgy")]
-        return [{"rows": [{"part_number": code, "icg_code": colour, "book_qty": 100} for code, colour in rows]}]
+        return [{"rows": [{"part_number": code, "description": f"{code[2:]}x18", "icg_code": colour, "book_qty": 100}
+                          for code, colour in rows]}]
 
     @contextmanager
     def live_stock(self):
@@ -77,8 +78,36 @@ class RecutJobTests(unittest.TestCase):
             self.assertEqual([row["part_number"] for row in larger["stock"]], ["B_900x550"])
             saved = self.save(first, 2, [{"id": "a" * 32, "quantity": 1, "part_number": "E_800x505"}], version=1)
             self.assertEqual(saved["materials"][0]["part_number"], "E_800x505")
-        with self.assertRaisesRegex(ValueError, "színe vagy mérete"):
+        with self.assertRaisesRegex(ValueError, "anyaga vagy vastagsága"):
             self.save(first, 2, [{"id": "b" * 32, "quantity": 1, "part_number": "C_720x330"}], version=2)
+
+    def test_material_search_and_pairing_require_same_family_and_exact_thickness(self):
+        row = {"name": "Oldallap", "color": "Fehér", "size": "724 x 505 x 18", "quantity": 2}
+        rows = {"board": row, "hdf": {**row, "name": "Hátfal", "size": "724 x 505 x 3", "material_thickness": "2,5"}}
+        index = {"productions": {"123": {"categories": {"test": {"rows": rows}}}}}
+        (self.manufacturing / "korpusz-missing.json").write_text(json.dumps(index), encoding="utf-8")
+        ids = {item["key"]: item["id"] for item in recut_jobs.queue(self.jobs, self.manufacturing)["needs"]}
+        catalogues = [{"rows": [
+            {"part_number": code, "description": description, "icg_code": "Fehér"}
+            for code, description in (
+                ("BOARD_800x505", "Bútorlap 800x505x18"), ("BOARD_16_800x505", "Bútorlap 800x505x16"),
+                ("HFA_800x505", "Hf. színes 800x505x2.5"), ("HDF_3_800x505", "HDF 800×505×3"),
+                ("HDF_18_800x505", "HDF 800x505x18"), ("THIN_BOARD_800x505", "Bútorlap 800x505x2,5"),
+                ("MDF_800x505", "MDF 800x505x18"), ("UNKNOWN_800x505", "800x505"),
+            )
+        ]}]
+        with patch.object(recut_jobs, "_available", side_effect=list):
+            for key, code in (("board", "BOARD_800x505"), ("hdf", "HFA_800x505")):
+                result = recut_jobs.search_materials(self.jobs, self.manufacturing, ids[key], 724, 505, catalogues)
+                self.assertEqual([source["part_number"] for source in result["stock"]], [code])
+            material = "a" * 32
+            data = {"need": ids["hdf"], "requested": 1, "version": 0,
+                    "assignments": [{"id": material, "part_number": "HFA_800x505", "quantity": 1}]}
+            recut_jobs.save_request(self.jobs, self.manufacturing, data, catalogues)
+            board = recut_jobs.search_materials(self.jobs, self.manufacturing, ids["board"], 724, 505, catalogues)
+            self.assertEqual(board["shared"], [])
+            with self.assertRaisesRegex(ValueError, "anyaga vagy vastagsága"):
+                recut_jobs.save_request(self.jobs, self.manufacturing, {**data, "need": ids["board"]}, catalogues)
 
     def test_existing_manual_materials_remain_editable(self):
         first, _ = self.make_needs()
@@ -156,7 +185,8 @@ class RecutJobTests(unittest.TestCase):
             recut_jobs.save_request(self.jobs, self.manufacturing, payload, self.catalogues())
 
     def test_cnc_red_changes_add_and_remove_work(self):
-        row = {"row_id": "row-a", "name": "CNC oldallap", "size": "300 x 200", "quantity": 3}
+        row = {"row_id": "row-a", "name": "CNC oldallap", "size": "300 x 200 x 3", "quantity": 3,
+               "material_thickness": "mixed", "material_thickness_by_source": {"row-a": "2.5"}}
         with (
             patch("manufacturing.base.workflow._load_manufacturing_bundle_cached", return_value={}),
             patch("manufacturing.cnc.sections._manufacturing_cnc_sections",
@@ -165,6 +195,7 @@ class RecutJobTests(unittest.TestCase):
             recut_jobs.sync_cnc(self.manufacturing, "123", ["row-a"], "red")
             first = recut_jobs.queue(self.jobs, self.manufacturing)["needs"][0]
             self.assertEqual((first["department"], first["quantity"]), ("CNC fúró", 3))
+            self.assertEqual(first["material_thickness"], "2.5")
             self.save(first["id"], 2, [])
             recut_jobs.sync_cnc(self.manufacturing, "123", ["row-a"], "green")
             self.assertEqual(recut_jobs.queue(self.jobs, self.manufacturing)["needs"], [])

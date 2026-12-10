@@ -40,7 +40,7 @@ body:has(.ledger-mode) .trial,body:has(.operator-mode) .trial{display:none}
 .ledger-table th{text-align:right;height:17px;line-height:17px;padding:0 2px;border-bottom:1px solid #b8c8a8;color:#6c7b60;font-size:11px;font-weight:500;white-space:nowrap}
 .ledger-table th:first-child{text-align:left}
 .ledger-table td{height:var(--ledger-row,28px);line-height:1.1;padding:0 3px;border-bottom:1px solid #dce3d2;vertical-align:middle;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ledger-table tbody tr:last-child td{border-bottom:0}
+.ledger-table tbody:last-child tr:last-child td{border-bottom:0}
 .ledger-dimension{color:#234b62;letter-spacing:-.5px;font-weight:600}
 .ledger-edit-row{cursor:pointer}
 .ledger-edit-row:hover,.ledger-edit-row:focus-visible{background:#fff1bb;outline:2px solid #c5b76c;outline-offset:-2px}
@@ -255,6 +255,33 @@ button{transition:background-color .14s,border-color .14s,box-shadow .14s}
 .cut-day>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px}
 .cut-day-summary{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px}
 .cut-day-progress{padding:3px 6px;border-radius:4px;color:var(--ink);font-size:.875rem;white-space:nowrap}
+.ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.ledger-size-column{width:clamp(100px,12vw,144px)}
+.ledger-boards-column,.ledger-quantity-column{width:clamp(36px,4.4vw,56px)}
+.operator-panels .ledger-boards-column{width:clamp(60px,5.8vw,76px)}
+.ledger-tick-column{width:clamp(24px,4vw,46px)}
+.ledger-action-column{width:clamp(56px,8vw,84px)}
+.ledger-table td.ledger-fill,.ledger-table th.ledger-fill{padding:0}
+.ledger-table td.ledger-dimension{padding-right:clamp(6px,1vw,12px)}
+.ledger-mode .ledger-group-boards{width:42px}
+.ledger-mode .ledger-quantity{width:48px}
+.operator-panels .ledger-group-boards{width:48px}
+.operator-panels .ledger-quantity{width:52px}
+.ledger-table:not(.ledger-offcuts) th:nth-child(2){text-align:center}
+.operator-panels th.ledger-action-heading{text-align:left;padding-left:9px}
+.operator-cut-group{background:#eef4f7}
+.operator-panels .operator-cut-group tr:first-child td{border-top:2px solid #769aac}
+.operator-panels .operator-cut-group tr:last-child td,.operator-panels .operator-cut-group .has-brace{border-bottom:2px solid #769aac}
+.operator-cut-group .ledger-dimension{border-left:3px solid #769aac;padding-left:7px}
+.operator-cut-group td:last-child{border-right:2px solid #769aac}
+.operator-cut-group .has-brace{border-left:0;background:#dceaf2;color:#234b62}
+.operator-cut-group .has-brace::before,.operator-cut-group .has-brace::after{display:none}
+.ledger-group-label{display:block;padding:0 3px;font-size:clamp(10px,1vw,11px);line-height:1.2;color:#315b6f}
+@media(max-width:620px){
+  .ledger-mode .ledger-panels,.operator-panels{grid-template-columns:minmax(0,1fr)}
+  .ledger-mode .ledger-group-boards,.operator-panels .ledger-group-boards{width:30px}
+  .ledger-mode .ledger-quantity,.operator-panels .ledger-quantity{width:36px}
+}
 .inline-row-form{grid-column:1/-1;margin:8px 12px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .inline-row-form .row-form-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .inline-row-form input[type=number]{min-width:0;width:100%}
@@ -280,6 +307,9 @@ button{transition:background-color .14s,border-color .14s,box-shadow .14s}
 .activity-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
 .activity-item strong{white-space:nowrap}
 .roles:has(.recut-tab){grid-template-columns:repeat(2,minmax(0,1fr))}
+.roles.roles-full:has(.recut-tab){grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1079px){.roles.roles-full:has(.recut-tab){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:559px){.roles.roles-full:has(.recut-tab){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .recut-mode{min-height:0;flex:1;overflow:auto}
 .recut-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px)}
 .recut-search{display:grid;grid-template-columns:minmax(150px,1.8fr) repeat(2,minmax(100px,1fr)) auto;gap:12px;align-items:end}
@@ -462,9 +492,10 @@ const workEnabled=!LIVE||LIVE.canManage;
 const SAMPLE199 = {"day":"2026-11-12","total_boards":199,"plans":[{"id":"mwn6v7zj-k2xj0z","colour":"Fehér","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn6v95u-eik2m3","sizeMode":"manual","width":"724","height":"505","boards":"24","pieces":"288","strip100":false},{"id":"mwn6vhju-cozqic","sizeMode":"manual","width":"720","height":"330","boards":"12","pieces":"216","strip100":false},{"id":"mwn6vwqy-m46e12","sizeMode":"manual","width":"763","height":"330","boards":"8","pieces":"144","strip100":false},{"id":"mwn6w82m-ta0oua","sizeMode":"manual","width":"824","height":"505","boards":"8","pieces":"96","strip100":false},{"id":"mwn6winv-nju78b","sizeMode":"manual","width":"563","height":"330","boards":"8","pieces":"192","strip100":false},{"id":"mwn6wsay-53yboq","sizeMode":"manual","width":"563","height":"320","boards":"4","pieces":"96","strip100":false},{"id":"mwn6x6tf-3rdkij","sizeMode":"manual","width":"863","height":"320","boards":"4","pieces":"72","strip100":false},{"id":"mwn6xdv4-z4ew6x","sizeMode":"manual","width":"763","height":"320","boards":"8","pieces":"144","strip100":false},{"id":"mwn6xlto-ry244o","sizeMode":"manual","width":"663","height":"330","boards":"4","pieces":"96","strip100":false},{"id":"mwn6xtq0-hq956u","sizeMode":"manual","width":"363","height":"330","boards":"4","pieces":"84","strip100":false},{"id":"mwn6y4n6-03ol6s","sizeMode":"manual","width":"363","height":"320","boards":"","pieces":"84","strip100":false},{"id":"mwn6ybe7-bgmc5m","sizeMode":"manual","width":"413","height":"330","boards":"4","pieces":"72","strip100":false},{"id":"mwn6yjdz-ac9hvn","sizeMode":"manual","width":"413","height":"320","boards":"","pieces":"72","strip100":false}],"offcutRows":[{"id":"mwn6ypdb-0rycs0","sizeMode":"manual","width":"963","height":"330","pieces":""},{"id":"mwn6yv71-4mxi0r","sizeMode":"manual","width":"963","height":"320","pieces":""},{"id":"mwn6yyam-s7xe38","sizeMode":"manual","width":"613","height":"330","pieces":""},{"id":"mwn6z2ip-l171yb","sizeMode":"manual","width":"263","height":"330","pieces":""},{"id":"mwn6z7og-gqh7hc","sizeMode":"manual","width":"213","height":"330","pieces":""},{"id":"mwn6zc0j-kuhc36","sizeMode":"manual","width":"213","height":"320","pieces":""}]},{"id":"mwn71km8-mb6u8s","colour":"Kasmír","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn71m8h-w7ws92","sizeMode":"manual","width":"824","height":"570","boards":"4","pieces":"24","strip100":false},{"id":"mwn71wdu-a7id6z","sizeMode":"manual","width":"874","height":"570","boards":"","pieces":"12","strip100":false},{"id":"mwn723y8-iezjho","sizeMode":"manual","width":"2017","height":"550","boards":"16","pieces":"48","strip100":false},{"id":"mwn72gy1-9i8act","sizeMode":"manual","width":"563","height":"550","boards":"","pieces":"12","strip100":false},{"id":"mwn72my8-tuf1z2","sizeMode":"manual","width":"563","height":"530","boards":"","pieces":"36","strip100":false},{"id":"mwn72vqn-d2jk52","sizeMode":"manual","width":"720","height":"330","boards":"","pieces":"32","strip100":false}],"offcutRows":[]},{"id":"mwn73f74-ylmh1c","colour":"San Remo","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn73i7r-wv1pu8","sizeMode":"manual","width":"824","height":"505","boards":"8","pieces":"96","strip100":true},{"id":"mwn73pfx-t43dyz","sizeMode":"manual","width":"598","height":"720","boards":"4","pieces":"36","strip100":false},{"id":"mwn73wy3-azvl5c","sizeMode":"manual","width":"298","height":"720","boards":"","pieces":"8","strip100":false},{"id":"mwn743h5-w54wem","sizeMode":"manual","width":"448","height":"720","boards":"3","pieces":"36","strip100":false},{"id":"mwn74du6-i6w7tc","sizeMode":"manual","width":"763","height":"290","boards":"","pieces":"42","strip100":false},{"id":"mwn74kvt-sr5t4b","sizeMode":"manual","width":"363","height":"290","boards":"","pieces":"21","strip100":false}],"offcutRows":[]},{"id":"mwn754si-q8wi59","colour":"Canyon","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn759d4-w2i93s","sizeMode":"manual","width":"824","height":"505","boards":"8","pieces":"96","strip100":true},{"id":"mwn75ron-f0k3oy","sizeMode":"manual","width":"763","height":"290","boards":"8","pieces":"144","strip100":false},{"id":"mwn76a5y-x3s07r","sizeMode":"manual","width":"763","height":"280","boards":"4","pieces":"84","strip100":false},{"id":"mwn778pp-pyp048","sizeMode":"manual","width":"763","height":"505","boards":"4","pieces":"48","strip100":false},{"id":"mwn77i10-i8vmj3","sizeMode":"manual","width":"720","height":"398","boards":"8","pieces":"120","strip100":false},{"id":"mwn77tkl-jpwqt7","sizeMode":"manual","width":"359","height":"798","boards":"","pieces":"16","strip100":false}],"offcutRows":[]},{"id":"mwn78hqk-6pi01t","colour":"Sonoma","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn78j0m-ta3aq0","sizeMode":"manual","width":"720","height":"398","boards":"8","pieces":"120","strip100":false},{"id":"mwn78u4h-wr4ao5","sizeMode":"manual","width":"359","height":"720","boards":"","pieces":"16","strip100":false}],"offcutRows":[]},{"id":"mwn79585-pcd0k5","colour":"Fehér fényes evogloss","material":"Evogloss lap","boardSize":"2800 × 1220 mm","mainRows":[{"id":"mwn796d9-dxd339","sizeMode":"manual","width":"720","height":"398","boards":"12","pieces":"108","strip100":false},{"id":"mwn79e6p-8e3whs","sizeMode":"manual","width":"359","height":"798","boards":"","pieces":"12","strip100":false},{"id":"mwn79vk0-v8i0hg","sizeMode":"manual","width":"359","height":"398","boards":"","pieces":"16","strip100":false}],"offcutRows":[]},{"id":"mwn7xcrj-e732lr","colour":"Etna","material":"Standard bútorlap","boardSize":"2800 × 2070 mm","mainRows":[{"id":"mwn7xe7w-h38dkx","sizeMode":"manual","width":"720","height":"398","boards":"12","pieces":"48","strip100":false},{"id":"mwnm04ti-q3w9li","sizeMode":"manual","width":"720","height":"598","boards":"12","pieces":"48","strip100":false}],"offcutRows":[{"id":"mwn7xojp-izpr63","sizeMode":"manual","width":"293","height":"397","pieces":"24"}]}]};
 const icons={plan:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h8M8 18h4"/>',cut:'<path d="M5 4l15 16M5 20L20 4"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',wrap:'<path d="M3 8l9-5 9 5v10l-9 4-9-4zM3 8l9 5 9-5M12 13v9"/>',store:'<path d="M3 10l9-7 9 7v11H3zM8 21v-8h8v8"/>',check:'<path d="M5 12l4 4L19 6"/>',edit:'<path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/>',back:'<path d="M9 5l-7 7 7 7M3 12h18"/>'};
 const svg=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.check}</svg>`;
-const roles=LIVE?.recut
-  ? {recut:'Visszavágás',inventory:'Készletkönyvelés'}
-  : {plan:'Szabászmester',cut:'Szabász',wrap:'Fóliázó',store:'Elpakolás'};
+const roles={
+  ...(workEnabled?{plan:'Szabászmester',cut:'Szabász',wrap:'Fóliázó',store:'Elpakolás'}:{}),
+  ...(LIVE?.recut?{recut:'Visszavágás',inventory:'Készletkönyvelés'}:{}),
+};
 const cutVerb='Levágtam';
 const colours={'Fehér':'#f0f1eb','Kasmír':'#c4b6a4','San Remo':'#b49c79','Canyon':'#b29371','Sonoma':'#c5ae85','Fehér fényes evogloss':'#f9faf7','Etna':'#716e68','Antracit':'#505355','Artizán tölgy':'#ad9368','Bianco':'#f3f4da'};
 const decorImages={'Artizán tölgy':'artizan-tolgy.webp','Bianco':'bianco.webp'};
@@ -553,11 +584,13 @@ function switchRole(next){
   }
 }
 function renderNav(){
-  $('roles').replaceChildren();
+  const nav=$('roles');
+  if(LIVE?.recut&&workEnabled)nav.classList.add('roles-full');
+  nav.replaceChildren();
   for(const [key,label] of Object.entries(roles)){
     const n=btn('',key==='recut'?'role recut-tab':'role',()=>switchRole(key));n.innerHTML=svg(key==='recut'?'cut':key);n.append(el('span',label));
     if(role===key)n.setAttribute('aria-current','page');
-    $('roles').append(n);
+    nav.append(n);
   }
 }
 function heading(title,sub,action){const n=el('header',undefined,'heading'),copy=el('div');copy.append(el('h1',title));if(sub)copy.append(el('p',sub));n.append(copy);if(action)n.append(action);return n;}
@@ -810,11 +843,28 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
   const includeBoards=!offcut;
   const table=el('table',undefined,'ledger-table'+(offcut?' ledger-offcuts':''));
   table.setAttribute('aria-label',`${job.colour} ${offcut?'leeső':'normál'} méretek`);
+  const columns=el('colgroup');
+  columns.append(el('col',undefined,'ledger-size-column'));
+  if(includeBoards)columns.append(el('col',undefined,'ledger-boards-column'));
+  columns.append(el('col',undefined,'ledger-quantity-column'));
+  if(operator)columns.append(el('col',undefined,'ledger-tick-column'),el('col',undefined,'ledger-action-column'));
+  columns.append(el('col'));table.append(columns);
   const head=el('thead'),headers=el('tr');
-  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','t','db']){const th=el('th',!operator&&label==='t'?'Tábla':!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}if(operator)headers.append(el('th','✓'),el('th','Raklap'));head.append(headers);table.append(head);
-  const body=el('tbody'),groups=sheetGroups(job);
+  for(const label of offcut?['Leeső · mm','db']:['Méret · mm','Tábla','db']){const th=el('th',!operator&&label==='db'?'Darab':label);th.scope='col';headers.append(th);}
+  if(operator)headers.append(el('th','✓'),el('th','Raklap','ledger-action-heading'));
+  const fillerHeading=el('th',undefined,'ledger-fill');fillerHeading.setAttribute('aria-hidden','true');headers.append(fillerHeading);
+  head.append(headers);table.append(head);
+  const groups=sheetGroups(job);
+  let body;
   const entries=job.rows.map((r,index)=>({r,index})).filter(({r})=>(r.group==='offcut')===offcut);
   for(const {r,index} of entries){
+    const group=groups.get(index);
+    const cutsTogether=operator&&group?.indices.length>1;
+    if(!body||(operator&&group)){
+      body=el('tbody',undefined,cutsTogether?'operator-cut-group':undefined);
+      if(cutsTogether)body.setAttribute('aria-label',`Egybevágás · ${group.boards} tábla`);
+      table.append(body);
+    }
     const completed=operator&&r.cut,editable=operator||canEditLedgerRow(job,index);
     const tr=el('tr',undefined,operator?(completed?'ledger-done operator-row':'operator-row'):editable?'ledger-edit-row':'');
     const context=boardContext(job,index);
@@ -837,7 +887,8 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
     }
     const dimension=el('td',`${r.w||'…'} × ${r.h||'…'}`,'ledger-dimension');if(r.strip100)dimension.append(el('small',' +100','ledger-strip'));tr.append(dimension);
     if(includeBoards&&!context.shared){
-      const group=groups.get(index),boards=el('td',`${context.boards||'—'}`,'ledger-group-boards'+(group?.indices.length>1?' has-brace':''));
+      const boards=el('td',`${context.boards||'—'}`,'ledger-group-boards'+(group?.indices.length>1?' has-brace':''));
+      if(cutsTogether)boards.append(el('small','Egybevágás','ledger-group-label'));
       boards.rowSpan=group?.indices.length||1;boards.title=boardLabel(job,index);boards.setAttribute('aria-label',`${context.boards} tábla${group?.indices.length>1?', közös '+group.indices.length+' mérethez':''}`);tr.append(boards);
     }
     const value=operator?r.actual:r.pieces;
@@ -847,10 +898,11 @@ function ledgerTable(job,offcut,{operator=false,entry,stored}={}){
       const cell=el('td'),remaining=availableQuantity(job,index),add=btn(remaining>0?'Raklapra':allocatedQuantity(job.id,index)>0?'Raklapon':'Raklapra','row-pallet',event=>{event.stopPropagation();addToPallet(job,index);});
       add.disabled=!r.cut||remaining<=0;add.setAttribute('aria-label',`${r.w} × ${r.h} raklapra pakolása`);cell.append(add);tr.append(cell);
     }
+    const filler=el('td',undefined,'ledger-fill');filler.setAttribute('aria-hidden','true');tr.append(filler);
     body.append(tr);
   }
-  if(!entries.length){const tr=el('tr'),empty=el('td','—','ledger-none');empty.colSpan=headers.children.length;tr.append(empty);body.append(tr);}
-  table.append(body);return table;
+  if(!body){const empty=el('td','—','ledger-none'),tr=el('tr');empty.colSpan=headers.children.length;tr.append(empty);body=el('tbody');body.append(tr);table.append(body);}
+  return table;
 }
 function validateColour(job){
   for(let i=0;i<job.rows.length;i++){

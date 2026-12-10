@@ -6,6 +6,7 @@ import re
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from decimal import Decimal, ROUND_HALF_UP
 from uuid import uuid4
 
 from manufacturing.base.common import load_front_missing_index, load_korpusz_missing_index
@@ -13,6 +14,8 @@ from manufacturing.state_store import atomic_write_json, locked_state_file
 from . import recut
 
 QUEUE_ROUTE = "/apps/szabasterv/visszavagas/igenyek"
+THICKNESS = re.compile(r"(?<!\d)\d{1,4}\s*[x×]\s*\d{1,4}\s*[x×]\s*(\d+(?:[.,]\d+)?)(?![\d.,])", re.I)
+MATERIAL_MISMATCH = "A kiválasztott alapanyag színe, mérete, anyaga vagy vastagsága eltér az igénytől."
 OPERATIONS = {
     "korpusz_osszekeszites": ("Korpusz", load_korpusz_missing_index),
     "front_osszekeszites": ("Front", load_front_missing_index),
@@ -58,8 +61,11 @@ def sync_cnc(root, production, keys, state):
             if key in snapshots:
                 row = snapshots[key]
                 rows[key] = {field: row.get(field) for field in (
-                    "name", "source_name", "color", "size", "edge", "quantity", "code", "part_number", "itmItemNumber"
+                    "name", "source_name", "color", "size", "material_thickness", "edge", "quantity", "code", "part_number", "itmItemNumber"
                 )}
+                thickness_by_source = row.get("material_thickness_by_source", {})
+                if key in thickness_by_source:
+                    rows[key]["material_thickness"] = thickness_by_source[key]
                 rows[key]["recut_mark"] = previous.get("recut_mark", "") if previous else uuid4().hex
         if not rows:
             index.pop(production, None)
@@ -86,13 +92,16 @@ def _needs(root):
                 "id": ident, "operation": operation, "department": label, "production": number, "key": key,
                 "name": row.get("name") or row.get("source_name") or row.get("code") or "Alkatrész",
                 "colour": str(row.get("color") or "").strip(), "size": str(row.get("size") or ""),
+                "material_thickness": str(row.get("material_thickness") or ""),
                 "edge": row.get("edge") or "",
                 "quantity": quantity,
             }
             part_number = str(row.get("part_number") or row.get("itmItemNumber") or "").strip()
+            material = _material_spec(need["size"], f"{need['name']} {part_number}", need["material_thickness"])
             fingerprint = (
                 "spec", recut._fold(row.get("source_name") or need["name"]), recut._fold(need["colour"]),
                 re.sub(r"\s+", "", need["size"].casefold().replace("×", "x")), str(need["edge"]).strip().casefold(),
+                str(material[1].normalize()) if material else "",
             )
             if not all(fingerprint[1:4]):
                 fingerprint = ("need", ident)
@@ -173,10 +182,33 @@ def _dimensions(value):
     return tuple(map(int, match.groups())) if match else None
 
 
-def _fits(source, need, minimum):
-    colour = recut._fold(need["colour"])
-    return (colour and recut._fold(source["colour"]) == colour
-            and source["length"] >= minimum[0] and source["width"] >= minimum[1])
+def _material_spec(size, labels, raw_thickness=""):
+    thickness = raw_thickness.strip()
+    if not thickness:
+        match = THICKNESS.search(size)
+        if not match:
+            return None
+        thickness = match[1]
+    if not re.fullmatch(r"\d+(?:[.,]\d+)?", thickness):
+        return None
+    thickness = Decimal(thickness.replace(",", "."))
+    if thickness <= 0:
+        return None
+    name = recut._fold(labels)
+    # In the Félkész catalogue HDF is also sold as unlabelled thin backing stock.
+    if "hdf" in name or re.search(r"\bhf(?:a_|[._-])", labels, re.I):
+        return "hdf", thickness
+    if "mdf" in name:
+        return "mdf", thickness
+    if thickness <= 4 and "butorlap" not in name and "forgacslap" not in name:
+        return "hdf", thickness
+    return "board", thickness
+
+
+def _stock_material(row):
+    description = str(row.get("description") or "")
+    part = str(row.get("part_number") or "")
+    return _material_spec(f"{description} {part}", f"{part} {description}")
 
 
 def _members(needs, ident):
@@ -186,16 +218,37 @@ def _members(needs, ident):
     return {key: row for key, row in needs.items() if row["part_key"] == need["part_key"]}
 
 
-def _target(members):
+def _target(members, sessions):
     specs = [(row, _dimensions(row["size"])) for row in members.values() if recut._fold(row["colour"])]
     specs = [(row, size) for row, size in specs if size]
     if not specs or len({recut._fold(row["colour"]) for row, _ in specs}) > 1:
         raise ValueError("A készletkereséshez egyező szín és érvényes méret szükséges.")
-    return specs[0][0], tuple(map(max, zip(*(size for _, size in specs))))
+    legacy_codes = {row["part_number"].casefold() for row, _ in specs if row["part_number"] and not row["material_thickness"]}
+    legacy_materials = {}
+    if legacy_codes:
+        for session in sessions:
+            for row in (session or {}).get("rows") or []:
+                code = str(row.get("part_number") or "").strip().casefold()
+                if code in legacy_codes and (material := _stock_material(row)):
+                    legacy_materials[code] = material
+    materials = set()
+    for row, _ in specs:
+        material = _material_spec(row["size"], f"{row['name']} {row['part_number']}", row["material_thickness"])
+        legacy = legacy_materials.get(row["part_number"].casefold()) if not row["material_thickness"] else None
+        if legacy and (material is None or material[1] == legacy[1].to_integral_value(rounding=ROUND_HALF_UP)):
+            material = legacy
+        materials.add(material)
+    if None in materials or len(materials) != 1:
+        raise ValueError("A készletkereséshez egyező anyag és ismert lapvastagság szükséges.")
+    return {**specs[0][0], "material_spec": materials.pop()}, tuple(map(max, zip(*(size for _, size in specs))))
 
 
 def _catalog(need, minimum, sessions, codes=None):
     candidates = {}
+    colour = recut._fold(need["colour"])
+    material = need["material_spec"]
+    if not colour or material is None:
+        return candidates
     for session in sessions:
         for row in (session or {}).get("rows") or []:
             part = str(row.get("part_number") or "").strip()
@@ -204,12 +257,12 @@ def _catalog(need, minimum, sessions, codes=None):
                 continue
             description = str(row.get("description") or "").strip()
             size = _dimensions(part) or _dimensions(description)
-            if not size:
+            if not size or size[0] < minimum[0] or size[1] < minimum[1]:
                 continue
-            source = {"part_number": part, "description": description, "colour": str(row.get("icg_code") or ""),
-                      "length": size[0], "width": size[1]}
-            if _fits(source, need, minimum):
-                candidates[code] = source
+            source_colour = str(row.get("icg_code") or "")
+            if recut._fold(source_colour) == colour and _stock_material(row) == material:
+                candidates[code] = {"part_number": part, "description": description, "colour": source_colour,
+                                    "length": size[0], "width": size[1]}
     return candidates
 
 
@@ -231,15 +284,15 @@ def _available(candidates):
 
 def search_materials(root, manufacturing_root, ident, length, width, sessions):
     state = queue(root, manufacturing_root)
-    need, size = _target(_members({row["id"]: row for row in state["needs"]}, ident))
+    sessions = tuple(sessions)
+    need, size = _target(_members({row["id"]: row for row in state["needs"]}, ident), sessions)
     length = recut._positive_integer(length, 9999, "Adj meg érvényes hosszúságot.")
     width = recut._positive_integer(width, 9999, "Adj meg érvényes szélességet.")
     minimum = max(length, size[0]), max(width, size[1])
-    shared = [source for source in state["materials"] if source["part_number"] and _fits(source, need, minimum)]
-    sessions = tuple(sessions)
     if not any((session or {}).get("rows") for session in sessions):
         raise recut.RecutError("A Félkész raktár cikkszámlistája még nem érhető el.", 503)
     candidates = _catalog(need, minimum, sessions)
+    shared = [source for source in state["materials"] if (source["part_number"] or "").casefold() in candidates]
     ordered = sorted(candidates.values(), key=lambda row: (row["length"] * row["width"], row["part_number"]))
     return {"stock": _available(ordered), "shared": shared}
 
@@ -317,12 +370,13 @@ def save_request(root, manufacturing_root, data, sessions):
     if sum(quantities.values()) > requested:
         raise ValueError("A párosított darabszám több, mint a visszavágási igény.")
 
+    sessions = tuple(sessions)
     if new_parts:
-        need, size = _target(members)
+        need, size = _target(members, sessions)
         codes = set(new_parts.values())
         candidates = _catalog(need, size, sessions, codes)
         if candidates.keys() != codes:
-            raise ValueError("A kiválasztott alapanyag színe vagy mérete eltér az igénytől.")
+            raise ValueError(MATERIAL_MISMATCH)
         available = {row["part_number"].casefold(): row for row in _available(candidates.values())}
         if available.keys() != codes:
             raise ValueError("A kiválasztott alapanyag nem érhető el a Félkész raktárban.")
@@ -353,11 +407,15 @@ def save_request(root, manufacturing_root, data, sessions):
                 conn.execute("INSERT INTO material_stock VALUES (?,?,?,?,?)", (
                     ident, source["part_number"], source["colour"], source["length"], source["width"]
                 ))
-            elif ident not in linked:
-                need, size = _target(members)
-                source = conn.execute("SELECT * FROM material_stock WHERE material=?", (ident,)).fetchone()
-                if not source or not _fits(source, need, size):
-                    raise ValueError("A kiválasztott alapanyag színe vagy mérete eltér az igénytől.")
+            else:
+                source = conn.execute("SELECT part_number FROM material_stock WHERE material=?", (ident,)).fetchone()
+                if source:
+                    need, size = _target(members, sessions)
+                    code = source["part_number"].casefold()
+                    if not _catalog(need, size, sessions, {code}):
+                        raise ValueError(MATERIAL_MISMATCH)
+                elif ident not in linked:
+                    raise ValueError(MATERIAL_MISMATCH)
             if ident in source_counts:
                 source_count, previous = source_counts[ident]
                 recorded = conn.execute("SELECT quantity FROM material_quantities WHERE material=?", (ident,)).fetchone()

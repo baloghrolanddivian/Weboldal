@@ -19,7 +19,7 @@ def _request_id(kind, ident):
 
 
 def _options(members, catalogues):
-    need, size = jobs._target(members)
+    need, size = jobs._target(members, catalogues)
     operations = {row["operation"] for row in members.values()}
     candidates = []
     for session in catalogues:
@@ -101,6 +101,11 @@ def _prepare(root, manufacturing_root, data, actor, catalogues):
             if not source:
                 raise ValueError("Minden biztosított alapanyaghoz add meg a cikkszámot és a raktárról vitt darabszámot.")
             donors[material] = dict(source)
+        if donors:
+            target, minimum = jobs._target(members, catalogues)
+            codes = {source["part_number"].casefold() for source in donors.values()}
+            if jobs._catalog(target, minimum, catalogues, codes).keys() != codes:
+                raise ValueError(jobs.MATERIAL_MISMATCH)
         if "source_quantities" in data and data["source_quantities"] != {key: donor["quantity"] for key, donor in donors.items()}:
             raise ValueError("A biztosított alapanyag darabszáma közben megváltozott. Frissítsd a listát.")
         plan = {"name": next(iter(members.values()))["name"], "actor": str(actor), "members": list(members.values()),
