@@ -822,9 +822,6 @@ def build_front_inventory_view_model(
         base_sort = active_sort[:-5] if reverse else active_sort
         visible_rows = sorted(visible_rows, key=lambda row: _inventory_sort_key(row, base_sort, finalized), reverse=reverse)
 
-    if hide_closed and not finalized:
-        from leltar.recount import inventory_row_values
-        visible_rows = [row for row in visible_rows if not inventory_row_values(row, "front")["closed"]]
     finalized_rows = _finalized_rows(session) if finalized else []
 
     return {

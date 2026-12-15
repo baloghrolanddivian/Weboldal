@@ -45,8 +45,10 @@ class RecountClosureTests(unittest.TestCase):
         self.assertFalse(self.row["recount_review_selected"])
 
     def test_worker_views_can_hide_manually_closed_rows(self):
+        self.assertEqual(len(build_front_inventory_view_model(self.session, hide_closed=True)["visible_rows"]), 1)
         set_recount_closed(self.session, "a", True, "front")
         self.assertEqual(build_front_inventory_view_model(self.session, hide_closed=True)["visible_rows"], [])
+        self.assertEqual(len(build_front_inventory_view_model(self.session)["visible_rows"]), 1)
         self.assertEqual(build_material_inventory_view_model(self.session, hide_closed=True)["visible_rows"], [])
         self.assertEqual(len(build_material_inventory_view_model(self.session)["visible_rows"]), 1)
 
